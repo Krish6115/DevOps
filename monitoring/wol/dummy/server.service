@@ -1,0 +1,9 @@
+[Unit]
+Description=Dummy Wake-on-LAN Server
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /usr/local/wol/server/server.sh
+
+[Install]
+WantedBy=multi-user.target
