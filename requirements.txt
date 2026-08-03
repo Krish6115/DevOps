@@ -1,0 +1,17 @@
+# Core Selenium
+selenium>=4.0.0
+
+# Excel file reading (local data source)
+xlrd>=1.2.0
+openpyxl>=3.0.0
+
+# Google Sheets API (online data source - optional)
+google-api-python-client>=2.0.0
+google-auth-httplib2>=0.1.0
+google-auth-oauthlib>=0.4.0
+
+# Monitoring sub-system
+requests>=2.28.0
+
+# Utilities
+configparser>=5.0.0
