@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.spec
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Credentials & secrets
+credentials.json
+token.pickle
+*.pickle
+*.pem
+*.key
+*.crt
+*.p12
+
+# Config with real values (use config.example.ini instead)
+config.ini
+vlan.ini
+pxe.ini
+vpn.ini
+
+# Logs
+*.log
+logs/
+reports/
+
+# Temporary / OS files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# Browser & Selenium
+selenium_profiles/
+manual_marionette_profile/
+geckodriver.log
+
+# Geckodriver binaries
+geckodriver.exe
+geckodriver-*.zip
+geckodriver-v*/
+
+# Screenshots / Downloads
+screenshots/
+downloads/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+
+# Generated reports / HTML dumps
+*.html
+
+# Monitoring runtime state
+monitoring/state/
+
+# Sample data backup
+*.xls.bak*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
