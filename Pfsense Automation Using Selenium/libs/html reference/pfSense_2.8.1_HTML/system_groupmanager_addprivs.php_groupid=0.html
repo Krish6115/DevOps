@@ -1,0 +1,674 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon-precomposed" href="/apple-touch/apple-touch-icon-iphone-60x60-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="60x60" href="/apple-touch/apple-touch-icon-ipad-76x76-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/apple-touch/apple-touch-icon-iphone-retina-120x120-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch/apple-touch-icon-ipad-retina-152x152-precomposed.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/all.min.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/jquery-treegrid/css/jquery.treegrid.css?v=1756397406">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1756397406">
+
+	<title>pfsense.localdomain - System: User Manager: Groups: Edit: Add Privileges</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:e49473fba1888374233e0470f59803c127294886,1784015014";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg id="logo" role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2">
+	<title id="pfsense-logo-svg">pfSense Logo</title>
+	<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+	<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+	<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+	<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+	<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+	<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+	<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+	<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+	<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Certificates</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Availability</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_register.php" class="navlnk">Register</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+<li><a href="/system_usermanager_passwordmg.php" class="navlnk">User Password Manager</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout (admin)</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_acb_settings.php" class="navlnk">Auto Config Backup</a></li>
+<li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp_settings.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6_settings.php" class="navlnk">DHCPv6 Server</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_radvd.php" class="navlnk">Router Advertisement</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP IGD &amp; PCP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP IGD &amp; PCP</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=system_groupmanager_addprivs.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://redirects.netgate.com/issues" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://redirects.netgate.com/docs" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://redirects.netgate.com/fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://redirects.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://redirects.netgate.com/book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://redirects.netgate.com/upgrade" target="_blank" class="navlnk">Upgrade to pfSense Plus</a></li>
+<li><a href="https://redirects.netgate.com/forum" target="_blank" class="navlnk">User Forum</a></li>
+<li><a href="https://redirects.netgate.com/survey_1" target="_blank" class="navlnk">User survey</a></li>
+</ul>
+				</li>
+
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout" usepost="">
+							<i class="fa-solid fa-right-from-bracket" title="Logout (admin@pfsense.localdomain)"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+
+<div class="alert alert-danger"><strong>WARNING:</strong><br> The password for this account is insecure. Password is currently set to the default value (pfsense).<br> <a href="/system_usermanager_passwordmg.php">Change the password as soon as possible.</a></div>
+	<header class="header">
+
+<ol class="breadcrumb"><li>System</li><li><a href="/system_usermanager.php">User Manager</a></li><li><a href="/system_groupmanager.php">Groups</a></li><li><a href="/system_groupmanager.php?act=edit&amp;groupid=0">Edit</a></li><li><a href="/system_groupmanager_addprivs.php?groupid=0">Add Privileges</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+			<li>
+			<a href="/help.php?page=system_groupmanager_addprivs.php" target="_blank" title="Help for items on this page">
+				<i class="fa-solid fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+<ul class="nav nav-pills"><li role="presentation"><a href="system_usermanager.php">Users</a></li><li role="presentation" class="active"><a href="system_groupmanager.php">Groups</a></li><li role="presentation"><a href="system_usermanager_settings.php">Settings</a></li><li role="presentation"><a href="system_usermanager_passwordmg.php">Change Password</a></li><li role="presentation"><a href="system_authservers.php">Authentication Servers</a></li></ul>	<form class="form-horizontal" method="post" action="/system_groupmanager_addprivs.php?groupid=0"><input type="hidden" name="__csrf_magic" value="sid:e49473fba1888374233e0470f59803c127294886,1784015014">
+			<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Group Privileges</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Group</span>
+		</label>
+			<div class="col-sm-10">
+		
+		all
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Assigned privileges</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control multiselect" name="sysprivs[]" id="sysprivs[]" multiple="multiple" size="20">
+		<option value="system-xmlrpc-ha-sync">System - HA node sync</option><option value="user-config-readonly">User - Config: Deny Config Write</option><option value="user-view-notices">User - Notices: View</option><option value="user-view-clear-notices">User - Notices: View and Clear</option><option value="user-services-captiveportal-login">User - Services: Captive Portal login</option><option value="user-copy-files">User - System: Copy files (scp)</option><option value="user-copy-files-chroot">User - System: Copy files to home directory (chrooted scp)</option><option value="user-shell-access">User - System: Shell account access</option><option value="user-ssh-tunnel">User - System: SSH tunneling</option><option value="user-ipsec-xauth-dialin">User - VPN: IPsec xauth Dialin</option><option value="user-l2tp-dialin">User - VPN: L2TP Dialin</option><option value="user-pppoe-dialin">User - VPN: PPPOE Dialin</option><option value="page-getqueuestats">WebCfg - AJAX: Get Queue Stats</option><option value="page-getserviceproviders">WebCfg - AJAX: Get Service Providers</option><option value="page-getstats">WebCfg - AJAX: Get Stats</option><option value="page-all">WebCfg - All pages</option><option value="page-diagnostics-crash-reporter">WebCfg - Crash Reporter</option><option value="page-dashboard-all">WebCfg - Dashboard (all)</option><option value="page-dashboard-widgets">WebCfg - Dashboard widgets (direct access).</option><option value="page-diagnostics-arptable">WebCfg - Diagnostics: ARP Table</option><option value="page-diagnostics-authentication">WebCfg - Diagnostics: Authentication</option><option value="page-diagnostics-backup-restore">WebCfg - Diagnostics: Backup &amp; Restore</option><option value="page-diagnostics-command">WebCfg - Diagnostics: Command</option><option value="page-diagnostics-configurationhistory">WebCfg - Diagnostics: Configuration History</option><option value="page-diagnostics-cpuutilization">WebCfg - Diagnostics: CPU Utilization</option><option value="page-diagnostics-dns">WebCfg - Diagnostics: DNS Lookup</option><option value="page-diagnostics-edit">WebCfg - Diagnostics: Edit File</option><option value="page-diagnostics-factorydefaults">WebCfg - Diagnostics: Factory defaults</option><option value="page-diagnostics-gmirror">WebCfg - Diagnostics: GEOM Mirrors</option><option value="page-diagnostics-haltsystem">WebCfg - Diagnostics: Halt system</option><option value="page-diagnostics-interfacetraffic">WebCfg - Diagnostics: Interface Traffic</option><option value="page-diagnostics-limiter-info">WebCfg - Diagnostics: Limiter Info</option><option value="page-diagnostics-ndptable">WebCfg - Diagnostics: NDP Table</option><option value="page-diagnostics-packetcapture">WebCfg - Diagnostics: Packet Capture</option><option value="page-diagnostics-tables">WebCfg - Diagnostics: pf Table IP addresses</option><option value="page-diagnostics-pf-info">WebCfg - Diagnostics: pfInfo</option><option value="page-diagnostics-system-pftop">WebCfg - Diagnostics: pfTop</option><option value="page-diagnostics-ping">WebCfg - Diagnostics: Ping</option><option value="page-diagnostics-rebootsystem">WebCfg - Diagnostics: Reboot System</option><option value="page-diagnostics-resetstate">WebCfg - Diagnostics: Reset states</option><option value="page-diagnostics-routingtables">WebCfg - Diagnostics: Routing tables</option><option value="page-diagnostics-smart">WebCfg - Diagnostics: S.M.A.R.T. Status</option><option value="page-diagnostics-sourcetracking">WebCfg - Diagnostics: Show Source Tracking</option><option value="page-diagnostics-showstates">WebCfg - Diagnostics: Show States</option><option value="page-diagnostics-sockets">WebCfg - Diagnostics: Sockets</option><option value="page-diagnostics-statessummary">WebCfg - Diagnostics: States Summary</option><option value="page-diagnostics-system-activity">WebCfg - Diagnostics: System Activity</option><option value="page-diagnostics-testport">WebCfg - Diagnostics: Test Port</option><option value="page-diagnostics-traceroute">WebCfg - Diagnostics: Traceroute</option><option value="page-firewall-alias-edit">WebCfg - Firewall: Alias: Edit</option><option value="page-firewall-alias-import">WebCfg - Firewall: Alias: Import</option><option value="page-firewall-aliases">WebCfg - Firewall: Aliases</option><option value="page-firewall-easyrule">WebCfg - Firewall: EasyRule add/status</option><option value="page-firewall-nat-1-1">WebCfg - Firewall: NAT: 1:1</option><option value="page-firewall-nat-1-1-edit">WebCfg - Firewall: NAT: 1:1: Edit</option><option value="page-firewall-nat-npt">WebCfg - Firewall: NAT: NPt</option><option value="page-firewall-nat-npt-edit">WebCfg - Firewall: NAT: NPt: Edit</option><option value="page-firewall-nat-outbound">WebCfg - Firewall: NAT: Outbound</option><option value="page-firewall-nat-outbound-edit">WebCfg - Firewall: NAT: Outbound: Edit</option><option value="page-firewall-nat-portforward">WebCfg - Firewall: NAT: Port Forward</option><option value="page-firewall-nat-portforward-edit">WebCfg - Firewall: NAT: Port Forward: Edit</option><option value="page-firewall-rules">WebCfg - Firewall: Rules</option><option value="page-firewall-rules-edit">WebCfg - Firewall: Rules: Edit</option><option value="page-firewall-schedules">WebCfg - Firewall: Schedules</option><option value="page-firewall-schedules-edit">WebCfg - Firewall: Schedules: Edit</option><option value="page-firewall-trafficshaper">WebCfg - Firewall: Traffic Shaper</option><option value="page-firewall-trafficshaper-limiter">WebCfg - Firewall: Traffic Shaper: Limiters</option><option value="page-firewall-trafficshaper-queues">WebCfg - Firewall: Traffic Shaper: Queues</option><option value="page-firewall-trafficshaper-wizard">WebCfg - Firewall: Traffic Shaper: Wizard</option><option value="page-firewall-virtualipaddress-edit">WebCfg - Firewall: Virtual IP Address: Edit</option><option value="page-firewall-virtualipaddresses">WebCfg - Firewall: Virtual IP Addresses</option><option value="page-help-all">WebCfg - Help pages</option><option value="page-hidden-detailedstatus">WebCfg - Hidden: Detailed Status</option><option value="page-hidden-uploadconfiguration">WebCfg - Hidden: Upload Configuration</option><option value="page-interfaces-bridge">WebCfg - Interfaces: Bridge</option><option value="page-interfaces-bridge-edit">WebCfg - Interfaces: Bridge edit</option><option value="page-interfaces-gif">WebCfg - Interfaces: GIF</option><option value="page-interfaces-gif-edit">WebCfg - Interfaces: GIF: Edit</option><option value="page-interfaces-gre">WebCfg - Interfaces: GRE</option><option value="page-interfaces-gre-edit">WebCfg - Interfaces: GRE: Edit</option><option value="page-interfaces-groups">WebCfg - Interfaces: Groups</option><option value="page-interfaces-groups-edit">WebCfg - Interfaces: Groups: Edit</option><option value="page-interfaces-assignnetworkports">WebCfg - Interfaces: Interface Assignments</option><option value="page-interfaces-lagg">WebCfg - Interfaces: LAGG:</option><option value="page-interfaces-lagg-edit">WebCfg - Interfaces: LAGG: Edit</option><option value="page-interfaces-ppps">WebCfg - Interfaces: PPPs</option><option value="page-interfaces-ppps-edit">WebCfg - Interfaces: PPPs: Edit</option><option value="page-interfaces-qinq">WebCfg - Interfaces: QinQ</option><option value="page-interfaces-qinq-edit">WebCfg - Interfaces: QinQ: Edit</option><option value="page-interfaces-vlan">WebCfg - Interfaces: VLAN</option><option value="page-interfaces-vlan-edit">WebCfg - Interfaces: VLAN: Edit</option><option value="page-interfaces">WebCfg - Interfaces: WAN</option><option value="page-interfaces-wireless">WebCfg - Interfaces: Wireless</option><option value="page-interfaces-wireless-edit">WebCfg - Interfaces: Wireless: Edit</option><option value="page-openvpn-csc">WebCfg - OpenVPN: Client Specific Override</option><option value="page-openvpn-csc-advanced">WebCfg - OpenVPN: Client Specific Override Edit Advanced</option><option value="page-openvpn-client">WebCfg - OpenVPN: Clients</option><option value="page-openvpn-server-advanced">WebCfg - OpenVPN: Clients Edit Advanced</option><option value="page-openvpn-server">WebCfg - OpenVPN: Servers</option><option value="page-openvpn-client-advanced">WebCfg - OpenVPN: Servers Edit Advanced</option><option value="page-package-edit">WebCfg - Package: Edit</option><option value="page-package-settings">WebCfg - Package: Settings</option><option value="page-services-acb-backup">WebCfg - Services: Auto Config Backup: Backup Now</option><option value="page-services-acb-changekey">WebCfg - Services: Auto Config Backup: Change Device Key</option><option value="page-services-acb">WebCfg - Services: Auto Config Backup: Restore</option><option value="page-services-acb-settings">WebCfg - Services: Auto Config Backup: Settings</option><option value="page-services-captiveportal">WebCfg - Services: Captive Portal</option><option value="page-services-captiveportal-hasync">WebCfg - Services: Captive Portal HA</option><option value="page-services-captiveportal-voucher-edit">WebCfg - Services: Captive Portal Voucher Rolls</option><option value="page-services-captiveportal-vouchers">WebCfg - Services: Captive Portal Vouchers</option><option value="page-services-captiveportal-zones">WebCfg - Services: Captive Portal Zones</option><option value="page-services-captiveportal-allowedhostnames">WebCfg - Services: Captive Portal: Allowed Hostnames</option><option value="page-services-captiveportal-allowedips">WebCfg - Services: Captive Portal: Allowed IPs</option><option value="page-services-captiveportal-editallowedhostnames">WebCfg - Services: Captive Portal: Edit Allowed Hostnames</option><option value="page-services-captiveportal-editallowedips">WebCfg - Services: Captive Portal: Edit Allowed IPs</option><option value="page-services-captiveportal-editmacaddresses">WebCfg - Services: Captive Portal: Edit MAC Addresses</option><option value="page-services-captiveportal-editzones">WebCfg - Services: Captive Portal: Edit Zones</option><option value="page-services-captiveportal-filemanager">WebCfg - Services: Captive Portal: File Manager</option><option value="page-services-captiveportal-macaddresses">WebCfg - Services: Captive Portal: Mac Addresses</option><option value="page-services-checkipservices">WebCfg - Services: Check IP Service</option><option value="page-services-checkipedit">WebCfg - Services: Check IP Service: Edit</option><option value="page-services-dhcprelay">WebCfg - Services: DHCP Relay</option><option value="page-services-dhcpserver">WebCfg - Services: DHCP Server</option><option value="page-services-dhcpserver-editstaticmapping">WebCfg - Services: DHCP Server: Edit static mapping</option><option value="page-services-dhcpserver-settings">WebCfg - Services: DHCP Server: Settings</option><option value="page-services-dhcpv6relay">WebCfg - Services: DHCPv6 Relay</option><option value="page-services-dhcpv6server">WebCfg - Services: DHCPv6 Server</option><option value="page-services-dhcpserverv6-editstaticmapping">WebCfg - Services: DHCPv6 Server: Edit static mapping</option><option value="page-services-dhcpv6server-settings">WebCfg - Services: DHCPv6 Server: Settings</option><option value="page-services-dnsforwarder">WebCfg - Services: DNS Forwarder</option><option value="page-services-dnsforwarder-editdomainoverride">WebCfg - Services: DNS Forwarder: Edit Domain Override</option><option value="page-services-dnsforwarder-edithost">WebCfg - Services: DNS Forwarder: Edit host</option><option value="page-services-dnsresolver">WebCfg - Services: DNS Resolver</option><option value="page-services-dnsresolver-acls">WebCfg - Services: DNS Resolver: Access Lists</option><option value="page-services-dnsresolver-advanced">WebCfg - Services: DNS Resolver: Advanced</option><option value="page-services-dnsresolver-editdomainoverride">WebCfg - Services: DNS Resolver: Edit Domain Override</option><option value="page-services-dnsresolver-edithost">WebCfg - Services: DNS Resolver: Edit host</option><option value="page-services-dynamicdnsclient">WebCfg - Services: Dynamic DNS client</option><option value="page-services-dynamicdnsclients">WebCfg - Services: Dynamic DNS clients</option><option value="page-services-igmpproxy">WebCfg - Services: IGMP Proxy</option><option value="page-services-igmpproxy-edit">WebCfg - Services: IGMP Proxy: Edit</option><option value="page-services-ntpd-acls">WebCfg - Services: NTP ACL Settings</option><option value="page-services-ntpd-pps">WebCfg - Services: NTP PPS</option><option value="page-services-ntpd-gps">WebCfg - Services: NTP Serial GPS</option><option value="page-services-ntpd">WebCfg - Services: NTP Settings</option><option value="page-services-pppoeserver">WebCfg - Services: PPPoE Server</option><option value="page-services-pppoeserver-edit">WebCfg - Services: PPPoE Server: Edit</option><option value="page-services-rfc2136edit">WebCfg - Services: RFC 2136 Client: Edit</option><option value="page-services-rfc2136clients">WebCfg - Services: RFC 2136 Clients</option><option value="page-services-router-advertisement">WebCfg - Services: Router Advertisement</option><option value="page-services-snmp">WebCfg - Services: SNMP</option><option value="page-services-upnp">WebCfg - Services: UPnP IGD &amp; PCP</option><option value="page-services-wakeonlan">WebCfg - Services: Wake-on-LAN</option><option value="page-services-wakeonlan-edit">WebCfg - Services: Wake-on-LAN: Edit</option><option value="page-status-captiveportal">WebCfg - Status: Captive Portal</option><option value="page-status-captiveportal-voucher-rolls">WebCfg - Status: Captive Portal Voucher Rolls</option><option value="page-status-captiveportal-vouchers">WebCfg - Status: Captive Portal Vouchers</option><option value="page-status-captiveportal-expire">WebCfg - Status: Captive Portal: Expire Vouchers</option><option value="page-status-captiveportal-test">WebCfg - Status: Captive Portal: Test Vouchers</option><option value="page-status-carp">WebCfg - Status: CARP</option><option value="page-status-cpuload">WebCfg - Status: CPU load</option><option value="page-status-dhcpleases">WebCfg - Status: DHCP leases</option><option value="page-status-dhcpv6leases">WebCfg - Status: DHCPv6 leases</option><option value="page-status-dns-resolver">WebCfg - Status: DNS Resolver</option><option value="page-status-filterreloadstatus">WebCfg - Status: Filter Reload Status</option><option value="page-status-gatewaygroups">WebCfg - Status: Gateway Groups</option><option value="page-status-gateways">WebCfg - Status: Gateways</option><option value="page-status-interfaces">WebCfg - Status: Interfaces</option><option value="page-status-ipsec">WebCfg - Status: IPsec</option><option value="page-status-ipsec-leases">WebCfg - Status: IPsec: Leases</option><option value="page-status-ipsec-sad">WebCfg - Status: IPsec: SADs</option><option value="page-status-ipsec-spd">WebCfg - Status: IPsec: SPD</option><option value="page-diagnostics-logs-dhcp">WebCfg - Status: Logs: DHCP</option><option value="page-diagnostics-logs-firewall">WebCfg - Status: Logs: Firewall</option><option value="page-diagnostics-logs-gateways">WebCfg - Status: Logs: Gateways</option><option value="page-diagnostics-logs-resolver">WebCfg - Status: Logs: Resolver</option><option value="page-diagnostics-logs-settings">WebCfg - Status: Logs: Settings</option><option value="page-diagnostics-logs-system">WebCfg - Status: Logs: System</option><option value="page-diagnostics-logs-pptpvpn">WebCfg - Status: Logs: VPN</option><option value="page-status-monitoring">WebCfg - Status: Monitoring</option><option value="page-status-ntp">WebCfg - Status: NTP</option><option value="page-status-openvpn">WebCfg - Status: OpenVPN</option><option value="page-status-packagelogs">WebCfg - Status: Package logs</option><option value="page-status-services">WebCfg - Status: Services</option><option value="page-diagnostics-logs-firewall-dynamic">WebCfg - Status: System Logs: Firewall (Dynamic View)</option><option value="page-diagnostics-logs-firewall-summary">WebCfg - Status: System Logs: Firewall Log Summary</option><option value="page-status-systemlogs-ipsecvpn">WebCfg - Status: System Logs: IPsec VPN</option><option value="page-status-systemlogs-ppp">WebCfg - Status: System Logs: IPsec VPN</option><option value="page-status-systemlogs-ntpd">WebCfg - Status: System Logs: NTP</option><option value="page-status-systemlogs-openvpn">WebCfg - Status: System Logs: OpenVPN</option><option value="page-status-systemlogs-portalauth">WebCfg - Status: System Logs: Portal Auth</option><option value="page-status-systemlogs-routing">WebCfg - Status: System Logs: Routing</option><option value="page-status-systemlogs-wireless">WebCfg - Status: System Logs: Wireless</option><option value="page-status-trafficgraph">WebCfg - Status: Traffic Graph</option><option value="page-status-trafficshaper-queues">WebCfg - Status: Traffic Shaper: Queues</option><option value="page-status-upnpstatus">WebCfg - Status: UPnP IGD &amp; PCP</option><option value="page-diagnostics-wirelessstatus">WebCfg - Status: Wireless</option><option value="page-system-advanced-admin">WebCfg - System: Advanced: Admin Access Page</option><option value="page-system-advanced-firewall">WebCfg - System: Advanced: Firewall &amp; NAT</option><option value="page-system-advanced-misc">WebCfg - System: Advanced: Miscellaneous</option><option value="page-system-advanced-network">WebCfg - System: Advanced: Networking</option><option value="page-system-advanced-notifications">WebCfg - System: Advanced: Notifications</option><option value="page-system-advanced-sysctl">WebCfg - System: Advanced: Tunables</option><option value="page-system-authservers">WebCfg - System: Authentication Servers</option><option value="page-system-camanager">WebCfg - System: CA Manager</option><option value="page-system-certmanager">WebCfg - System: Certificate Manager</option><option value="page-system-certmanager-renew">WebCfg - System: Certificate Manager: Renew or Reissue CA/Certificate</option><option value="page-system-crlmanager">WebCfg - System: CRL Manager</option><option value="page-system-gatewaygroups">WebCfg - System: Gateway Groups</option><option value="page-system-gateways">WebCfg - System: Gateways</option><option value="page-system-gateways-editgateway">WebCfg - System: Gateways: Edit Gateway</option><option value="page-system-gateways-editgatewaygroups">WebCfg - System: Gateways: Edit Gateway Groups</option><option value="page-system-generalsetup">WebCfg - System: General Setup</option><option value="page-system-groupmanager">WebCfg - System: Group Manager</option><option value="page-system-groupmanager-addprivs">WebCfg - System: Group Manager: Add Privileges</option><option value="page-system-hasync">WebCfg - System: High Availability Sync</option><option value="page-system-login-logout">WebCfg - System: Login / Logout / Dashboard</option><option value="page-system-packagemanager">WebCfg - System: Package Manager</option><option value="page-system-packagemanager-installpackage">WebCfg - System: Package Manager: Install Package</option><option value="page-system-packagemanager-installed">WebCfg - System: Package Manager: Installed</option><option value="page-system-register">WebCfg - System: Register</option><option value="page-system-staticroutes">WebCfg - System: Static Routes</option><option value="page-system-staticroutes-editroute">WebCfg - System: Static Routes: Edit route</option><option value="page-system-update-settings">WebCfg - System: Update: Settings</option><option value="page-system-usermanager">WebCfg - System: User Manager</option><option value="page-system-usermanager-addprivs">WebCfg - System: User Manager: Add Privileges</option><option value="page-system-usermanager-settings">WebCfg - System: User Manager: Settings</option><option value="page-system-usermanager-passwordmg">WebCfg - System: User Password Manager</option><option value="page-system-user-settings">WebCfg - System: User Settings</option><option value="page-vpn-ipsec">WebCfg - VPN: IPsec</option><option value="page-vpn-ipsec-editphase1">WebCfg - VPN: IPsec: Edit Phase 1</option><option value="page-vpn-ipsec-editphase2">WebCfg - VPN: IPsec: Edit Phase 2</option><option value="page-vpn-ipsec-editkeys">WebCfg - VPN: IPsec: Edit Pre-Shared Keys</option><option value="page-vpn-ipsec-mobile">WebCfg - VPN: IPsec: Mobile</option><option value="page-vpn-ipsec-listkeys">WebCfg - VPN: IPsec: Pre-Shared Keys List</option><option value="page-vpn-ipsec-settings">WebCfg - VPN: IPsec: Settings</option><option value="page-vpn-vpnl2tp">WebCfg - VPN: L2TP</option><option value="page-vpn-vpnl2tp-users">WebCfg - VPN: L2TP: Users</option><option value="page-vpn-vpnl2tp-users-edit">WebCfg - VPN: L2TP: Users: Edit</option><option value="page-pfsensewizardsubsystem">WebCfg - Wizard Subsystem</option><option value="page-xmlrpcinterfacestats">WebCfg - XMLRPC Interface Stats</option><option value="page-xmlrpclibrary">WebCfg - XMLRPC Library</option>
+	</select>
+		
+
+		<span class="help-block">Hold down CTRL (PC)/COMMAND (Mac) key to select multiple items.</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Shadow</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control shadowselect" name="shadow[]" id="shadow[]" multiple="multiple" size="20">
+		<option value="system-xmlrpc-ha-sync">System - HA node sync</option><option value="user-config-readonly">User - Config: Deny Config Write</option><option value="user-view-notices">User - Notices: View</option><option value="user-view-clear-notices">User - Notices: View and Clear</option><option value="user-services-captiveportal-login">User - Services: Captive Portal login</option><option value="user-copy-files">User - System: Copy files (scp)</option><option value="user-copy-files-chroot">User - System: Copy files to home directory (chrooted scp)</option><option value="user-shell-access">User - System: Shell account access</option><option value="user-ssh-tunnel">User - System: SSH tunneling</option><option value="user-ipsec-xauth-dialin">User - VPN: IPsec xauth Dialin</option><option value="user-l2tp-dialin">User - VPN: L2TP Dialin</option><option value="user-pppoe-dialin">User - VPN: PPPOE Dialin</option><option value="page-getqueuestats">WebCfg - AJAX: Get Queue Stats</option><option value="page-getserviceproviders">WebCfg - AJAX: Get Service Providers</option><option value="page-getstats">WebCfg - AJAX: Get Stats</option><option value="page-all">WebCfg - All pages</option><option value="page-diagnostics-crash-reporter">WebCfg - Crash Reporter</option><option value="page-dashboard-all">WebCfg - Dashboard (all)</option><option value="page-dashboard-widgets">WebCfg - Dashboard widgets (direct access).</option><option value="page-diagnostics-arptable">WebCfg - Diagnostics: ARP Table</option><option value="page-diagnostics-authentication">WebCfg - Diagnostics: Authentication</option><option value="page-diagnostics-backup-restore">WebCfg - Diagnostics: Backup &amp; Restore</option><option value="page-diagnostics-command">WebCfg - Diagnostics: Command</option><option value="page-diagnostics-configurationhistory">WebCfg - Diagnostics: Configuration History</option><option value="page-diagnostics-cpuutilization">WebCfg - Diagnostics: CPU Utilization</option><option value="page-diagnostics-dns">WebCfg - Diagnostics: DNS Lookup</option><option value="page-diagnostics-edit">WebCfg - Diagnostics: Edit File</option><option value="page-diagnostics-factorydefaults">WebCfg - Diagnostics: Factory defaults</option><option value="page-diagnostics-gmirror">WebCfg - Diagnostics: GEOM Mirrors</option><option value="page-diagnostics-haltsystem">WebCfg - Diagnostics: Halt system</option><option value="page-diagnostics-interfacetraffic">WebCfg - Diagnostics: Interface Traffic</option><option value="page-diagnostics-limiter-info">WebCfg - Diagnostics: Limiter Info</option><option value="page-diagnostics-ndptable">WebCfg - Diagnostics: NDP Table</option><option value="page-diagnostics-packetcapture">WebCfg - Diagnostics: Packet Capture</option><option value="page-diagnostics-tables">WebCfg - Diagnostics: pf Table IP addresses</option><option value="page-diagnostics-pf-info">WebCfg - Diagnostics: pfInfo</option><option value="page-diagnostics-system-pftop">WebCfg - Diagnostics: pfTop</option><option value="page-diagnostics-ping">WebCfg - Diagnostics: Ping</option><option value="page-diagnostics-rebootsystem">WebCfg - Diagnostics: Reboot System</option><option value="page-diagnostics-resetstate">WebCfg - Diagnostics: Reset states</option><option value="page-diagnostics-routingtables">WebCfg - Diagnostics: Routing tables</option><option value="page-diagnostics-smart">WebCfg - Diagnostics: S.M.A.R.T. Status</option><option value="page-diagnostics-sourcetracking">WebCfg - Diagnostics: Show Source Tracking</option><option value="page-diagnostics-showstates">WebCfg - Diagnostics: Show States</option><option value="page-diagnostics-sockets">WebCfg - Diagnostics: Sockets</option><option value="page-diagnostics-statessummary">WebCfg - Diagnostics: States Summary</option><option value="page-diagnostics-system-activity">WebCfg - Diagnostics: System Activity</option><option value="page-diagnostics-testport">WebCfg - Diagnostics: Test Port</option><option value="page-diagnostics-traceroute">WebCfg - Diagnostics: Traceroute</option><option value="page-firewall-alias-edit">WebCfg - Firewall: Alias: Edit</option><option value="page-firewall-alias-import">WebCfg - Firewall: Alias: Import</option><option value="page-firewall-aliases">WebCfg - Firewall: Aliases</option><option value="page-firewall-easyrule">WebCfg - Firewall: EasyRule add/status</option><option value="page-firewall-nat-1-1">WebCfg - Firewall: NAT: 1:1</option><option value="page-firewall-nat-1-1-edit">WebCfg - Firewall: NAT: 1:1: Edit</option><option value="page-firewall-nat-npt">WebCfg - Firewall: NAT: NPt</option><option value="page-firewall-nat-npt-edit">WebCfg - Firewall: NAT: NPt: Edit</option><option value="page-firewall-nat-outbound">WebCfg - Firewall: NAT: Outbound</option><option value="page-firewall-nat-outbound-edit">WebCfg - Firewall: NAT: Outbound: Edit</option><option value="page-firewall-nat-portforward">WebCfg - Firewall: NAT: Port Forward</option><option value="page-firewall-nat-portforward-edit">WebCfg - Firewall: NAT: Port Forward: Edit</option><option value="page-firewall-rules">WebCfg - Firewall: Rules</option><option value="page-firewall-rules-edit">WebCfg - Firewall: Rules: Edit</option><option value="page-firewall-schedules">WebCfg - Firewall: Schedules</option><option value="page-firewall-schedules-edit">WebCfg - Firewall: Schedules: Edit</option><option value="page-firewall-trafficshaper">WebCfg - Firewall: Traffic Shaper</option><option value="page-firewall-trafficshaper-limiter">WebCfg - Firewall: Traffic Shaper: Limiters</option><option value="page-firewall-trafficshaper-queues">WebCfg - Firewall: Traffic Shaper: Queues</option><option value="page-firewall-trafficshaper-wizard">WebCfg - Firewall: Traffic Shaper: Wizard</option><option value="page-firewall-virtualipaddress-edit">WebCfg - Firewall: Virtual IP Address: Edit</option><option value="page-firewall-virtualipaddresses">WebCfg - Firewall: Virtual IP Addresses</option><option value="page-help-all">WebCfg - Help pages</option><option value="page-hidden-detailedstatus">WebCfg - Hidden: Detailed Status</option><option value="page-hidden-uploadconfiguration">WebCfg - Hidden: Upload Configuration</option><option value="page-interfaces-bridge">WebCfg - Interfaces: Bridge</option><option value="page-interfaces-bridge-edit">WebCfg - Interfaces: Bridge edit</option><option value="page-interfaces-gif">WebCfg - Interfaces: GIF</option><option value="page-interfaces-gif-edit">WebCfg - Interfaces: GIF: Edit</option><option value="page-interfaces-gre">WebCfg - Interfaces: GRE</option><option value="page-interfaces-gre-edit">WebCfg - Interfaces: GRE: Edit</option><option value="page-interfaces-groups">WebCfg - Interfaces: Groups</option><option value="page-interfaces-groups-edit">WebCfg - Interfaces: Groups: Edit</option><option value="page-interfaces-assignnetworkports">WebCfg - Interfaces: Interface Assignments</option><option value="page-interfaces-lagg">WebCfg - Interfaces: LAGG:</option><option value="page-interfaces-lagg-edit">WebCfg - Interfaces: LAGG: Edit</option><option value="page-interfaces-ppps">WebCfg - Interfaces: PPPs</option><option value="page-interfaces-ppps-edit">WebCfg - Interfaces: PPPs: Edit</option><option value="page-interfaces-qinq">WebCfg - Interfaces: QinQ</option><option value="page-interfaces-qinq-edit">WebCfg - Interfaces: QinQ: Edit</option><option value="page-interfaces-vlan">WebCfg - Interfaces: VLAN</option><option value="page-interfaces-vlan-edit">WebCfg - Interfaces: VLAN: Edit</option><option value="page-interfaces">WebCfg - Interfaces: WAN</option><option value="page-interfaces-wireless">WebCfg - Interfaces: Wireless</option><option value="page-interfaces-wireless-edit">WebCfg - Interfaces: Wireless: Edit</option><option value="page-openvpn-csc">WebCfg - OpenVPN: Client Specific Override</option><option value="page-openvpn-csc-advanced">WebCfg - OpenVPN: Client Specific Override Edit Advanced</option><option value="page-openvpn-client">WebCfg - OpenVPN: Clients</option><option value="page-openvpn-server-advanced">WebCfg - OpenVPN: Clients Edit Advanced</option><option value="page-openvpn-server">WebCfg - OpenVPN: Servers</option><option value="page-openvpn-client-advanced">WebCfg - OpenVPN: Servers Edit Advanced</option><option value="page-package-edit">WebCfg - Package: Edit</option><option value="page-package-settings">WebCfg - Package: Settings</option><option value="page-services-acb-backup">WebCfg - Services: Auto Config Backup: Backup Now</option><option value="page-services-acb-changekey">WebCfg - Services: Auto Config Backup: Change Device Key</option><option value="page-services-acb">WebCfg - Services: Auto Config Backup: Restore</option><option value="page-services-acb-settings">WebCfg - Services: Auto Config Backup: Settings</option><option value="page-services-captiveportal">WebCfg - Services: Captive Portal</option><option value="page-services-captiveportal-hasync">WebCfg - Services: Captive Portal HA</option><option value="page-services-captiveportal-voucher-edit">WebCfg - Services: Captive Portal Voucher Rolls</option><option value="page-services-captiveportal-vouchers">WebCfg - Services: Captive Portal Vouchers</option><option value="page-services-captiveportal-zones">WebCfg - Services: Captive Portal Zones</option><option value="page-services-captiveportal-allowedhostnames">WebCfg - Services: Captive Portal: Allowed Hostnames</option><option value="page-services-captiveportal-allowedips">WebCfg - Services: Captive Portal: Allowed IPs</option><option value="page-services-captiveportal-editallowedhostnames">WebCfg - Services: Captive Portal: Edit Allowed Hostnames</option><option value="page-services-captiveportal-editallowedips">WebCfg - Services: Captive Portal: Edit Allowed IPs</option><option value="page-services-captiveportal-editmacaddresses">WebCfg - Services: Captive Portal: Edit MAC Addresses</option><option value="page-services-captiveportal-editzones">WebCfg - Services: Captive Portal: Edit Zones</option><option value="page-services-captiveportal-filemanager">WebCfg - Services: Captive Portal: File Manager</option><option value="page-services-captiveportal-macaddresses">WebCfg - Services: Captive Portal: Mac Addresses</option><option value="page-services-checkipservices">WebCfg - Services: Check IP Service</option><option value="page-services-checkipedit">WebCfg - Services: Check IP Service: Edit</option><option value="page-services-dhcprelay">WebCfg - Services: DHCP Relay</option><option value="page-services-dhcpserver">WebCfg - Services: DHCP Server</option><option value="page-services-dhcpserver-editstaticmapping">WebCfg - Services: DHCP Server: Edit static mapping</option><option value="page-services-dhcpserver-settings">WebCfg - Services: DHCP Server: Settings</option><option value="page-services-dhcpv6relay">WebCfg - Services: DHCPv6 Relay</option><option value="page-services-dhcpv6server">WebCfg - Services: DHCPv6 Server</option><option value="page-services-dhcpserverv6-editstaticmapping">WebCfg - Services: DHCPv6 Server: Edit static mapping</option><option value="page-services-dhcpv6server-settings">WebCfg - Services: DHCPv6 Server: Settings</option><option value="page-services-dnsforwarder">WebCfg - Services: DNS Forwarder</option><option value="page-services-dnsforwarder-editdomainoverride">WebCfg - Services: DNS Forwarder: Edit Domain Override</option><option value="page-services-dnsforwarder-edithost">WebCfg - Services: DNS Forwarder: Edit host</option><option value="page-services-dnsresolver">WebCfg - Services: DNS Resolver</option><option value="page-services-dnsresolver-acls">WebCfg - Services: DNS Resolver: Access Lists</option><option value="page-services-dnsresolver-advanced">WebCfg - Services: DNS Resolver: Advanced</option><option value="page-services-dnsresolver-editdomainoverride">WebCfg - Services: DNS Resolver: Edit Domain Override</option><option value="page-services-dnsresolver-edithost">WebCfg - Services: DNS Resolver: Edit host</option><option value="page-services-dynamicdnsclient">WebCfg - Services: Dynamic DNS client</option><option value="page-services-dynamicdnsclients">WebCfg - Services: Dynamic DNS clients</option><option value="page-services-igmpproxy">WebCfg - Services: IGMP Proxy</option><option value="page-services-igmpproxy-edit">WebCfg - Services: IGMP Proxy: Edit</option><option value="page-services-ntpd-acls">WebCfg - Services: NTP ACL Settings</option><option value="page-services-ntpd-pps">WebCfg - Services: NTP PPS</option><option value="page-services-ntpd-gps">WebCfg - Services: NTP Serial GPS</option><option value="page-services-ntpd">WebCfg - Services: NTP Settings</option><option value="page-services-pppoeserver">WebCfg - Services: PPPoE Server</option><option value="page-services-pppoeserver-edit">WebCfg - Services: PPPoE Server: Edit</option><option value="page-services-rfc2136edit">WebCfg - Services: RFC 2136 Client: Edit</option><option value="page-services-rfc2136clients">WebCfg - Services: RFC 2136 Clients</option><option value="page-services-router-advertisement">WebCfg - Services: Router Advertisement</option><option value="page-services-snmp">WebCfg - Services: SNMP</option><option value="page-services-upnp">WebCfg - Services: UPnP IGD &amp; PCP</option><option value="page-services-wakeonlan">WebCfg - Services: Wake-on-LAN</option><option value="page-services-wakeonlan-edit">WebCfg - Services: Wake-on-LAN: Edit</option><option value="page-status-captiveportal">WebCfg - Status: Captive Portal</option><option value="page-status-captiveportal-voucher-rolls">WebCfg - Status: Captive Portal Voucher Rolls</option><option value="page-status-captiveportal-vouchers">WebCfg - Status: Captive Portal Vouchers</option><option value="page-status-captiveportal-expire">WebCfg - Status: Captive Portal: Expire Vouchers</option><option value="page-status-captiveportal-test">WebCfg - Status: Captive Portal: Test Vouchers</option><option value="page-status-carp">WebCfg - Status: CARP</option><option value="page-status-cpuload">WebCfg - Status: CPU load</option><option value="page-status-dhcpleases">WebCfg - Status: DHCP leases</option><option value="page-status-dhcpv6leases">WebCfg - Status: DHCPv6 leases</option><option value="page-status-dns-resolver">WebCfg - Status: DNS Resolver</option><option value="page-status-filterreloadstatus">WebCfg - Status: Filter Reload Status</option><option value="page-status-gatewaygroups">WebCfg - Status: Gateway Groups</option><option value="page-status-gateways">WebCfg - Status: Gateways</option><option value="page-status-interfaces">WebCfg - Status: Interfaces</option><option value="page-status-ipsec">WebCfg - Status: IPsec</option><option value="page-status-ipsec-leases">WebCfg - Status: IPsec: Leases</option><option value="page-status-ipsec-sad">WebCfg - Status: IPsec: SADs</option><option value="page-status-ipsec-spd">WebCfg - Status: IPsec: SPD</option><option value="page-diagnostics-logs-dhcp">WebCfg - Status: Logs: DHCP</option><option value="page-diagnostics-logs-firewall">WebCfg - Status: Logs: Firewall</option><option value="page-diagnostics-logs-gateways">WebCfg - Status: Logs: Gateways</option><option value="page-diagnostics-logs-resolver">WebCfg - Status: Logs: Resolver</option><option value="page-diagnostics-logs-settings">WebCfg - Status: Logs: Settings</option><option value="page-diagnostics-logs-system">WebCfg - Status: Logs: System</option><option value="page-diagnostics-logs-pptpvpn">WebCfg - Status: Logs: VPN</option><option value="page-status-monitoring">WebCfg - Status: Monitoring</option><option value="page-status-ntp">WebCfg - Status: NTP</option><option value="page-status-openvpn">WebCfg - Status: OpenVPN</option><option value="page-status-packagelogs">WebCfg - Status: Package logs</option><option value="page-status-services">WebCfg - Status: Services</option><option value="page-diagnostics-logs-firewall-dynamic">WebCfg - Status: System Logs: Firewall (Dynamic View)</option><option value="page-diagnostics-logs-firewall-summary">WebCfg - Status: System Logs: Firewall Log Summary</option><option value="page-status-systemlogs-ipsecvpn">WebCfg - Status: System Logs: IPsec VPN</option><option value="page-status-systemlogs-ppp">WebCfg - Status: System Logs: IPsec VPN</option><option value="page-status-systemlogs-ntpd">WebCfg - Status: System Logs: NTP</option><option value="page-status-systemlogs-openvpn">WebCfg - Status: System Logs: OpenVPN</option><option value="page-status-systemlogs-portalauth">WebCfg - Status: System Logs: Portal Auth</option><option value="page-status-systemlogs-routing">WebCfg - Status: System Logs: Routing</option><option value="page-status-systemlogs-wireless">WebCfg - Status: System Logs: Wireless</option><option value="page-status-trafficgraph">WebCfg - Status: Traffic Graph</option><option value="page-status-trafficshaper-queues">WebCfg - Status: Traffic Shaper: Queues</option><option value="page-status-upnpstatus">WebCfg - Status: UPnP IGD &amp; PCP</option><option value="page-diagnostics-wirelessstatus">WebCfg - Status: Wireless</option><option value="page-system-advanced-admin">WebCfg - System: Advanced: Admin Access Page</option><option value="page-system-advanced-firewall">WebCfg - System: Advanced: Firewall &amp; NAT</option><option value="page-system-advanced-misc">WebCfg - System: Advanced: Miscellaneous</option><option value="page-system-advanced-network">WebCfg - System: Advanced: Networking</option><option value="page-system-advanced-notifications">WebCfg - System: Advanced: Notifications</option><option value="page-system-advanced-sysctl">WebCfg - System: Advanced: Tunables</option><option value="page-system-authservers">WebCfg - System: Authentication Servers</option><option value="page-system-camanager">WebCfg - System: CA Manager</option><option value="page-system-certmanager">WebCfg - System: Certificate Manager</option><option value="page-system-certmanager-renew">WebCfg - System: Certificate Manager: Renew or Reissue CA/Certificate</option><option value="page-system-crlmanager">WebCfg - System: CRL Manager</option><option value="page-system-gatewaygroups">WebCfg - System: Gateway Groups</option><option value="page-system-gateways">WebCfg - System: Gateways</option><option value="page-system-gateways-editgateway">WebCfg - System: Gateways: Edit Gateway</option><option value="page-system-gateways-editgatewaygroups">WebCfg - System: Gateways: Edit Gateway Groups</option><option value="page-system-generalsetup">WebCfg - System: General Setup</option><option value="page-system-groupmanager">WebCfg - System: Group Manager</option><option value="page-system-groupmanager-addprivs">WebCfg - System: Group Manager: Add Privileges</option><option value="page-system-hasync">WebCfg - System: High Availability Sync</option><option value="page-system-login-logout">WebCfg - System: Login / Logout / Dashboard</option><option value="page-system-packagemanager">WebCfg - System: Package Manager</option><option value="page-system-packagemanager-installpackage">WebCfg - System: Package Manager: Install Package</option><option value="page-system-packagemanager-installed">WebCfg - System: Package Manager: Installed</option><option value="page-system-register">WebCfg - System: Register</option><option value="page-system-staticroutes">WebCfg - System: Static Routes</option><option value="page-system-staticroutes-editroute">WebCfg - System: Static Routes: Edit route</option><option value="page-system-update-settings">WebCfg - System: Update: Settings</option><option value="page-system-usermanager">WebCfg - System: User Manager</option><option value="page-system-usermanager-addprivs">WebCfg - System: User Manager: Add Privileges</option><option value="page-system-usermanager-settings">WebCfg - System: User Manager: Settings</option><option value="page-system-usermanager-passwordmg">WebCfg - System: User Password Manager</option><option value="page-system-user-settings">WebCfg - System: User Settings</option><option value="page-vpn-ipsec">WebCfg - VPN: IPsec</option><option value="page-vpn-ipsec-editphase1">WebCfg - VPN: IPsec: Edit Phase 1</option><option value="page-vpn-ipsec-editphase2">WebCfg - VPN: IPsec: Edit Phase 2</option><option value="page-vpn-ipsec-editkeys">WebCfg - VPN: IPsec: Edit Pre-Shared Keys</option><option value="page-vpn-ipsec-mobile">WebCfg - VPN: IPsec: Mobile</option><option value="page-vpn-ipsec-listkeys">WebCfg - VPN: IPsec: Pre-Shared Keys List</option><option value="page-vpn-ipsec-settings">WebCfg - VPN: IPsec: Settings</option><option value="page-vpn-vpnl2tp">WebCfg - VPN: L2TP</option><option value="page-vpn-vpnl2tp-users">WebCfg - VPN: L2TP: Users</option><option value="page-vpn-vpnl2tp-users-edit">WebCfg - VPN: L2TP: Users: Edit</option><option value="page-pfsensewizardsubsystem">WebCfg - Wizard Subsystem</option><option value="page-xmlrpcinterfacestats">WebCfg - XMLRPC Interface Stats</option><option value="page-xmlrpclibrary">WebCfg - XMLRPC Library</option>
+	</select>
+		
+
+		<span class="help-block">Hold down CTRL (PC)/COMMAND (Mac) key to select multiple items.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Filter</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filtertxt" id="filtertxt" type="text">
+		
+
+		<span class="help-block">Show only the choices containing this term</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Privilege information</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<span class="help-block">The following privileges effectively give administrator-level access to users in the group because the user gains access to execute general commands, edit system files,  modify users, change passwords or similar:<br><br>User - System: Copy files (scp)<br>User - System: Shell account access<br>System - HA node sync<br>WebCfg - All pages<br>WebCfg - Diagnostics: Backup &amp; Restore<br>WebCfg - Diagnostics: Command<br>WebCfg - Diagnostics: Configuration History<br>WebCfg - Diagnostics: Edit File<br>WebCfg - Diagnostics: Factory defaults<br>WebCfg - OpenVPN: Servers Edit Advanced<br>WebCfg - OpenVPN: Client Specific Override Edit Advanced<br>WebCfg - OpenVPN: Clients Edit Advanced<br>WebCfg - System: Authentication Servers<br>WebCfg - System: Group Manager<br>WebCfg - System: Group Manager: Add Privileges<br>WebCfg - System: User Manager<br>WebCfg - System: User Manager: Add Privileges<br>WebCfg - System: User Manager: Settings<br><br>Please take care when granting these privileges.</span>
+		
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div><input class="form-control" name="groupid" id="groupid" type="hidden" value="0"><div class="col-sm-10 col-sm-offset-2"><button class="btn btn-primary" type="submit" value="Save" name="save" id="save"><i class="fa-solid fa-save icon-embed-btn"> </i>Save</button><button class="btn btn btn-info" type="button" value="Filter" name="btnfilter" id="btnfilter"><i class="fa-solid fa-filter icon-embed-btn"> </i>Filter</button><button class="btn btn btn-warning" type="button" value="Clear" name="btnclear" id="btnclear"><i class="fa-solid fa-times icon-embed-btn"> </i>Clear</button></div>
+	</form><div class="panel panel-body alert-info col-sm-10 col-sm-offset-2" id="pdesc">Select a privilege from the list above for a description</div>
+
+<script type="text/javascript">
+//<![CDATA[
+events.push(function() {
+
+var descs = new Array();
+descs[0] = 'Allow access to authenticate this user for HA sync via XMLRPC (This privilege effectively gives administrator-level access to users in the group)';
+descs[1] = 'If present, ignores requests from this user to write config.xml.';
+descs[2] = 'This user can view system notices.';
+descs[3] = 'This user can view and clear system notices.';
+descs[4] = 'Indicates whether the user is able to login on the captive portal.';
+descs[5] = 'Indicates whether this user is allowed to copy files onto the pfSense appliance via SCP/SFTP. (This privilege effectively gives administrator-level access to users in the group)';
+descs[6] = 'Indicates whether this user is allowed to copy files to the home directory via SCP/SFTP.Note: User - System - Copy files (scp) conflicts with this privilege.Warning: Manual chroot setup required, see /usr/local/etc/rc.d/scponlyc.';
+descs[7] = 'Indicates whether the user is able to login for example via SSH. (This privilege effectively gives administrator-level access to users in the group)';
+descs[8] = 'Indicates whether the user is able to login for tunneling via SSH when they have no shell access. Note: User - System - Copy files (scp) and System: Copy files to home directory (chrooted scp) conflict with this privilege.';
+descs[9] = 'Indicates whether the user is allowed to dial in via IPsec xauth (Note: Does not allow shell access, but may allow the user to create SSH tunnels)';
+descs[10] = 'Indicates whether the user is allowed to dial in via L2TP';
+descs[11] = 'Indicates whether the user is allowed to dial in via PPPOE';
+descs[12] = 'Allow access to the \'AJAX: Get Stats\' page.';
+descs[13] = 'Allow access to the \'AJAX: Service Providers\' page.';
+descs[14] = 'Allow access to the \'AJAX: Get Stats\' page.';
+descs[15] = 'Allow access to all pages (This privilege effectively gives administrator-level access to users in the group)';
+descs[16] = 'Allow access to view, download, and delete crash reports.';
+descs[17] = 'Allow access to all pages required for the dashboard.';
+descs[18] = 'Allow direct access to all Dashboard widget pages, required for some widgets using AJAX.';
+descs[19] = 'Allow access to the \'Diagnostics: ARP Table\' page.';
+descs[20] = 'Allow access to the \'Diagnostics: Authentication\' page.';
+descs[21] = 'Allow access to the \'Diagnostics: Backup & Restore\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[22] = 'Allow access to the \'Diagnostics: Command\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[23] = 'Allow access to the \'Diagnostics: Configuration History\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[24] = 'Allow access to the \'Diagnostics: CPU Utilization\' page.';
+descs[25] = 'Allow access to the \'Diagnostics: DNS Lookup\' page.';
+descs[26] = 'Allow access to the \'Diagnostics: Edit File\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[27] = 'Allow access to the \'Diagnostics: Factory defaults\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[28] = 'Allow access to the \'Diagnostics: GEOM Mirrors\' page.';
+descs[29] = 'Allow access to the \'Diagnostics: Halt system\' page.';
+descs[30] = 'Allow access to the \'Diagnostics: Interface Traffic\' page.';
+descs[31] = 'Allows access to the \'Diagnostics: Limiter Info\' page';
+descs[32] = 'Allow access to the \'Diagnostics: NDP Table\' page.';
+descs[33] = 'Allow access to the \'Diagnostics: Packet Capture\' page.';
+descs[34] = 'Allow access to the \'Diagnostics: Tables\' page.';
+descs[35] = 'Allows access to the \'Diagnostics: pfInfo\' page';
+descs[36] = 'Allows access to the \'Diagnostics: pfTop\' page';
+descs[37] = 'Allow access to the \'Diagnostics: Ping\' page.';
+descs[38] = 'Allow access to the \'Diagnostics: Reboot System\' page.';
+descs[39] = 'Allow access to the \'Diagnostics: Reset states\' page.';
+descs[40] = 'Allow access to the \'Diagnostics: Routing tables\' page.';
+descs[41] = 'Allow access to the \'Diagnostics: S.M.A.R.T. Status\' page.';
+descs[42] = 'Allow access to the \'Diagnostics: Show Source Tracking\' page.';
+descs[43] = 'Allow access to the \'Diagnostics: Show States\' page.';
+descs[44] = 'Allow access to the \'Diagnostics: Sockets\' page.';
+descs[45] = 'Allow access to the \'Diagnostics: States Summary\' page.';
+descs[46] = 'Allows access to the \'Diagnostics: System Activity\' page';
+descs[47] = 'Allow access to the \'Diagnostics: Test Port\' page.';
+descs[48] = 'Allow access to the \'Diagnostics: Traceroute\' page.';
+descs[49] = 'Allow access to the \'Firewall: Alias: Edit\' page.';
+descs[50] = 'Allow access to the \'Firewall: Alias: Import\' page.';
+descs[51] = 'Allow access to the \'Firewall: Aliases\' page.';
+descs[52] = 'Allow access to the \'Firewall: EasyRule\' add/status page.';
+descs[53] = 'Allow access to the \'Firewall: NAT: 1:1\' page.';
+descs[54] = 'Allow access to the \'Firewall: NAT: 1:1: Edit\' page.';
+descs[55] = 'Allow access to the \'Firewall: NAT: NPt\' page.';
+descs[56] = 'Allow access to the \'Firewall: NAT: NPt: Edit\' page.';
+descs[57] = 'Allow access to the \'Firewall: NAT: Outbound\' page.';
+descs[58] = 'Allow access to the \'Firewall: NAT: Outbound: Edit\' page.';
+descs[59] = 'Allow access to the \'Firewall: NAT: Port Forward\' page.';
+descs[60] = 'Allow access to the \'Firewall: NAT: Port Forward: Edit\' page.';
+descs[61] = 'Allow access to the \'Firewall: Rules\' page.';
+descs[62] = 'Allow access to the \'Firewall: Rules: Edit\' page.';
+descs[63] = 'Allow access to the \'Firewall: Schedules\' page.';
+descs[64] = 'Allow access to the \'Firewall: Schedules: Edit\' page.';
+descs[65] = 'Allow access to the \'Firewall: Traffic Shaper\' page.';
+descs[66] = 'Allow access to the \'Firewall: Traffic Shaper: Limiters\' page.';
+descs[67] = 'Allow access to the \'Firewall: Traffic Shaper: Queues\' page.';
+descs[68] = 'Allow access to the \'Firewall: Traffic Shaper: Wizard\' page.';
+descs[69] = 'Allow access to the \'Firewall: Virtual IP Address: Edit\' page.';
+descs[70] = 'Allow access to the \'Firewall: Virtual IP Addresses\' page.';
+descs[71] = 'Show all items on help menu and allow access to Help shortcut links';
+descs[72] = 'Allow access to the \'Hidden: Detailed Status\' page.';
+descs[73] = 'Allow access to the \'Hidden: Upload Configuration\' page.';
+descs[74] = 'Allow access to the \'Interfaces: Bridge\' page.';
+descs[75] = 'Allow access to the \'Interfaces: Bridge : Edit\' page.';
+descs[76] = 'Allow access to the \'Interfaces: GIF\' page.';
+descs[77] = 'Allow access to the \'Interfaces: GIF: Edit\' page.';
+descs[78] = 'Allow access to the \'Interfaces: GRE\' page.';
+descs[79] = 'Allow access to the \'Interfaces: GRE: Edit\' page.';
+descs[80] = 'Create interface groups';
+descs[81] = 'Allow access to the \'Interfaces: Groups: Edit\' page.';
+descs[82] = 'Allow access to the \'Interfaces: Interface Assignments\' page.';
+descs[83] = 'Allow access to the \'Interfaces: LAGG\' page.';
+descs[84] = 'Allow access to the \'Interfaces: LAGG: Edit\' page.';
+descs[85] = 'Allow access to the \'Interfaces: PPPs\' page.';
+descs[86] = 'Allow access to the \'Interfaces: PPPs: Edit\' page.';
+descs[87] = 'Allow access to the \'Interfaces: QinQ\' page.';
+descs[88] = 'Allow access to \'Interfaces: QinQ: Edit\' page';
+descs[89] = 'Allow access to the \'Interfaces: VLAN\' page.';
+descs[90] = 'Allow access to the \'Interfaces: VLAN: Edit\' page.';
+descs[91] = 'Allow access to the \'Interfaces\' page.';
+descs[92] = 'Allow access to the \'Interfaces: Wireless\' page.';
+descs[93] = 'Allow access to the \'Interfaces: Wireless: Edit\' page.';
+descs[94] = 'Allow access to the \'OpenVPN: Client Specific Override\' page.';
+descs[95] = 'Allow edit access to the \'OpenVPN: Client Specific Override\' advanced settings field. (This privilege effectively gives administrator-level access to users in the group)';
+descs[96] = 'Allow access to the \'OpenVPN: Clients\' page.';
+descs[97] = 'Allow edit access to the \'OpenVPN: Clients\' Advanced settings field. (This privilege effectively gives administrator-level access to users in the group)';
+descs[98] = 'Allow access to the \'OpenVPN: Servers\' page.';
+descs[99] = 'Allow edit access to the \'OpenVPN: Servers\' Advanced settings field. (This privilege effectively gives administrator-level access to users in the group)';
+descs[100] = 'Allow access to the \'Package: Edit\' page.';
+descs[101] = 'Allow access to the \'Package: Settings\' page.';
+descs[102] = 'Create a new auto config backup entry.';
+descs[103] = 'Change the auto config backup device key.';
+descs[104] = 'Restore from auto config backup.';
+descs[105] = 'Configure the auto config backup system.';
+descs[106] = 'Allow access to the \'Services: Captive Portal\' page.';
+descs[107] = 'Allow access to the \'Services: Captive Portal High Availability\' page.';
+descs[108] = 'Allow access to the \'Services: Captive Portal Edit Voucher Rolls\' page.';
+descs[109] = 'Allow access to the \'Services: Captive Portal Vouchers\' page.';
+descs[110] = 'Allow access to the \'Services: Captive Portal Zones\' page.';
+descs[111] = 'Allow access to the \'Services: Captive Portal: Allowed Hostnames\' page.';
+descs[112] = 'Allow access to the \'Services: Captive Portal: Allowed IPs\' page.';
+descs[113] = 'Allow access to the \'Services: Captive Portal: Edit Allowed Hostnames\' page.';
+descs[114] = 'Allow access to the \'Services: Captive Portal: Edit Allowed IPs\' page.';
+descs[115] = 'Allow access to the \'Services: Captive Portal: Edit MAC Addresses\' page.';
+descs[116] = 'Allow access to the \'Services: Captive Portal: Edit Zones\' page.';
+descs[117] = 'Allow access to the \'Services: Captive Portal: File Manager\' page.';
+descs[118] = 'Allow access to the \'Services: Captive Portal: Mac Addresses\' page.';
+descs[119] = 'Allow access to the \'Services: Check IP Service\' page.';
+descs[120] = 'Allow access to the \'Services: Check IP Service: Edit\' page.';
+descs[121] = 'Allow access to the \'Services: DHCP Relay\' page.';
+descs[122] = 'Allow access to the \'Services: DHCP Server\' page.';
+descs[123] = 'Allow access to the \'Services: DHCP Server: Edit static mapping\' page.';
+descs[124] = 'Allow access to the \'Services: DHCP Server: Settings\' page.';
+descs[125] = 'Allow access to the \'Services: DHCPv6 Relay\' page.';
+descs[126] = 'Allow access to the \'Services: DHCPv6 Server\' page.';
+descs[127] = 'Allow access to the \'Services: DHCPv6 Server : Edit static mapping\' page.';
+descs[128] = 'Allow access to the \'Services: DHCPv6 Server: Settings\' page.';
+descs[129] = 'Allow access to the \'Services: DNS Forwarder\' page.';
+descs[130] = 'Allow access to the \'Services: DNS Forwarder: Edit Domain Override\' page.';
+descs[131] = 'Allow access to the \'Services: DNS Forwarder: Edit host\' page.';
+descs[132] = 'Allow access to the \'Services: DNS Resolver\' page.';
+descs[133] = 'Allow access to the \'Services: DNS Resolver: Access Lists\' page.';
+descs[134] = 'Allow access to the \'Services: DNS Resolver: Advanced\' page.';
+descs[135] = 'Allow access to the \'Services: DNS Resolver: Edit Domain Override\' page.';
+descs[136] = 'Allow access to the \'Services: DNS Resolver: Edit host\' page.';
+descs[137] = 'Allow access to the \'Services: Dynamic DNS client\' page.';
+descs[138] = 'Allow access to the \'Services: Dynamic DNS clients\' page.';
+descs[139] = 'Allow access to the \'Services: IGMP Proxy\' page.';
+descs[140] = 'Allow access to the \'Services: IGMP Proxy: Edit\' page.';
+descs[141] = 'Allow access to the \'Services: NTP ACL Settings\' page.';
+descs[142] = 'Allow access to the \'Services: NTP PPS\' page.';
+descs[143] = 'Allow access to the \'Services: NTP Serial GPS\' page.';
+descs[144] = 'Allow access to the \'Services: NTP Settings\' page.';
+descs[145] = 'Allow access to the \'Services: PPPoE Server\' page.';
+descs[146] = 'Allow access to the \'Services: PPPoE Server: Edit\' page.';
+descs[147] = 'Allow access to the \'Services: RFC 2136 Client: Edit\' page.';
+descs[148] = 'Allow access to the \'Services: RFC 2136 Clients\' page.';
+descs[149] = 'Allow access to the \'Services: Router Advertisement\' page.';
+descs[150] = 'Allow access to the \'Services: SNMP\' page.';
+descs[151] = 'Allow access to the \'Services: UPnP IGD & PCP\' page.';
+descs[152] = 'Allow access to the \'Services: Wake-on-LAN\' page.';
+descs[153] = 'Allow access to the \'Services: Wake-on-LAN: Edit\' page.';
+descs[154] = 'Allow access to the \'Status: Captive Portal\' page.';
+descs[155] = 'Allow access to the \'Status: Captive Portal Voucher Rolls\' page.';
+descs[156] = 'Allow access to the \'Status: Captive Portal Vouchers\' page.';
+descs[157] = 'Allow access to the \'Status: Captive Portal: Expire Vouchers\' page.';
+descs[158] = 'Allow access to the \'Status: Captive Portal: Test Vouchers\' page.';
+descs[159] = 'Allow access to the \'Status: CARP\' page.';
+descs[160] = 'Allow access to the \'Status: CPU load\' page.';
+descs[161] = 'Allow access to the \'Status: DHCP leases\' page.';
+descs[162] = 'Allow access to the \'Status: DHCPv6 leases\' page.';
+descs[163] = 'Allow access to the \'Status: DNS Resolver\' page.';
+descs[164] = 'Allow access to the \'Status: Filter Reload Status\' page.';
+descs[165] = 'Allow access to the \'Status: Gateway Groups\' page.';
+descs[166] = 'Allow access to the \'Status: Gateways\' page.';
+descs[167] = 'Allow access to the \'Status: Interfaces\' page.';
+descs[168] = 'Allow access to the \'Status: IPsec\' page.';
+descs[169] = 'Allow access to the \'Status: IPsec: Leases\' page.';
+descs[170] = 'Allow access to the \'Status: IPsec: SADs\' page.';
+descs[171] = 'Allow access to the \'Status: IPsec: SPD\' page.';
+descs[172] = 'Allow access to the \'Status: Logs: DHCP\' page.';
+descs[173] = 'Allow access to the \'Status: Logs: Firewall\' page.';
+descs[174] = 'Allow access to the \'Status: Logs: System: Gateways\' page.';
+descs[175] = 'Allow access to the \'Status: Logs: System: Resolver\' page.';
+descs[176] = 'Allow access to the \'Status: Logs: Settings\' page.';
+descs[177] = 'Allow access to the \'Status: System Logs: General\' page.';
+descs[178] = 'Allow access to the \'Status: Logs: VPN\' page.';
+descs[179] = 'Allow access to monitoring status page';
+descs[180] = 'Allow access to the \'Status: NTP\' page.';
+descs[181] = 'Allow access to the \'Status: OpenVPN\' page.';
+descs[182] = 'Allow access to the \'Status: Package logs\' page.';
+descs[183] = 'Allow access to the \'Status: Services\' page.';
+descs[184] = 'Allow access to the \'Status: System Logs: Firewall (Dynamic View)\' page';
+descs[185] = 'Allow access to the \'Status: System Logs: Firewall Log Summary\' page';
+descs[186] = 'Allow access to the \'Status: System Logs: IPsec VPN\' page.';
+descs[187] = 'Allow access to the \'Status: System Logs: IPsec VPN\' page.';
+descs[188] = 'Allow access to the \'Status: System Logs: NTP\' page.';
+descs[189] = 'Allow access to the \'Status: System Logs: OpenVPN\' page.';
+descs[190] = 'Allow access to the \'Status: System Logs: Portal Auth\' page.';
+descs[191] = 'Allow access to the \'Status: System Logs: System: Routing\' page.';
+descs[192] = 'Allow access to the \'Status: System Logs: System: Wireless\' page.';
+descs[193] = 'Allow access to the \'Status: Traffic Graph\' page.';
+descs[194] = 'Allow access to the \'Status: Traffic Shaper: Queues\' page.';
+descs[195] = 'Allow access to the \'Status: UPnP IGD & PCP\' page.';
+descs[196] = 'Allow access to the \'Status: Wireless\' page.';
+descs[197] = 'Allow access to the \'System: Advanced: Admin Access\' page.';
+descs[198] = 'Allow access to the \'System: Advanced: Firewall & NAT\' page.';
+descs[199] = 'Allow access to the \'System: Advanced: Miscellaneous\' page.';
+descs[200] = 'Allow access to the \'System: Advanced: Networking\' page.';
+descs[201] = 'Allow access to the \'System: Advanced: Notifications\' page.';
+descs[202] = 'Allow access to the \'System: Advanced: Tunables\' page.';
+descs[203] = 'Allow access to the \'System: Authentication Servers\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[204] = 'Allow access to the \'System: CA Manager\' page.';
+descs[205] = 'Allow access to the \'System: Certificate Manager\' page.';
+descs[206] = 'Allow access to the \'System: Certificate Manager: Renew or Reissue CA/Certificate\' page.';
+descs[207] = 'Allow access to the \'System: CRL Manager\' page.';
+descs[208] = 'Allow access to the \'System: Gateway Groups\' page.';
+descs[209] = 'Allow access to the \'System: Gateways\' page.';
+descs[210] = 'Allow access to the \'System: Gateways: Edit Gateway\' page.';
+descs[211] = 'Allow access to the \'System: Gateways: Edit Gateway Groups\' page.';
+descs[212] = 'Allow access to the \'System: General Setup\' page.';
+descs[213] = 'Allow access to the \'System: Group Manager\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[214] = 'Allow access to the \'System: Group Manager: Add Privileges\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[215] = 'Allow access to the \'System: High Availability Sync\' page.';
+descs[216] = 'Allow access to the \'System: Login / Logout\' page and Dashboard.';
+descs[217] = 'Allow access to the \'System: Package Manager\' page.';
+descs[218] = 'Allow access to the \'System: Package Manager: Install Package\' page.';
+descs[219] = 'Allow access to the \'System: Package Manager: Installed\' page.';
+descs[220] = 'Allow access to the \'System: Register\' page.';
+descs[221] = 'Allow access to the \'System: Static Routes\' page.';
+descs[222] = 'Allow access to the \'System: Static Routes: Edit route\' page.';
+descs[223] = 'Allow access to the \'System: Update: Settings\' page.';
+descs[224] = 'Allow access to the \'System: User Manager\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[225] = 'Allow access to the \'System: User Manager: Add Privileges\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[226] = 'Allow access to the \'System: User Manager: Settings\' page. (This privilege effectively gives administrator-level access to users in the group)';
+descs[227] = 'Allow access to the \'System: User Password Manager\' page.';
+descs[228] = 'Allow access to the \'System: User Settings\' page.';
+descs[229] = 'Allow access to the \'VPN: IPsec\' page.';
+descs[230] = 'Allow access to the \'VPN: IPsec: Edit Phase 1\' page.';
+descs[231] = 'Allow access to the \'VPN: IPsec: Edit Phase 2\' page.';
+descs[232] = 'Allow access to the \'VPN: IPsec: Edit Pre-Shared Keys\' page.';
+descs[233] = 'Allow access to the \'VPN: IPsec: Mobile\' page.';
+descs[234] = 'Allow access to the \'VPN: IPsec: Pre-Shared Keys List\' page.';
+descs[235] = 'Allow access to the \'VPN: IPsec: Settings\' page.';
+descs[236] = 'Allow access to the \'VPN: L2TP\' page.';
+descs[237] = 'Allow access to the \'VPN: L2TP: Users\' page.';
+descs[238] = 'Allow access to the \'VPN: L2TP: Users: Edit\' page.';
+descs[239] = 'Allow access to the Wizard Subsystem (e.g. Setup Wizard, OpenVPN Wizard).';
+descs[240] = 'Allow access to the \'XMLRPC Interface Stats\' page.';
+descs[241] = 'Allow access to the \'XMLRPC Library\' page.';
+	$('.shadowselect').parent().parent('div').addClass('hidden');
+
+	// Set the number of options to display
+	$('.multiselect').attr("size","20");
+	$('.shadowselect').attr("size","20");
+
+	// When the 'sysprivs" selector is clicked, we display a description
+	$('.multiselect').click(function() {
+		var targetoption = $(this).children('option:selected').val();
+		var idx =  $('.shadowselect option[value="' + targetoption + '"]').index();
+
+		$('#pdesc').html('<span class="text-info">' + descs[idx] + '</span>');
+
+		// and update the shadow list from the real list
+		$(".multiselect option").each(function() {
+			shadowoption = $('.shadowselect option').filter('[value=' + $(this).val() + ']');
+
+			if ($(this).is(':selected')) {
+				shadowoption.prop("selected", true);
+			} else {
+				shadowoption.prop("selected", false);
+			}
+		});
+	});
+
+	$('#btnfilter').click(function() {
+		searchterm = $('#filtertxt').val().toLowerCase();
+		copyselect(true);
+
+		// Then filter
+		$(".multiselect > option").each(function() {
+			if (this.text.toLowerCase().indexOf(searchterm) == -1 ) {
+				$(this).remove();
+			}
+		});
+	});
+
+	$('#btnclear').click(function() {
+		// Copy all options from shadow to sysprivs
+		copyselect(true)
+
+		$('#filtertxt').val('');
+	});
+
+	$('#filtertxt').keypress(function(e) {
+		if (e.which == 13) {
+			e.preventDefault();
+			$('#btnfilter').trigger('click');
+		}
+	});
+
+	// On submit unhide all options (or else they will not submit)
+	$('form').submit(function() {
+
+		$(".multiselect > option").each(function() {
+			$(this).show();
+		});
+
+		$('.shadowselect').remove();
+	});
+
+	function copyselect(selected) {
+		// Copy all optionsfrom shadow to sysprivs
+		$('.multiselect').html($('.shadowselect').html());
+
+		if (selected) {
+			// Update the shadow list from the real list
+			$(".shadowselect option").each(function() {
+				multioption = $('.multiselect option').filter('[value=' + $(this).val() + ']');
+				if ($(this).is(':selected')) {
+					multioption.prop("selected", true);
+				} else {
+					multioption.prop("selected", false);
+				}
+			});
+		}
+	}
+
+	$('.multiselect').mouseup(function () {
+		$('.multiselect').trigger('click');
+	});
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-left"></i></a>
+				<a target="_blank" href="https://pfsense.org">pfSense</a> is developed and maintained by <a target="_blank" href="https://netgate.com">Netgate. </a> © ESF 2004 - 2026<a target="_blank" href="https://pfsense.org/license"> View license.</a>				<a id="tpr" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<!-- This use of filemtime() is intended to fool the browser into reloading the file (not using the cached version) if the file is changed -->
+
+	<script src="/vendor/jquery/jquery-3.7.1.min.js?v=1756397406"></script>
+ 	<script src="/vendor/jquery-ui/jquery-ui-1.13.2.min.js?v=1756397406"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js?v=1756397406"></script>
+	<script src="/js/pfSense.js?v=1756397406"></script>
+	<script src="/js/pfSenseHelpers.js?v=1756397406"></script>
+	<script src="/js/polyfills.js?v=1756397406"></script>
+	<script src="/vendor/sortable/sortable.js?v=1756397406"></script>
+
+	<script type="text/javascript" src="/vendor/jquery-treegrid/js/jquery.treegrid.min.js?v=1756397406"></script>
+	<script type="text/javascript" src="/vendor/js-cookie/js.cookie.js?v=1756397406"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+</body></html>

@@ -1,0 +1,1545 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon-precomposed" href="/apple-touch/apple-touch-icon-iphone-60x60-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="60x60" href="/apple-touch/apple-touch-icon-ipad-76x76-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/apple-touch/apple-touch-icon-iphone-retina-120x120-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch/apple-touch-icon-ipad-retina-152x152-precomposed.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/all.min.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/jquery-treegrid/css/jquery.treegrid.css?v=1756397406">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1756397406">
+
+	<title>pfsense.localdomain - Firewall: Rules: Floating: Edit</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:c3d6234126df631795493ae8b9e36dae9abb28f1,1784014968";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg id="logo" role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2">
+	<title id="pfsense-logo-svg">pfSense Logo</title>
+	<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+	<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+	<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+	<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+	<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+	<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+	<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+	<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+	<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Certificates</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Availability</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_register.php" class="navlnk">Register</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+<li><a href="/system_usermanager_passwordmg.php" class="navlnk">User Password Manager</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout (admin)</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_acb_settings.php" class="navlnk">Auto Config Backup</a></li>
+<li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp_settings.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6_settings.php" class="navlnk">DHCPv6 Server</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_radvd.php" class="navlnk">Router Advertisement</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP IGD &amp; PCP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP IGD &amp; PCP</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=firewall_rules_edit.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://redirects.netgate.com/issues" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://redirects.netgate.com/docs" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://redirects.netgate.com/fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://redirects.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://redirects.netgate.com/book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://redirects.netgate.com/upgrade" target="_blank" class="navlnk">Upgrade to pfSense Plus</a></li>
+<li><a href="https://redirects.netgate.com/forum" target="_blank" class="navlnk">User Forum</a></li>
+<li><a href="https://redirects.netgate.com/survey_1" target="_blank" class="navlnk">User survey</a></li>
+</ul>
+				</li>
+
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout" usepost="">
+							<i class="fa-solid fa-right-from-bracket" title="Logout (admin@pfsense.localdomain)"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+
+<div class="alert alert-danger"><strong>WARNING:</strong><br> The password for this account is insecure. Password is currently set to the default value (pfsense).<br> <a href="/system_usermanager_passwordmg.php">Change the password as soon as possible.</a></div>
+	<header class="header">
+
+<ol class="breadcrumb"><li>Firewall</li><li><a href="/firewall_rules.php?if=FloatingRules">Rules</a></li><li><a href="/firewall_rules.php?if=FloatingRules">Floating</a></li><li><a href="/firewall_rules_edit.php?if=FloatingRules">Edit</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+<li><a href="firewall_rules.php" title="Related settings"><i class="fa-solid fa-sliders"></i></a></li><li><a href="status_filter_reload.php" title="Related status"><i class="fa-regular fa-chart-bar"></i></a></li><li><a href="status_logs_filter.php" title="Related log entries"><i class="fa-regular fa-rectangle-list"></i></a></li>			<li>
+			<a href="/help.php?page=firewall_rules_edit.php" target="_blank" title="Help for items on this page">
+				<i class="fa-solid fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+	<form class="form-horizontal" method="post" action="/firewall_rules_edit.php?if=FloatingRules"><input type="hidden" name="__csrf_magic" value="sid:c3d6234126df631795493ae8b9e36dae9abb28f1,1784014968">
+			<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Edit Firewall Rule</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Action</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="type" id="type">
+		<option value="pass" selected="">Pass</option><option value="block">Block</option><option value="reject">Reject</option><option value="match">Match</option>
+	</select>
+		
+
+		<span class="help-block">Choose what to do with packets that match the criteria specified below.<br>Hint: the difference between block and reject is that with reject, a packet (TCP RST or ICMP port unreachable for UDP) is returned to the sender, whereas with block the packet is dropped silently. In either case, the original packet is discarded.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Disabled</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="disabled" id="disabled" type="checkbox" value="yes"> Disable this rule</label>
+		
+
+		<span class="help-block">Set this option to disable this rule without removing it from the list.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Quick</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="quick" id="quick" type="checkbox" value="yes"> Apply the action immediately on match.</label>
+		
+
+		<span class="help-block">Set this option to apply this action to traffic that matches this rule immediately.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Interface</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="interface[]" id="interface[]" multiple="multiple">
+		<option value="any">Any</option><option value="wan">WAN</option><option value="lan">LAN</option>
+	</select>
+		
+
+		<span class="help-block">Choose the interface(s) for this rule.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Direction</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="direction" id="direction">
+		<option value="any">any</option><option value="in">in</option><option value="out">out</option>
+	</select>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Address Family</span>
+		</label>
+			<div class="col-sm-5">
+		
+			<select class="form-control" name="ipprotocol" id="ipprotocol">
+		<option value="inet" selected="">IPv4</option><option value="inet6">IPv6</option><option value="inet46">IPv4+IPv6</option>
+	</select>
+		
+
+		<span class="help-block">Select the Internet Protocol version this rule applies to.</span>
+	</div>	<div class="checkbox col-sm-5 hidden">
+		
+		<label class="chkboxlbl"><input name="nat" id="nat" type="checkbox" value="yes"> Enable NAT</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Protocol</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="proto" id="proto">
+		<option value="any">Any</option><option value="tcp" selected="">TCP</option><option value="udp">UDP</option><option value="tcp/udp">TCP/UDP</option><option value="icmp">ICMP</option><option value="esp">ESP</option><option value="ah">AH</option><option value="gre">GRE</option><option value="etherip">EoIP</option><option value="ipv6">IPV6</option><option value="igmp">IGMP</option><option value="pim">PIM</option><option value="ospf">OSPF</option><option value="sctp">SCTP</option><option value="carp">CARP</option><option value="pfsync">PFSYNC</option>
+	</select>
+		
+
+		<span class="help-block">Choose which IP protocol this rule should match.</span>
+	</div>
+		
+	</div>	<div class="form-group icmptype_section" style="display: none;">
+		<label class="col-sm-2 control-label">
+			<span>ICMP Subtypes</span>
+		</label>
+			<div class="col-sm-10"><select id="icmptype[]" name="icmptype[]" class="form-control" multiple="multiple"><option value="any" selected="selected">any</option>
+<option value="althost">Alternate Host</option>
+<option value="dataconv">Datagram conversion error</option>
+<option value="echorep">Echo reply</option>
+<option value="echoreq">Echo request</option>
+<option value="inforep">Information reply</option>
+<option value="inforeq">Information request</option>
+<option value="ipv6-here">IPv6 I-am-here</option>
+<option value="ipv6-where">IPv6 where-are-you</option>
+<option value="maskrep">Address mask reply</option>
+<option value="maskreq">Address mask request</option>
+<option value="mobredir">Mobile host redirect</option>
+<option value="mobregrep">Mobile registration reply</option>
+<option value="mobregreq">Mobile registration request</option>
+<option value="paramprob">Parameter problem (invalid IP header)</option>
+<option value="photuris">Photuris</option>
+<option value="redir">Redirect</option>
+<option value="routeradv">Router advertisement</option>
+<option value="routersol">Router solicitation</option>
+<option value="skip">SKIP</option>
+<option value="squench">Source quench</option>
+<option value="timerep">Timestamp reply</option>
+<option value="timereq">Timestamp</option>
+<option value="timex">Time exceeded</option>
+<option value="trace">Traceroute</option>
+<option value="unreach">Destination unreachable</option>
+</select>
+		
+			
+		
+
+		<span class="help-block"><div id="icmptype_help">For ICMP rules on IPv4, one or more of these ICMP subtypes may be specified.</div></span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default nat" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Address Family Translation</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<span class="help-block">Matching traffic will have its address family translated and use the specified address as its source.</span>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group nat64">
+		<label class="col-sm-2 control-label">
+			<span>Source</span>
+		</label>
+			<div class="col-sm-3">
+		
+			<select class="form-control" name="nat64_source" id="nat64_source">
+		<option value="default" selected="">Automatic (default)</option><option value="network">Network or Alias</option><option value="wanip">WAN address</option><option value="lanip">LAN address</option>
+	</select>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+				<div class="input-group">
+			<input class="form-control ui-autocomplete-input" name="nat64_source_value" id="nat64_source_value" title="An IPv4 address like 1.2.3.4 or an alias" type="text" autocomplete="off">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="nat64_source_value_subnet" id="nat64_source_value_subnet">
+		<option value="32" selected="">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+		
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Source</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Source</span>
+		</label>
+			<div class="checkbox col-sm-2">
+		
+		<label class="chkboxlbl"><input name="srcnot" id="srcnot" type="checkbox" value="yes"> Invert match</label>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+			<select class="form-control" name="srctype" id="srctype">
+		<option value="any" selected="">Any</option><option value="single">Address or Alias</option><option value="network">Network</option><option value="(self)">This Firewall (self)</option><option value="pptp">PPTP clients</option><option value="pppoe">PPPoE clients</option><option value="l2tp">L2TP clients</option><option value="wanip">WAN address</option><option value="lanip">LAN address</option><option value="wan">WAN subnets</option><option value="lan">LAN subnets</option>
+	</select>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+				<div class="input-group">
+			<input class="form-control ui-autocomplete-input" name="src" id="src" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text" value="any" placeholder="Source Address" disabled="" autocomplete="off">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="srcmask" id="srcmask" disabled="">
+		<option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="" name="btnsrctoggle" id="btnsrctoggle"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		<span class="help-block">The <b>Source Port Range</b> for a connection is typically random and almost never equal to the destination port. In most cases this setting must remain at its default value, <b>any</b>.</span>
+	</div>
+		
+	</div>	<div class="form-group srcportrange srcprtr" style="display: none;">
+		<label class="col-sm-2 control-label">
+			<span>Source Port Range</span>
+		</label>
+			<div class="col-sm-2">
+		
+			<select class="form-control" name="srcbeginport" id="srcbeginport">
+		<option value="" selected="">(other)</option><option value="any">any</option><option value="179">BGP (179)</option><option value="5999">CVSup (5999)</option><option value="53">DNS (53)</option><option value="853">DNS over TLS (853)</option><option value="21">FTP (21)</option><option value="3000">HBCI (3000)</option><option value="80">HTTP (80)</option><option value="443">HTTPS (443)</option><option value="5190">ICQ (5190)</option><option value="113">IDENT/AUTH (113)</option><option value="143">IMAP (143)</option><option value="993">IMAP/S (993)</option><option value="4500">IPsec NAT-T (4500)</option><option value="500">ISAKMP (500)</option><option value="1701">L2TP (1701)</option><option value="389">LDAP (389)</option><option value="636">LDAP/S (636)</option><option value="1755">MMS/TCP (1755)</option><option value="7000">MMS/UDP (7000)</option><option value="445">MS DS (445)</option><option value="3389">MS RDP (3389)</option><option value="1512">MS WINS (1512)</option><option value="1863">MSN (1863)</option><option value="119">NNTP (119)</option><option value="123">NTP (123)</option><option value="138">NetBIOS-DGM (138)</option><option value="137">NetBIOS-NS (137)</option><option value="139">NetBIOS-SSN (139)</option><option value="1194">OpenVPN (1194)</option><option value="110">POP3 (110)</option><option value="995">POP3/S (995)</option><option value="1723">PPTP (1723)</option><option value="1812">RADIUS (1812)</option><option value="1813">RADIUS accounting (1813)</option><option value="5004">RTP (5004)</option><option value="5060">SIP (5060)</option><option value="25">SMTP (25)</option><option value="465">SMTP/S (465)</option><option value="161">SNMP (161)</option><option value="162">SNMP-Trap (162)</option><option value="22">SSH (22)</option><option value="3478">STUN (3478)</option><option value="587">SUBMISSION (587)</option><option value="514">Syslog (514)</option><option value="3544">Teredo (3544)</option><option value="23">Telnet (23)</option><option value="69">TFTP (69)</option><option value="5900">VNC (5900)</option>
+	</select>
+		
+
+		<span class="help-block">From</span>
+	</div>	<div class="col-sm-2">
+		
+		<input class="form-control ui-autocomplete-input" name="srcbeginport_cust" id="srcbeginport_cust" type="text" autocomplete="off">
+		
+
+		<span class="help-block">Custom</span>
+	</div>	<div class="col-sm-2">
+		
+			<select class="form-control" name="srcendport" id="srcendport">
+		<option value="" selected="">(other)</option><option value="any">any</option><option value="179">BGP (179)</option><option value="5999">CVSup (5999)</option><option value="53">DNS (53)</option><option value="853">DNS over TLS (853)</option><option value="21">FTP (21)</option><option value="3000">HBCI (3000)</option><option value="80">HTTP (80)</option><option value="443">HTTPS (443)</option><option value="5190">ICQ (5190)</option><option value="113">IDENT/AUTH (113)</option><option value="143">IMAP (143)</option><option value="993">IMAP/S (993)</option><option value="4500">IPsec NAT-T (4500)</option><option value="500">ISAKMP (500)</option><option value="1701">L2TP (1701)</option><option value="389">LDAP (389)</option><option value="636">LDAP/S (636)</option><option value="1755">MMS/TCP (1755)</option><option value="7000">MMS/UDP (7000)</option><option value="445">MS DS (445)</option><option value="3389">MS RDP (3389)</option><option value="1512">MS WINS (1512)</option><option value="1863">MSN (1863)</option><option value="119">NNTP (119)</option><option value="123">NTP (123)</option><option value="138">NetBIOS-DGM (138)</option><option value="137">NetBIOS-NS (137)</option><option value="139">NetBIOS-SSN (139)</option><option value="1194">OpenVPN (1194)</option><option value="110">POP3 (110)</option><option value="995">POP3/S (995)</option><option value="1723">PPTP (1723)</option><option value="1812">RADIUS (1812)</option><option value="1813">RADIUS accounting (1813)</option><option value="5004">RTP (5004)</option><option value="5060">SIP (5060)</option><option value="25">SMTP (25)</option><option value="465">SMTP/S (465)</option><option value="161">SNMP (161)</option><option value="162">SNMP-Trap (162)</option><option value="22">SSH (22)</option><option value="3478">STUN (3478)</option><option value="587">SUBMISSION (587)</option><option value="514">Syslog (514)</option><option value="3544">Teredo (3544)</option><option value="23">Telnet (23)</option><option value="69">TFTP (69)</option><option value="5900">VNC (5900)</option>
+	</select>
+		
+
+		<span class="help-block">To</span>
+	</div>	<div class="col-sm-2">
+		
+		<input class="form-control ui-autocomplete-input" name="srcendport_cust" id="srcendport_cust" type="text" autocomplete="off">
+		
+
+		<span class="help-block">Custom</span>
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Specify the source port or port range for this rule. The "To" field may be left empty if only filtering a single port.
+		</span>
+	</div>
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Destination</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Destination</span>
+		</label>
+			<div class="checkbox col-sm-2">
+		
+		<label class="chkboxlbl"><input name="dstnot" id="dstnot" type="checkbox" value="yes"> Invert match</label>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+			<select class="form-control" name="dsttype" id="dsttype">
+		<option value="any" selected="">Any</option><option value="single">Address or Alias</option><option value="network">Network</option><option value="(self)">This Firewall (self)</option><option value="pptp">PPTP clients</option><option value="pppoe">PPPoE clients</option><option value="l2tp">L2TP clients</option><option value="wanip">WAN address</option><option value="lanip">LAN address</option><option value="wan">WAN subnets</option><option value="lan">LAN subnets</option>
+	</select>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+				<div class="input-group">
+			<input class="form-control ui-autocomplete-input" name="dst" id="dst" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text" value="any" placeholder="Destination Address" disabled="" autocomplete="off">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="dstmask" id="dstmask" disabled="">
+		<option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group dstportrange dstprtr">
+		<label class="col-sm-2 control-label">
+			<span>Destination Port Range</span>
+		</label>
+			<div class="col-sm-2">
+		
+			<select class="form-control" name="dstbeginport" id="dstbeginport">
+		<option value="" selected="">(other)</option><option value="any">any</option><option value="179">BGP (179)</option><option value="5999">CVSup (5999)</option><option value="53">DNS (53)</option><option value="853">DNS over TLS (853)</option><option value="21">FTP (21)</option><option value="3000">HBCI (3000)</option><option value="80">HTTP (80)</option><option value="443">HTTPS (443)</option><option value="5190">ICQ (5190)</option><option value="113">IDENT/AUTH (113)</option><option value="143">IMAP (143)</option><option value="993">IMAP/S (993)</option><option value="4500">IPsec NAT-T (4500)</option><option value="500">ISAKMP (500)</option><option value="1701">L2TP (1701)</option><option value="389">LDAP (389)</option><option value="636">LDAP/S (636)</option><option value="1755">MMS/TCP (1755)</option><option value="7000">MMS/UDP (7000)</option><option value="445">MS DS (445)</option><option value="3389">MS RDP (3389)</option><option value="1512">MS WINS (1512)</option><option value="1863">MSN (1863)</option><option value="119">NNTP (119)</option><option value="123">NTP (123)</option><option value="138">NetBIOS-DGM (138)</option><option value="137">NetBIOS-NS (137)</option><option value="139">NetBIOS-SSN (139)</option><option value="1194">OpenVPN (1194)</option><option value="110">POP3 (110)</option><option value="995">POP3/S (995)</option><option value="1723">PPTP (1723)</option><option value="1812">RADIUS (1812)</option><option value="1813">RADIUS accounting (1813)</option><option value="5004">RTP (5004)</option><option value="5060">SIP (5060)</option><option value="25">SMTP (25)</option><option value="465">SMTP/S (465)</option><option value="161">SNMP (161)</option><option value="162">SNMP-Trap (162)</option><option value="22">SSH (22)</option><option value="3478">STUN (3478)</option><option value="587">SUBMISSION (587)</option><option value="514">Syslog (514)</option><option value="3544">Teredo (3544)</option><option value="23">Telnet (23)</option><option value="69">TFTP (69)</option><option value="5900">VNC (5900)</option>
+	</select>
+		
+
+		<span class="help-block">From</span>
+	</div>	<div class="col-sm-2">
+		
+		<input class="form-control ui-autocomplete-input" name="dstbeginport_cust" id="dstbeginport_cust" type="text" autocomplete="off">
+		
+
+		<span class="help-block">Custom</span>
+	</div>	<div class="col-sm-2">
+		
+			<select class="form-control" name="dstendport" id="dstendport">
+		<option value="" selected="">(other)</option><option value="any">any</option><option value="179">BGP (179)</option><option value="5999">CVSup (5999)</option><option value="53">DNS (53)</option><option value="853">DNS over TLS (853)</option><option value="21">FTP (21)</option><option value="3000">HBCI (3000)</option><option value="80">HTTP (80)</option><option value="443">HTTPS (443)</option><option value="5190">ICQ (5190)</option><option value="113">IDENT/AUTH (113)</option><option value="143">IMAP (143)</option><option value="993">IMAP/S (993)</option><option value="4500">IPsec NAT-T (4500)</option><option value="500">ISAKMP (500)</option><option value="1701">L2TP (1701)</option><option value="389">LDAP (389)</option><option value="636">LDAP/S (636)</option><option value="1755">MMS/TCP (1755)</option><option value="7000">MMS/UDP (7000)</option><option value="445">MS DS (445)</option><option value="3389">MS RDP (3389)</option><option value="1512">MS WINS (1512)</option><option value="1863">MSN (1863)</option><option value="119">NNTP (119)</option><option value="123">NTP (123)</option><option value="138">NetBIOS-DGM (138)</option><option value="137">NetBIOS-NS (137)</option><option value="139">NetBIOS-SSN (139)</option><option value="1194">OpenVPN (1194)</option><option value="110">POP3 (110)</option><option value="995">POP3/S (995)</option><option value="1723">PPTP (1723)</option><option value="1812">RADIUS (1812)</option><option value="1813">RADIUS accounting (1813)</option><option value="5004">RTP (5004)</option><option value="5060">SIP (5060)</option><option value="25">SMTP (25)</option><option value="465">SMTP/S (465)</option><option value="161">SNMP (161)</option><option value="162">SNMP-Trap (162)</option><option value="22">SSH (22)</option><option value="3478">STUN (3478)</option><option value="587">SUBMISSION (587)</option><option value="514">Syslog (514)</option><option value="3544">Teredo (3544)</option><option value="23">Telnet (23)</option><option value="69">TFTP (69)</option><option value="5900">VNC (5900)</option>
+	</select>
+		
+
+		<span class="help-block">To</span>
+	</div>	<div class="col-sm-2">
+		
+		<input class="form-control ui-autocomplete-input" name="dstendport_cust" id="dstendport_cust" type="text" autocomplete="off">
+		
+
+		<span class="help-block">Custom</span>
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Specify the destination port or port range for this rule. The "To" field may be left empty if only filtering a single port.
+		</span>
+	</div>
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Extra Options</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Log</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="log" id="log" type="checkbox" value="yes"> Log packets that are handled by this rule</label>
+		
+
+		<span class="help-block">Hint: the firewall has limited local log space. Don't turn on logging for everything. If doing a lot of logging, consider using a remote syslog server (see the <a href="status_logs_settings.php">Status: System Logs: Settings</a> page).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Description</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="descr" id="descr" type="text">
+		
+
+		<span class="help-block">A description may be entered here for administrative reference. A maximum of 52 characters will be used in the ruleset label and displayed in the firewall log.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Advanced Options</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvopts" id="btnadvopts"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default advanced-options" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Advanced Options</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Source OS</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="os" id="os">
+		<option value="" selected="">Any</option><option value="AIX">AIX</option><option value="AIX 4.3">AIX 4.3</option><option value="AIX 4.3 2">AIX 4.3 2</option><option value="AIX 4.3 2-3">AIX 4.3 2-3</option><option value="AIX 4.3 3">AIX 4.3 3</option><option value="AIX 5.1">AIX 5.1</option><option value="AIX 5.1-5.2">AIX 5.1-5.2</option><option value="AIX 5.2">AIX 5.2</option><option value="AIX 5.3">AIX 5.3</option><option value="AIX 5.3 ML1">AIX 5.3 ML1</option><option value="Alteon">Alteon</option><option value="Alteon ACEswitch">Alteon ACEswitch</option><option value="AMIGAOS">AMIGAOS</option><option value="AMIGAOS 3.9">AMIGAOS 3.9</option><option value="AOL">AOL</option><option value="AOL web cache">AOL web cache</option><option value="AXIS">AXIS</option><option value="AXIS 5600">AXIS 5600</option><option value="AXIS 5600 v5.64">AXIS 5600 v5.64</option><option value="BeOS">BeOS</option><option value="BeOS 5.0">BeOS 5.0</option><option value="BeOS 5.0-5.1">BeOS 5.0-5.1</option><option value="BeOS 5.1">BeOS 5.1</option><option value="BSD/OS">BSD/OS</option><option value="BSD/OS 3.1">BSD/OS 3.1</option><option value="BSD/OS 4.0">BSD/OS 4.0</option><option value="BSD/OS 4.0-4.3">BSD/OS 4.0-4.3</option><option value="BSD/OS 4.1">BSD/OS 4.1</option><option value="BSD/OS 4.2">BSD/OS 4.2</option><option value="BSD/OS 4.3">BSD/OS 4.3</option><option value="CacheFlow">CacheFlow</option><option value="CacheFlow 1.1">CacheFlow 1.1</option><option value="CacheFlow 4.1">CacheFlow 4.1</option><option value="Checkpoint">Checkpoint</option><option value="Cisco">Cisco</option><option value="Cisco 12008">Cisco 12008</option><option value="Cisco Content Engine">Cisco Content Engine</option><option value="Contiki">Contiki</option><option value="Contiki 1.1">Contiki 1.1</option><option value="Contiki 1.1 rc0">Contiki 1.1 rc0</option><option value="Dell">Dell</option><option value="Dell PowerApp cache">Dell PowerApp cache</option><option value="DOS">DOS</option><option value="DOS WATTCP">DOS WATTCP</option><option value="DOS WATTCP 1.05">DOS WATTCP 1.05</option><option value="DOS WATTCP 1.05Arachne">DOS WATTCP 1.05Arachne</option><option value="DragonFly">DragonFly</option><option value="DragonFly 1.0">DragonFly 1.0</option><option value="DragonFly 1.0 A">DragonFly 1.0 A</option><option value="DragonFly 1.10">DragonFly 1.10</option><option value="DragonFly 1.11">DragonFly 1.11</option><option value="DragonFly 1.12">DragonFly 1.12</option><option value="DragonFly 1.2">DragonFly 1.2</option><option value="DragonFly 1.2-1.12">DragonFly 1.2-1.12</option><option value="DragonFly 1.3">DragonFly 1.3</option><option value="DragonFly 1.4">DragonFly 1.4</option><option value="DragonFly 1.5">DragonFly 1.5</option><option value="DragonFly 1.6">DragonFly 1.6</option><option value="DragonFly 1.7">DragonFly 1.7</option><option value="DragonFly 1.8">DragonFly 1.8</option><option value="DragonFly 1.9">DragonFly 1.9</option><option value="DragonFly 2.0">DragonFly 2.0</option><option value="DragonFly 2.0-2.1">DragonFly 2.0-2.1</option><option value="DragonFly 2.1">DragonFly 2.1</option><option value="DragonFly 2.2">DragonFly 2.2</option><option value="DragonFly 2.2-2.3">DragonFly 2.2-2.3</option><option value="DragonFly 2.3">DragonFly 2.3</option><option value="DragonFly 2.4">DragonFly 2.4</option><option value="DragonFly 2.4-2.7">DragonFly 2.4-2.7</option><option value="DragonFly 2.5">DragonFly 2.5</option><option value="DragonFly 2.6">DragonFly 2.6</option><option value="DragonFly 2.7">DragonFly 2.7</option><option value="Eagle">Eagle</option><option value="ExtremeWare">ExtremeWare</option><option value="ExtremeWare 4.x">ExtremeWare 4.x</option><option value="FortiNet">FortiNet</option><option value="FortiNet FortiGate">FortiNet FortiGate</option><option value="FortiNet FortiGate 50">FortiNet FortiGate 50</option><option value="FreeBSD">FreeBSD</option><option value="FreeBSD 2.0">FreeBSD 2.0</option><option value="FreeBSD 2.0-2.2">FreeBSD 2.0-2.2</option><option value="FreeBSD 2.1">FreeBSD 2.1</option><option value="FreeBSD 2.2">FreeBSD 2.2</option><option value="FreeBSD 3.0">FreeBSD 3.0</option><option value="FreeBSD 3.0-3.5">FreeBSD 3.0-3.5</option><option value="FreeBSD 3.1">FreeBSD 3.1</option><option value="FreeBSD 3.2">FreeBSD 3.2</option><option value="FreeBSD 3.3">FreeBSD 3.3</option><option value="FreeBSD 3.4">FreeBSD 3.4</option><option value="FreeBSD 3.5">FreeBSD 3.5</option><option value="FreeBSD 4.0">FreeBSD 4.0</option><option value="FreeBSD 4.0-4.2">FreeBSD 4.0-4.2</option><option value="FreeBSD 4.1">FreeBSD 4.1</option><option value="FreeBSD 4.10">FreeBSD 4.10</option><option value="FreeBSD 4.11">FreeBSD 4.11</option><option value="FreeBSD 4.2">FreeBSD 4.2</option><option value="FreeBSD 4.4">FreeBSD 4.4</option><option value="FreeBSD 4.6">FreeBSD 4.6</option><option value="FreeBSD 4.6 noRFC1323">FreeBSD 4.6 noRFC1323</option><option value="FreeBSD 4.6-4.8">FreeBSD 4.6-4.8</option><option value="FreeBSD 4.6-4.8 noRFC1323">FreeBSD 4.6-4.8 noRFC1323</option><option value="FreeBSD 4.6-4.9">FreeBSD 4.6-4.9</option><option value="FreeBSD 4.7">FreeBSD 4.7</option><option value="FreeBSD 4.7 noRFC1323">FreeBSD 4.7 noRFC1323</option><option value="FreeBSD 4.7-4.11">FreeBSD 4.7-4.11</option><option value="FreeBSD 4.8">FreeBSD 4.8</option><option value="FreeBSD 4.8 noRFC1323">FreeBSD 4.8 noRFC1323</option><option value="FreeBSD 4.8-4.11">FreeBSD 4.8-4.11</option><option value="FreeBSD 4.9">FreeBSD 4.9</option><option value="FreeBSD 5.0">FreeBSD 5.0</option><option value="FreeBSD 5.0-5.1">FreeBSD 5.0-5.1</option><option value="FreeBSD 5.0-5.2">FreeBSD 5.0-5.2</option><option value="FreeBSD 5.1">FreeBSD 5.1</option><option value="FreeBSD 5.2">FreeBSD 5.2</option><option value="FreeMiNT">FreeMiNT</option><option value="FreeMiNT 1">FreeMiNT 1</option><option value="FreeMiNT 1 16A">FreeMiNT 1 16A</option><option value="HP-UX">HP-UX</option><option value="HP-UX 11.0">HP-UX 11.0</option><option value="HP-UX 11.10">HP-UX 11.10</option><option value="HP-UX 11.11">HP-UX 11.11</option><option value="HP-UX B.10.20">HP-UX B.10.20</option><option value="HP-UX B.11.00">HP-UX B.11.00</option><option value="HP-UX B.11.00 A">HP-UX B.11.00 A</option><option value="Inktomi">Inktomi</option><option value="Inktomi crawler">Inktomi crawler</option><option value="IRIX">IRIX</option><option value="IRIX 6.2">IRIX 6.2</option><option value="IRIX 6.2-6.5">IRIX 6.2-6.5</option><option value="IRIX 6.3">IRIX 6.3</option><option value="IRIX 6.4">IRIX 6.4</option><option value="IRIX 6.5">IRIX 6.5</option><option value="IRIX 6.5 12">IRIX 6.5 12</option><option value="IRIX 6.5 12-21">IRIX 6.5 12-21</option><option value="IRIX 6.5 13">IRIX 6.5 13</option><option value="IRIX 6.5 14">IRIX 6.5 14</option><option value="IRIX 6.5 15">IRIX 6.5 15</option><option value="IRIX 6.5 15-21">IRIX 6.5 15-21</option><option value="IRIX 6.5 16">IRIX 6.5 16</option><option value="IRIX 6.5 17">IRIX 6.5 17</option><option value="IRIX 6.5 18">IRIX 6.5 18</option><option value="IRIX 6.5 19">IRIX 6.5 19</option><option value="IRIX 6.5 20">IRIX 6.5 20</option><option value="IRIX 6.5 21">IRIX 6.5 21</option><option value="IRIX 6.5 IP27">IRIX 6.5 IP27</option><option value="IRIX 6.5 RFC1323">IRIX 6.5 RFC1323</option><option value="LinkSys">LinkSys</option><option value="LinkSys WRV54G">LinkSys WRV54G</option><option value="Linux">Linux</option><option value="Linux 2.0">Linux 2.0</option><option value="Linux 2.0 3x">Linux 2.0 3x</option><option value="Linux 2.2">Linux 2.2</option><option value="Linux 2.2 20">Linux 2.2 20</option><option value="Linux 2.2 20-25">Linux 2.2 20-25</option><option value="Linux 2.2 21">Linux 2.2 21</option><option value="Linux 2.2 22">Linux 2.2 22</option><option value="Linux 2.2 23">Linux 2.2 23</option><option value="Linux 2.2 24">Linux 2.2 24</option><option value="Linux 2.2 25">Linux 2.2 25</option><option value="Linux 2.2 lo0">Linux 2.2 lo0</option><option value="Linux 2.2 Opera">Linux 2.2 Opera</option><option value="Linux 2.2 ts">Linux 2.2 ts</option><option value="Linux 2.4">Linux 2.4</option><option value="Linux 2.4 .18-21">Linux 2.4 .18-21</option><option value="Linux 2.4 cluster">Linux 2.4 cluster</option><option value="Linux 2.4 lo0">Linux 2.4 lo0</option><option value="Linux 2.4 Opera">Linux 2.4 Opera</option><option value="Linux 2.4 ts">Linux 2.4 ts</option><option value="Linux 2.5">Linux 2.5</option><option value="Linux 2.5-2.6">Linux 2.5-2.6</option><option value="Linux 2.6">Linux 2.6</option><option value="Linux 2.6 .1-7">Linux 2.6 .1-7</option><option value="Linux 3.0">Linux 3.0</option><option value="Linux google">Linux google</option><option value="LookSmart">LookSmart</option><option value="LookSmart ZyBorg">LookSmart ZyBorg</option><option value="MacOS">MacOS</option><option value="MacOS 7.3">MacOS 7.3</option><option value="MacOS 7.3 OTTCP">MacOS 7.3 OTTCP</option><option value="MacOS 7.3-7.6">MacOS 7.3-7.6</option><option value="MacOS 7.3-7.6 OTTCP">MacOS 7.3-7.6 OTTCP</option><option value="MacOS 7.4">MacOS 7.4</option><option value="MacOS 7.4 OTTCP">MacOS 7.4 OTTCP</option><option value="MacOS 7.5">MacOS 7.5</option><option value="MacOS 7.5 OTTCP">MacOS 7.5 OTTCP</option><option value="MacOS 7.6">MacOS 7.6</option><option value="MacOS 7.6 OTTCP">MacOS 7.6 OTTCP</option><option value="MacOS 8.0">MacOS 8.0</option><option value="MacOS 8.0 OTTCP">MacOS 8.0 OTTCP</option><option value="MacOS 8.0-8.6">MacOS 8.0-8.6</option><option value="MacOS 8.0-8.6 OTTCP">MacOS 8.0-8.6 OTTCP</option><option value="MacOS 8.1">MacOS 8.1</option><option value="MacOS 8.1 OTTCP">MacOS 8.1 OTTCP</option><option value="MacOS 8.1-8.6">MacOS 8.1-8.6</option><option value="MacOS 8.1-8.6 OTTCP">MacOS 8.1-8.6 OTTCP</option><option value="MacOS 8.2">MacOS 8.2</option><option value="MacOS 8.2 OTTCP">MacOS 8.2 OTTCP</option><option value="MacOS 8.3">MacOS 8.3</option><option value="MacOS 8.3 OTTCP">MacOS 8.3 OTTCP</option><option value="MacOS 8.4">MacOS 8.4</option><option value="MacOS 8.4 OTTCP">MacOS 8.4 OTTCP</option><option value="MacOS 8.5">MacOS 8.5</option><option value="MacOS 8.5 OTTCP">MacOS 8.5 OTTCP</option><option value="MacOS 8.6">MacOS 8.6</option><option value="MacOS 8.6 OTTCP">MacOS 8.6 OTTCP</option><option value="MacOS 9.0">MacOS 9.0</option><option value="MacOS 9.0-9.2">MacOS 9.0-9.2</option><option value="MacOS 9.1">MacOS 9.1</option><option value="MacOS 9.2">MacOS 9.2</option><option value="NAST">NAST</option><option value="NetApp">NetApp</option><option value="NetApp 4.1">NetApp 4.1</option><option value="NetApp 5.2">NetApp 5.2</option><option value="NetApp 5.2 1">NetApp 5.2 1</option><option value="NetApp 5.3">NetApp 5.3</option><option value="NetApp 5.3 1">NetApp 5.3 1</option><option value="NetApp 5.3-5.5">NetApp 5.3-5.5</option><option value="NetApp 5.4">NetApp 5.4</option><option value="NetApp 5.5">NetApp 5.5</option><option value="NetApp 5.x">NetApp 5.x</option><option value="NetApp CacheFlow">NetApp CacheFlow</option><option value="NetBSD">NetBSD</option><option value="NetBSD 1.3">NetBSD 1.3</option><option value="NetBSD 1.6">NetBSD 1.6</option><option value="NetBSD 1.6 df">NetBSD 1.6 df</option><option value="NetBSD 1.6 opera">NetBSD 1.6 opera</option><option value="NetBSD 1.6 randomization">NetBSD 1.6 randomization</option><option value="NewtonOS">NewtonOS</option><option value="NewtonOS 2.1">NewtonOS 2.1</option><option value="NeXTSTEP">NeXTSTEP</option><option value="NeXTSTEP 3.3">NeXTSTEP 3.3</option><option value="NMAP">NMAP</option><option value="NMAP OS">NMAP OS</option><option value="NMAP OS 1">NMAP OS 1</option><option value="NMAP OS 2">NMAP OS 2</option><option value="NMAP OS 3">NMAP OS 3</option><option value="NMAP OS 4">NMAP OS 4</option><option value="NMAP syn scan">NMAP syn scan</option><option value="NMAP syn scan 1">NMAP syn scan 1</option><option value="NMAP syn scan 2">NMAP syn scan 2</option><option value="NMAP syn scan 3">NMAP syn scan 3</option><option value="NMAP syn scan 4">NMAP syn scan 4</option><option value="Nortel">Nortel</option><option value="Nortel Contivity Client">Nortel Contivity Client</option><option value="Novell">Novell</option><option value="Novell BorderManager">Novell BorderManager</option><option value="Novell IntranetWare">Novell IntranetWare</option><option value="Novell IntranetWare 4.11">Novell IntranetWare 4.11</option><option value="Novell NetWare">Novell NetWare</option><option value="Novell NetWare 5.0">Novell NetWare 5.0</option><option value="Novell NetWare 6">Novell NetWare 6</option><option value="OpenBSD">OpenBSD</option><option value="OpenBSD 2.6">OpenBSD 2.6</option><option value="OpenBSD 3.0-4.0">OpenBSD 3.0-4.0</option><option value="OpenBSD 3.0-4.0 opera">OpenBSD 3.0-4.0 opera</option><option value="OpenBSD 3.0-4.8">OpenBSD 3.0-4.8</option><option value="OpenBSD 3.0-4.8 no-df">OpenBSD 3.0-4.8 no-df</option><option value="OpenBSD 3.3-4.0">OpenBSD 3.3-4.0</option><option value="OpenBSD 3.3-4.0 no-df">OpenBSD 3.3-4.0 no-df</option><option value="OpenBSD 4.9">OpenBSD 4.9</option><option value="OpenBSD 4.9 no-df">OpenBSD 4.9 no-df</option><option value="OpenBSD 6.1">OpenBSD 6.1</option><option value="OpenBSD 6.1 no-df">OpenBSD 6.1 no-df</option><option value="OpenVMS">OpenVMS</option><option value="OpenVMS 7.2">OpenVMS 7.2</option><option value="OS/2">OS/2</option><option value="OS/2 4">OS/2 4</option><option value="OS/400">OS/400</option><option value="OS/400 V4R5">OS/400 V4R5</option><option value="OS/400 V4R5 CF67032">OS/400 V4R5 CF67032</option><option value="OS/400 VR4">OS/400 VR4</option><option value="OS/400 VR5">OS/400 VR5</option><option value="PalmOS">PalmOS</option><option value="PalmOS 3">PalmOS 3</option><option value="PalmOS 3 5">PalmOS 3 5</option><option value="PalmOS 4">PalmOS 4</option><option value="PalmOS 5">PalmOS 5</option><option value="PalmOS 5.2">PalmOS 5.2</option><option value="PalmOS 5.2 Clie">PalmOS 5.2 Clie</option><option value="PalmOS 5.2 Treo">PalmOS 5.2 Treo</option><option value="PalmOS Tungsten">PalmOS Tungsten</option><option value="PalmOS Tungsten C">PalmOS Tungsten C</option><option value="Plan9">Plan9</option><option value="Plan9 4">Plan9 4</option><option value="PocketPC">PocketPC</option><option value="PocketPC 2002">PocketPC 2002</option><option value="Proxyblocker">Proxyblocker</option><option value="QNX">QNX</option><option value="Redline">Redline</option><option value="RISC OS">RISC OS</option><option value="RISC OS 3.70">RISC OS 3.70</option><option value="RISC OS 3.70 4.10">RISC OS 3.70 4.10</option><option value="SCO">SCO</option><option value="SCO OpenServer">SCO OpenServer</option><option value="SCO OpenServer 5.0">SCO OpenServer 5.0</option><option value="SCO UnixWare">SCO UnixWare</option><option value="SCO UnixWare 7.1">SCO UnixWare 7.1</option><option value="Sega">Sega</option><option value="Sega Dreamcast">Sega Dreamcast</option><option value="Sega Dreamcast 3.0">Sega Dreamcast 3.0</option><option value="Sega Dreamcast HKT-3020">Sega Dreamcast HKT-3020</option><option value="Solaris">Solaris</option><option value="Solaris 10">Solaris 10</option><option value="Solaris 10 beta">Solaris 10 beta</option><option value="Solaris 2.5">Solaris 2.5</option><option value="Solaris 2.5 1">Solaris 2.5 1</option><option value="Solaris 2.5-2.7">Solaris 2.5-2.7</option><option value="Solaris 2.6">Solaris 2.6</option><option value="Solaris 2.6-2.7">Solaris 2.6-2.7</option><option value="Solaris 2.7">Solaris 2.7</option><option value="Solaris 2.9">Solaris 2.9</option><option value="Solaris 8">Solaris 8</option><option value="Solaris 8 RFC1323">Solaris 8 RFC1323</option><option value="Sony">Sony</option><option value="Sony PS2">Sony PS2</option><option value="Spirent">Spirent</option><option value="Spirent Avalanche">Spirent Avalanche</option><option value="SunOS">SunOS</option><option value="SunOS 4.1">SunOS 4.1</option><option value="SymbianOS">SymbianOS</option><option value="SymbianOS 6048">SymbianOS 6048</option><option value="SymbianOS 6600">SymbianOS 6600</option><option value="SymbianOS 7">SymbianOS 7</option><option value="SymbianOS 9210">SymbianOS 9210</option><option value="SymbianOS P800">SymbianOS P800</option><option value="TOPS-20">TOPS-20</option><option value="TOPS-20 7">TOPS-20 7</option><option value="Tru64">Tru64</option><option value="Tru64 4.0">Tru64 4.0</option><option value="Tru64 5.0">Tru64 5.0</option><option value="Tru64 5.1">Tru64 5.1</option><option value="Tru64 5.1 noRFC1323">Tru64 5.1 noRFC1323</option><option value="Tru64 5.1a">Tru64 5.1a</option><option value="Tru64 5.1a JP4">Tru64 5.1a JP4</option><option value="ULTRIX">ULTRIX</option><option value="ULTRIX 4.5">ULTRIX 4.5</option><option value="Windows">Windows</option><option value="Windows .NET">Windows .NET</option><option value="Windows 2000">Windows 2000</option><option value="Windows 2000 cisco">Windows 2000 cisco</option><option value="Windows 2000 RFC1323">Windows 2000 RFC1323</option><option value="Windows 2000 SP2">Windows 2000 SP2</option><option value="Windows 2000 SP2+">Windows 2000 SP2+</option><option value="Windows 2000 SP3">Windows 2000 SP3</option><option value="Windows 2000 SP4">Windows 2000 SP4</option><option value="Windows 2000 ZoneAlarm">Windows 2000 ZoneAlarm</option><option value="Windows 2003">Windows 2003</option><option value="Windows 2003 AS">Windows 2003 AS</option><option value="Windows 3.11">Windows 3.11</option><option value="Windows 95">Windows 95</option><option value="Windows 95 b">Windows 95 b</option><option value="Windows 95 winsock2">Windows 95 winsock2</option><option value="Windows 98">Windows 98</option><option value="Windows 98 lowTTL">Windows 98 lowTTL</option><option value="Windows 98 noSack">Windows 98 noSack</option><option value="Windows 98 RFC1323">Windows 98 RFC1323</option><option value="Windows CE">Windows CE</option><option value="Windows CE 2.0">Windows CE 2.0</option><option value="Windows ME">Windows ME</option><option value="Windows NT">Windows NT</option><option value="Windows NT 4.0">Windows NT 4.0</option><option value="Windows Vista">Windows Vista</option><option value="Windows XP">Windows XP</option><option value="Windows XP cisco">Windows XP cisco</option><option value="Windows XP RFC1323">Windows XP RFC1323</option><option value="Windows XP SP1">Windows XP SP1</option><option value="Windows XP SP3">Windows XP SP3</option><option value="Zaurus">Zaurus</option><option value="Zaurus 3.10">Zaurus 3.10</option>
+	</select>
+		
+
+		<span class="help-block">Note: this only works for TCP rules. General OS choice matches all subtypes.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Diffserv Code Point</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="dscp" id="dscp">
+		<option value="" selected="">&nbsp;</option><option value="af11">af11</option><option value="af12">af12</option><option value="af13">af13</option><option value="af21">af21</option><option value="af22">af22</option><option value="af23">af23</option><option value="af31">af31</option><option value="af32">af32</option><option value="af33">af33</option><option value="af41">af41</option><option value="af42">af42</option><option value="af43">af43</option><option value="VA">VA</option><option value="EF">EF</option><option value="cs1">cs1</option><option value="cs2">cs2</option><option value="cs3">cs3</option><option value="cs4">cs4</option><option value="cs5">cs5</option><option value="cs6">cs6</option><option value="cs7">cs7</option><option value="0x01">0x01</option><option value="0x02">0x02</option><option value="0x04">0x04</option>
+	</select>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Allow IP options</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="allowopts" id="allowopts" type="checkbox" value="yes"> Allow packets with IP options to pass. Otherwise they are blocked by default. This is usually only seen with multicast traffic.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Disable reply-to</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="disablereplyto" id="disablereplyto" type="checkbox" value="yes"> Disable auto generated reply-to for this rule.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Tag</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="tag" id="tag" type="text">
+		
+
+		<span class="help-block">A packet matching this rule can be marked and this mark used to match on other NAT/filter rules. It is called <b>Policy filtering</b>.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Tagged</span>
+		</label>
+			<div class="checkbox col-sm-1">
+		
+		<label class="chkboxlbl"><input name="nottagged" id="nottagged" type="checkbox" value="yes"> Invert</label>
+		
+
+		
+	</div>	<div class="col-sm-4">
+		
+		<input class="form-control" name="tagged" id="tagged" type="text" placeholder="Tagged">
+		
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Match a mark placed on a packet by a different rule with the Tag option. Check Invert to match packets which do not contain this tag.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. states</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max" id="max" type="number" min="1" step="1">
+		
+
+		<span class="help-block">Maximum state entries this rule can create.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. src nodes</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max-src-nodes" id="max-src-nodes" type="number" min="1" step="1">
+		
+
+		<span class="help-block">Maximum number of unique source hosts.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. connections</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max-src-conn" id="max-src-conn" type="number" min="1" step="1">
+		
+
+		<span class="help-block">Maximum number of established connections per host (TCP only).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. src. states</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max-src-states" id="max-src-states" type="number" min="1" step="1">
+		
+
+		<span class="help-block">Maximum state entries per host.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. src. conn. Rate</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max-src-conn-rate" id="max-src-conn-rate" type="number" min="1" step="1">
+		
+
+		<span class="help-block">Maximum new connections per host (TCP only).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Max. src. conn. Rates</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="max-src-conn-rates" id="max-src-conn-rates" type="number" min="1" max="255" step="1">
+		
+
+		<span class="help-block">/ per how many second(s) (TCP only)</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>State timeout</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="statetimeout" id="statetimeout" type="number" min="1" step="1">
+		
+
+		<span class="help-block">State Timeout in seconds</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>TCP Flags</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<table class="table table-condensed table-flags" style="width: auto;"><tbody><tr id="tcpheader"><td></td><td><strong>FIN</strong></td>
+<td><strong>SYN</strong></td>
+<td><strong>RST</strong></td>
+<td><strong>PSH</strong></td>
+<td><strong>ACK</strong></td>
+<td><strong>URG</strong></td>
+<td><strong>ECE</strong></td>
+<td><strong>CWR</strong></td>
+</tr>
+<tr id="tcpflags1"><td>set</td><td> <input type="checkbox" name="tcpflags1_fin" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_syn" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_rst" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_psh" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_ack" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_urg" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_ece" value="on"></td>
+<td> <input type="checkbox" name="tcpflags1_cwr" value="on"></td>
+</tr>
+<tr id="tcpflags2"><td>out of</td><td> <input type="checkbox" name="tcpflags2_fin" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_syn" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_rst" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_psh" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_ack" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_urg" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_ece" value="on"></td>
+<td> <input type="checkbox" name="tcpflags2_cwr" value="on"></td>
+</tr>
+</tbody></table><input type="checkbox" name="tcpflags_any" id="tcpflags_any" value="on"><strong> Any flags.</strong>
+		
+
+		<span class="help-block">Use this to choose TCP flags that must be set or cleared for this rule to match.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>No pfSync</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="nopfsync" id="nopfsync" type="checkbox" value="yes"> Prevent states created by this rule to be sync'ed over pfsync.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>State Policy</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="statepolicy" id="statepolicy">
+		<option value="" selected="">Use global default</option><option value="if-bound">Interface Bound States</option><option value="floating">Floating States</option>
+	</select>
+		
+
+		<span class="help-block">Optionally overrides the default state policy behavior to force a specific policy for connections matching this rule. Only effective when rules keep state.<br>The global default policy option is located at System &gt; Advanced, Firewall &amp; NAT tab.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>State type</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="statetype" id="statetype">
+		<option value="keep state" selected="">Keep</option><option value="sloppy state">Sloppy</option><option value="synproxy state">Synproxy</option><option value="none">None</option>
+	</select>
+		
+
+		<span class="help-block"><span class="text-success">Keep: works with all IP protocols</span></span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>No XMLRPC Sync</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="nosync" id="nosync" type="checkbox" value="yes"> Prevent the rule on Master from automatically syncing to other CARP members</label>
+		
+
+		<span class="help-block">This does NOT prevent the rule from being overwritten on Slave.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>VLAN Prio</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="vlanprio" id="vlanprio">
+		<option value="" selected="">none</option><option value="bk">Background (BK, 0)</option><option value="be">Best Effort (BE, 1)</option><option value="ee">Excellent Effort (EE, 2)</option><option value="ca">Critical Applications (CA, 3)</option><option value="vi">Video (VI, 4)</option><option value="vo">Voice (VO, 5)</option><option value="ic">Internetwork Control (IC, 6)</option><option value="nc">Network Control (NC, 7)</option>
+	</select>
+		
+
+		<span class="help-block">Choose 802.1p priority to match on.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>VLAN Prio Set</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="vlanprioset" id="vlanprioset">
+		<option value="" selected="">none</option><option value="bk">Background (BK, 0)</option><option value="be">Best Effort (BE, 1)</option><option value="ee">Excellent Effort (EE, 2)</option><option value="ca">Critical Applications (CA, 3)</option><option value="vi">Video (VI, 4)</option><option value="vo">Voice (VO, 5)</option><option value="ic">Internetwork Control (IC, 6)</option><option value="nc">Network Control (NC, 7)</option>
+	</select>
+		
+
+		<span class="help-block">Choose 802.1p priority to apply.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Schedule</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="sched" id="sched">
+		<option value="" selected="">none</option>
+	</select>
+		
+
+		<span class="help-block">Leave as 'none' to leave the rule enabled all the time.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="gateway" id="gateway">
+		
+	<option value="">Default</option><option value="WAN_DHCP">WAN_DHCP - 192.168.0.1 - Interface WAN_DHCP Gateway</option><option value="WANGW">WANGW - 192.168.0.1 - WAN Gateway</option></select>
+		
+
+		<span class="help-block">Leave as 'default' to use the system routing table. Or choose a gateway to utilize policy based routing. <br>Gateway selection is not valid for "IPV4+IPV6" address family.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>In / Out pipe</span>
+		</label>
+			<div class="col-sm-5">
+		
+			<select class="form-control" name="dnpipe" id="dnpipe">
+		<option value="" selected="">none</option>
+	</select>
+		
+
+		
+	</div>	<div class="col-sm-5">
+		
+			<select class="form-control" name="pdnpipe" id="pdnpipe">
+		<option value="" selected="">none</option>
+	</select>
+		
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Choose the Out queue/Virtual interface only if In is also selected. The Out selection is applied to traffic leaving the interface where the rule is created, the In selection is applied to traffic coming into the chosen interface.<br>If creating a floating rule, if the direction is In then the same rules apply, if the direction is Out the selections are reversed, Out is for incoming and In is for outgoing.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Ackqueue / Queue</span>
+		</label>
+			<div class="col-sm-5">
+		
+			<select class="form-control" name="ackqueue" id="ackqueue">
+		<option value="" selected="">none</option>
+	</select>
+		
+
+		
+	</div>	<div class="col-sm-5">
+		
+			<select class="form-control" name="defaultqueue" id="defaultqueue">
+		<option value="" selected="">none</option>
+	</select>
+		
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Choose the Acknowledge Queue only if there is a selected Queue.
+		</span>
+	</div>
+	</div>
+		</div>
+	</div><input class="form-control" name="after" id="after" type="hidden"><input class="form-control" name="ruleid" id="ruleid" type="hidden"><input class="form-control" name="floating" id="floating" type="hidden" value="floating"><div class="col-sm-10 col-sm-offset-2"><button class="btn btn-primary" type="submit" value="Save" name="save" id="save"><i class="fa-solid fa-save icon-embed-btn"> </i>Save</button></div>
+	</form>
+<script type="text/javascript">
+//<![CDATA[
+events.push(function() {
+
+	var portsenabled = 1;
+	var editenabled = 1;
+	var srcportsvisible = false;
+
+	// Show advanced additional opts options ======================================================
+	var showadvopts = false;
+
+	// Remove focus on page load
+	document.activeElement.blur()
+
+	function show_advopts(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvopts = false;
+		} else {
+			// It was a click, swap the state.
+			showadvopts = !showadvopts;
+		}
+
+		hideClass('advanced-options', !showadvopts);
+		if ($('#tcpflags_any').prop('checked')) {
+			$('.table-flags').addClass('hidden');
+		}
+
+		if (showadvopts) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvopts').children();
+		$('#btnadvopts').text(text).prepend(children);
+	}
+
+	$('#btnadvopts').click(function(event) {
+		show_advopts();
+	});
+
+	function ext_change() {
+
+		if (($('#srcbeginport').find(":selected").index() == 0) && portsenabled && editenabled) {
+			disableInput('srcbeginport_cust', false);
+		} else {
+			if (editenabled) {
+				$('#srcbeginport_cust').val("");
+			}
+
+			disableInput('srcbeginport_cust', true);
+		}
+
+		if (($('#srcendport').find(":selected").index() == 0) && portsenabled && editenabled) {
+			disableInput('srcendport_cust', false);
+		} else {
+			if (editenabled) {
+				$('#srcendport_cust').val("");
+			}
+
+			disableInput('srcendport_cust', true);
+		}
+
+		if (($('#dstbeginport').find(":selected").index() == 0) && portsenabled && editenabled) {
+			disableInput('dstbeginport_cust', false);
+		} else {
+			if (editenabled) {
+				$('#dstbeginport_cust').val("");
+			}
+
+			disableInput('dstbeginport_cust', true);
+		}
+
+		if (($('#dstendport').find(":selected").index() == 0) && portsenabled && editenabled) {
+			disableInput('dstendport_cust', false);
+		} else {
+			if (editenabled) {
+				$('#dstendport_cust').val("");
+			}
+
+			disableInput('dstendport_cust', true);
+		}
+
+		if (!portsenabled) {
+			disableInput('srcbeginport', true);
+			disableInput('srcendport', true);
+			disableInput('dstbeginport', true);
+			disableInput('dstendport', true);
+		} else {
+			if (editenabled) {
+				disableInput('srcbeginport', false);
+				disableInput('srcendport', false);
+				disableInput('dstbeginport', false);
+				disableInput('dstendport', false);
+			}
+		}
+	}
+
+	function show_source_port_range() {
+		hideClass('srcprtr', !srcportsvisible);
+
+		if (srcportsvisible) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnsrctoggle').children();
+		$('#btnsrctoggle').text(text).prepend(children);
+	}
+
+	function typesel_change() {
+		src_typesel_change();
+		dst_typesel_change();
+	}
+
+	function src_typesel_change() {
+		if (editenabled) {
+			switch ($('#srctype').find(":selected").index()) {
+				case 1: // single
+					disableInput('src', false);
+					$('#srcmask').val("");
+					disableInput('srcmask', true);
+					break;
+				case 2: // network
+					disableInput('src', false);
+					disableInput('srcmask', false);
+					break;
+				default:
+					$('#src').val("");
+					disableInput('src', true);
+					$('#srcmask').val("");
+					disableInput('srcmask', true);
+					break;
+			}
+		}
+	}
+
+	function dst_typesel_change() {
+		if (editenabled) {
+			switch ($('#dsttype').find(":selected").index()) {
+				case 1: // single
+					disableInput('dst', false);
+					$('#dstmask').val("");
+					disableInput('dstmask', true);
+					break;
+				case 2: // network
+					disableInput('dst', false);
+					disableInput('dstmask', false);
+					break;
+				default:
+					$('#dst').val("");
+					disableInput('dst', true);
+					$('#dstmask').val("");
+					disableInput('dstmask', true);
+					break;
+			}
+		}
+	}
+
+	// Populate the "gateway" selector from a JSON array composed in the PHP
+	function updateGWselect() {
+		var selected = "";
+		var protocol = $('#ipprotocol').val();
+		var json = JSON.parse("[{\"name\":\"\", \"gateway\":\"Default\", \"family\":\"inet46\"},{\"name\":\"WAN_DHCP\", \"gateway\":\"WAN_DHCP - 192.168.0.1 - Interface WAN_DHCP Gateway\",\"family\":\"inet\"},{\"name\":\"WAN_DHCP6\", \"gateway\":\"WAN_DHCP6 - dynamic - Interface WAN_DHCP6 Gateway\",\"family\":\"inet6\"},{\"name\":\"WANGW\", \"gateway\":\"WANGW - 192.168.0.1 - WAN Gateway\",\"family\":\"inet\"}]");
+
+		// Remove all of the existing optns
+		$('#gateway').find('option').remove();
+
+		// Add new ones as appropriate for the address family
+		json.forEach(function(gwobj) {
+			if ((protocol != "inet46") &&
+			    ((!$('#nat').prop('checked') && (gwobj.family == protocol) || (gwobj.family == "inet46")) ||
+			    ($('#nat').prop('checked') && (protocol == "inet6") && (gwobj.family == "inet")))) {
+				$('#gateway').append($('<option>', {
+				    text: gwobj.gateway,
+				    value: gwobj.name
+				}));
+			}
+		});
+
+		// Add "selected" attribute as needed
+		$('#gateway').val(selected);
+
+		// Gateway selection is not permitted for "IPV4+IPV6"
+		$('#gateway').prop("disabled", protocol == "inet46");
+
+	}
+
+	function proto_change() {
+		portsenabled = (jQuery.inArray($('#proto :selected').val(), Object.keys({"tcp":"TCP","udp":"UDP","tcp\/udp":"TCP\/UDP","sctp":"SCTP"})) != -1) ? true : false;
+		hideClass('tcpflags', !portsenabled);
+
+		// Disable OS if the proto is not TCP.
+		disableInput('os', ($('#proto :selected').val() != 'tcp'));
+
+		// Hide ICMP types if not icmp rule
+		hideClass('icmptype_section', $('#proto').val() != 'icmp');
+		// Update ICMP help msg to match current IP protocol
+		$('#icmptype_help').html(icmphelp[$('#ipprotocol').val()]);
+		// Update ICMP types available for current IP protocol, copying over any still-valid selections
+		var listid = "#icmptype\\[\\]"; // for ease of use
+		var current_sel = ($(listid).val() || ['any']); // Ensures we get correct array when none selected
+		var new_options = icmptypes[$('#ipprotocol').val()];
+		var new_html = '';
+		//remove and re-create the select element (otherwise the options can disappear in Safari)
+		$(listid).remove();
+		var select = $("<select></select>").attr("id", "icmptype[]").attr("name", "icmptype[]").addClass("form-control").attr("multiple", "multiple");
+		$('div.icmptype_section > div.col-sm-10').prepend(select);
+
+		for (var key in new_options) {
+			new_html += '<option value="' + key + (jQuery.inArray(key, current_sel) != -1 ? '" selected="selected">' : '">') + new_options[key] + '</option>\n';
+		}
+
+		$(listid).html(new_html);
+
+		ext_change();
+
+		if (portsenabled) {
+			hideClass('dstprtr', false);
+			hideInput('btnsrctoggle', false);
+			if ((($('#srcbeginport').val() == "any") || ($('#srcbeginport').val() == "")) &&
+			    (($('#srcendport').val() == "any") || ($('#srcendport').val() == ""))) {
+				srcportsvisible = false;
+			} else {
+				srcportsvisible = true;
+			}
+		} else {
+			hideClass('dstprtr', true);
+			hideInput('btnsrctoggle', true);
+			srcportsvisible = false;
+		}
+
+		show_source_port_range();
+
+		updateGWselect();
+	}
+
+	function icmptype_change() {
+		var listid = "#icmptype\\[\\]"; // for ease of use
+		var current_sel = ($(listid).val() || ['any']); // Ensures we get correct array when none selected
+		if (jQuery.inArray('any', current_sel) != -1) {
+			// "any" negates all selections
+			$(listid).find('option').not('[value="any"]').removeAttr('selected');
+		}
+		if ($(listid + ' option:selected').length == 0) {
+			// no selection = select "any"
+			$(listid + ' option[value="any"]').prop('selected', true);
+		}
+	}
+
+	function src_rep_change() {
+		$('#srcendport').prop("selectedIndex", $('#srcbeginport').find(":selected").index());
+	}
+
+	function dst_rep_change() {
+		$('#dstendport').prop("selectedIndex", $('#dstbeginport').find(":selected").index());
+	}
+
+	// On initial page load
+
+var icmptypes = [];
+icmptypes['inet'] = {
+	'any':'any',
+	'althost':'Alternate Host',
+	'dataconv':'Datagram conversion error',
+	'echorep':'Echo reply',
+	'echoreq':'Echo request',
+	'inforep':'Information reply',
+	'inforeq':'Information request',
+	'ipv6-here':'IPv6 I-am-here',
+	'ipv6-where':'IPv6 where-are-you',
+	'maskrep':'Address mask reply',
+	'maskreq':'Address mask request',
+	'mobredir':'Mobile host redirect',
+	'mobregrep':'Mobile registration reply',
+	'mobregreq':'Mobile registration request',
+	'paramprob':'Parameter problem (invalid IP header)',
+	'photuris':'Photuris',
+	'redir':'Redirect',
+	'routeradv':'Router advertisement',
+	'routersol':'Router solicitation',
+	'skip':'SKIP',
+	'squench':'Source quench',
+	'timerep':'Timestamp reply',
+	'timereq':'Timestamp',
+	'timex':'Time exceeded',
+	'trace':'Traceroute',
+	'unreach':'Destination unreachable'
+};
+icmptypes['inet6'] = {
+	'any':'any',
+	'echorep':'Echo reply',
+	'echoreq':'Echo request',
+	'fqdnrep':'FQDN reply',
+	'fqdnreq':'FQDN query',
+	'groupqry':'Group membership query',
+	'grouprep':'Group membership report',
+	'groupterm':'Group membership termination',
+	'listendone':'Multicast listener done',
+	'listenrep':'Multicast listener report',
+	'listqry':'Multicast listener query',
+	'mtrace':'mtrace messages',
+	'mtraceresp':'mtrace resp',
+	'neighbradv':'Neighbor advertisement',
+	'neighbrsol':'Neighbor solicitation',
+	'niqry':'Node information request',
+	'nirep':'Node information reply',
+	'paramprob':'Parameter problem (invalid IP header)',
+	'redir':'Redirect',
+	'routeradv':'Router advertisement',
+	'routersol':'Router solicitation',
+	'routrrenum':'Router renumbering',
+	'timex':'Time exceeded',
+	'toobig':'Packet too big',
+	'unreach':'Destination unreachable',
+	'wrurep':'Who are you reply',
+	'wrureq':'Who are you request'
+};
+icmptypes['inet46'] = {
+	'any':'any',
+	'echorep':'Echo reply',
+	'echoreq':'Echo request',
+	'paramprob':'Parameter problem (invalid IP header)',
+	'redir':'Redirect',
+	'routeradv':'Router advertisement',
+	'routersol':'Router solicitation',
+	'timex':'Time exceeded',
+	'unreach':'Destination unreachable'
+};
+var icmphelp = [];
+icmphelp['inet'] = 'For ICMP rules on IPv4, one or more of these ICMP subtypes may be specified.';
+icmphelp['inet6'] = 'For ICMP rules on IPv6, one or more of these ICMP subtypes may be specified.';
+icmphelp['inet46'] = 'For ICMP rules on IPv4+IPv6, one or more of these ICMP subtypes may be specified. (Other ICMP subtypes are only valid under IPv4 <i>or</i> IPv6, not both)';
+
+	proto_change();
+
+	ext_change();
+
+	typesel_change();
+
+	show_advopts(true);
+	hideClass('srcportrange', true);
+
+	
+	// on click . .
+	$('#srcbeginport').on('change', function() {
+		src_rep_change();
+		ext_change();
+	});
+
+	$('#btnsrctoggle').click(function() {
+		srcportsvisible = !srcportsvisible;
+		show_source_port_range();
+	});
+
+	$('#srcendport').on('change', function() {
+		ext_change();
+	});
+
+	$('#save').on('click', function() {
+		disableInput('save');
+	});
+
+	$('#dstbeginport').on('change', function() {
+		dst_rep_change();
+		ext_change();
+	});
+
+	$('#dstendport').on('change', function() {
+		ext_change();
+	});
+
+	$('#srctype').on('change', function() {
+		src_typesel_change();
+	});
+
+	$('#dsttype').on('change', function() {
+		dst_typesel_change();
+	});
+
+	$('#ipprotocol').on('change', function() {
+		proto_change();
+		nat_change('address_family');
+	});
+
+	$('#proto').on('change', function() {
+		proto_change();
+	});
+
+	$('#icmptype\\[\\]').on('change', function() {
+		icmptype_change();
+	});
+
+	$('#tcpflags_any').click(function () {
+		if (this.checked) {
+			$('.table-flags').addClass('hidden');
+		} else {
+			$('.table-flags').removeClass('hidden');
+		}
+	});
+
+	// Change help text based on the selector value
+	function setOptText(target, val) {
+		var dispstr = '<span class="text-success">';
+
+		if (val == 'keep state') {
+			dispstr += 'Keep: works with all IP protocols';
+		} else if (val == 'sloppy state') {
+			dispstr += 'Sloppy: works with all IP protocols';
+		} else if (val == 'synproxy state') {
+			dispstr += 'Synproxy: proxies incoming TCP connections to help protect servers from spoofed TCP SYN floods, at the cost of performance (no SACK or window scaling)';
+		} else if (val == 'none') {
+			dispstr += 'None: Do not use state mechanisms to keep track';
+		}
+
+		dispstr += '</span>';
+		setHelpText(target, dispstr);
+	}
+
+	// When editing "associated" rules, everything except the enable, action, address family and description
+	// fields are disabled
+	function disable_most(disable) {
+		var elementsToDisable = [
+			'interface', 'proto', 'icmptype\\[\\]', 'srcnot', 'srctype', 'src', 'srcmask', 'srcbeginport', 'srcbeginport_cust', 'srcendport',
+			'srcendport_cust', 'dstnot', 'dsttype', 'dst', 'dstmask', 'dstbeginport', 'dstbeginport_cust', 'dstendport', 'dstendport_cust'];
+
+		for (var idx=0, len = elementsToDisable.length; idx<len; idx++) {
+			disableInput(elementsToDisable[idx], disable);
+		}
+	}
+
+	function nat_change(action) {
+		updateGWselect();
+		if ($('#ipprotocol option:selected').val() == "inet6") {
+			if (action == 'address_family') {
+				$('#nat').parent()[0].childNodes[1].nodeValue = 'Enable NAT64';
+			}
+
+			hideInput('nat', false);
+			if (!$('#nat').prop('checked')) {
+				hideClass('nat', true);
+				return;
+			}
+			hideClass('nat64', false);
+			hideInput('nat64_source_value', ($('#nat64_source option:selected').val() != "network"));
+
+			if (action == 'nat_toggle') {
+				if (!$('#dst').val()) {
+					$('#dsttype').val('network');
+					$('#dsttype').change();
+					$('#dst').val('64:ff9b::');
+					$('#dst').change();
+					$('#dstmask').val('96');
+				}
+			}
+		} else {
+			$('#nat').prop('checked', false);
+			hideInput('nat', true);
+			hideClass('nat', true);
+			return;
+		}
+
+		hideClass('nat', false);
+	}
+	$('#nat').on('change', function() {
+		nat_change('nat_toggle');
+	});
+	$('#nat64_source').on('change', function() {
+		nat_change();
+	});
+
+	// ---------- Click checkbox handlers ---------------------------------------------------------
+
+	$('#statetype').on('change', function() {
+		setOptText('statetype', this.value);
+	});
+
+	// ---------- On initial page load ------------------------------------------------------------
+
+	nat_change('address_family');
+
+	setOptText('statetype', $('#statetype').val())
+
+	// ---------- Autocomplete --------------------------------------------------------------------
+
+	var addressarray = ["bogons","bogonsv6","sshguard","snort2c","virusprot","vpn_networks","negate_networks","tonatsubnets","_loopback4_","_loopback6_","_loopback46_","_linklocal4_","_linklocal6_","_linklocal46_","_private4_","_private6_","_private46_","_multicast4_","_multicast6_","_multicast46_","_reserved4_","_reserved6_","_reserved46_"];
+	var customarray = null;
+
+	$('#nat64_source_value, #src, #dst').autocomplete({
+		source: addressarray
+	});
+
+	$('#dstbeginport_cust, #dstendport_cust, #srcbeginport_cust, #srcendport_cust').autocomplete({
+		source: customarray
+	});
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-left"></i></a>
+				<a target="_blank" href="https://pfsense.org">pfSense</a> is developed and maintained by <a target="_blank" href="https://netgate.com">Netgate. </a> © ESF 2004 - 2026<a target="_blank" href="https://pfsense.org/license"> View license.</a>				<a id="tpr" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<!-- This use of filemtime() is intended to fool the browser into reloading the file (not using the cached version) if the file is changed -->
+
+	<script src="/vendor/jquery/jquery-3.7.1.min.js?v=1756397406"></script>
+ 	<script src="/vendor/jquery-ui/jquery-ui-1.13.2.min.js?v=1756397406"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js?v=1756397406"></script>
+	<script src="/js/pfSense.js?v=1756397406"></script>
+	<script src="/js/pfSenseHelpers.js?v=1756397406"></script>
+	<script src="/js/polyfills.js?v=1756397406"></script>
+	<script src="/vendor/sortable/sortable.js?v=1756397406"></script>
+
+	<script type="text/javascript" src="/vendor/jquery-treegrid/js/jquery.treegrid.min.js?v=1756397406"></script>
+	<script type="text/javascript" src="/vendor/js-cookie/js.cookie.js?v=1756397406"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+<ul id="ui-id-1" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-2" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-3" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-4" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-5" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-6" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div><ul id="ui-id-7" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;" unselectable="on"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div></body></html>

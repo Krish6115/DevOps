@@ -1,4 +1,4 @@
-﻿from libs.a_00_includes_config import *
+from libs.a_00_includes_config import *
 from libs.a_00_includes_datafetcher import *
 from libs.a_00_includes_driver import *
 from libs.a_00_includes_functions import *
@@ -177,7 +177,7 @@ applyChangesBtn()
 
 # Change current user password after logged in
 # getUrl("http://"+LANInterfaceIP+":"+LANInterfacePort+"/system_usermanager.php?act=edit&userid=1")
-# fillText(None, None, "passwordfld1", "ID", "your_password_here")
-# fillText(None, None, "passwordfld2", "ID", "your_password_here")
+# fillText(None, None, "passwordfld1", "ID", "9829012834")
+# fillText(None, None, "passwordfld2", "ID", "9829012834")
 # clickBtn(None, None, "save", "ID", checkForStale =True)
 # waitForObjId("showinfo0")

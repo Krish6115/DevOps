@@ -1,0 +1,8 @@
+{
+  "CPU": {
+    "last_severity": "info",
+    "last_status": "UNKNOWN",
+    "last_temperature": null,
+    "sensor_name": "CPU"
+  }
+}

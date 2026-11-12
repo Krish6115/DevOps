@@ -1,0 +1,1929 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css?v=1508836712">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1508836712">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1508836712">
+
+	<title>pfSense.localdomain - Interfaces: LAN</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:eb4791bd5cb72edd967fc19f907665c981571fec,1783948440";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2" width="105">
+					<title id="pfsense-logo-svg">pfSense Logo</title>
+					<style type="text/css">
+						.logo-st0{fill:#FFFFFF;}
+						.logo-st1{fill:#FFFFFF;}
+						.logo-st2{fill:#FFFFFF;}
+					</style>
+					<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+					<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+					<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+					<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+					<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+					<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+					<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+					<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+					<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+				</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Cert. Manager</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Avail. Sync</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+<li><a href="/interfaces.php?if=opt1" class="navlnk">OPT1</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6.php" class="navlnk">DHCPv6 Server &amp; RA</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/load_balancer_pool.php" class="navlnk">Load Balancer</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP &amp; NAT-PMP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_lb_pool.php" class="navlnk">Load Balancer</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_pkglogs.php" class="navlnk">Package Logs</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php?if=wan" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP &amp; NAT-PMP</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Gold						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="https://www.pfsense.org/gold" target="_blank" class="navlnk">pfSense Gold</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=interfaces.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=redmine" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=doc" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://www.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=forum" target="_blank" class="navlnk">User Forum</a></li>
+</ul>
+				</li>
+						</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout">
+							<i class="fa fa-sign-out" title="Log out"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+	<header class="header">
+
+<ol class="breadcrumb"><li>Interfaces</li><li><a href="/interfaces.php?if=lan">LAN</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+<li><a href="interfaces_assign.php" title="Related settings"><i class="fa fa-sliders"></i></a></li><li><a href="status_interfaces.php" title="Related status"><i class="fa fa-bar-chart"></i></a></li>			<li>
+			<a href="/help.php?page=interfaces.php" target="_blank" title="Help for items on this page">
+				<i class="fa fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+	<form class="form-horizontal" method="post" action="/interfaces.php?if=lan"><input type="hidden" name="__csrf_magic" value="sid:eb4791bd5cb72edd967fc19f907665c981571fec,1783948440">
+			<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">General Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Enable</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="enable" id="enable" type="checkbox" value="yes" checked="checked"> Enable interface</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Description</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="descr" id="descr" type="text" value="LAN">
+
+		<span class="help-block">Enter a description (name) for the interface here.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IPv4 Configuration Type</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="type" id="type">
+		<option value="none">None</option><option value="staticv4" selected="">Static IPv4</option><option value="dhcp">DHCP</option><option value="ppp">PPP</option><option value="pppoe">PPPoE</option><option value="pptp">PPTP</option><option value="l2tp">L2TP</option>
+	</select>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IPv6 Configuration Type</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="type6" id="type6">
+		<option value="none" selected="">None</option><option value="staticv6">Static IPv6</option><option value="dhcp6">DHCP6</option><option value="slaac">SLAAC</option><option value="6rd">6rd Tunnel</option><option value="6to4">6to4 Tunnel</option><option value="track6">Track Interface</option>
+	</select>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>MAC Address</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="spoofmac" id="spoofmac" type="text" placeholder="xx:xx:xx:xx:xx:xx">
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			This field can be used to modify ("spoof") the MAC address of this interface.<br>Enter a MAC address in the following format: xx:xx:xx:xx:xx:xx or leave blank.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>MTU</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="mtu" id="mtu" type="number" min="1" step="1">
+
+		<span class="help-block">If this field is blank, the adapter's default MTU will be used. This is typically 1500 bytes but can vary in some circumstances.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>MSS</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="mss" id="mss" type="number" min="1" step="1">
+
+		<span class="help-block">If a value is entered in this field, then MSS clamping for TCP connections to the value entered above minus 40 (TCP/IP header size) will be in effect.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Speed and Duplex</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="mediaopt" id="mediaopt">
+		<option value="" selected="">Default (no preference, typically autoselect)</option><option value=" ">------- Media Supported by this interface -------</option><option value="10Gbase-T full-duplex">10Gbase-T full-duplex</option>
+	</select>
+
+		<span class="help-block">Explicitly set speed and duplex mode for this interface.<br>WARNING: MUST be set to autoselect (automatically negotiate speed) unless the port this interface connects to has its speed and duplex forced.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default staticv4">
+		<div class="panel-heading">
+			<h2 class="panel-title">Static IPv4 Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">IPv4 Address</span>
+		</label>
+			<div class="col-sm-10">
+				<div class="input-group">
+			<input class="form-control" name="ipaddr" id="ipaddr" title="An IPv4 address like 1.2.3.4" type="text" value="10.0.0.1">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="subnet" id="subnet">
+		<option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24" selected="">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IPv4 Upstream gateway</span>
+		</label>
+			<div class="col-sm-5">
+			<select class="form-control" name="gateway" id="gateway">
+		<option value="none">None</option>
+	</select>
+
+		
+	</div>	<div class="col-sm-5">
+		<button class="btn btn-success" type="button" value="Add a new gateway" name="addgw" id="addgw" data-target="#newgateway" data-toggle="modal"><i class="fa fa-plus icon-embed-btn"> </i>Add a new gateway</button>
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			If this interface is an Internet connection, select an existing Gateway from the list or add a new one using the "Add" button.<br>On local area network interfaces the upstream gateway should be "none". Gateways can be managed by <a target="_blank" href="system_gateways.php"> clicking here</a>.
+		</span>
+	</div>
+	</div>
+		</div>
+	</div>	<div class="panel panel-default staticv6" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Static IPv6 Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">IPv6 address</span>
+		</label>
+			<div class="col-sm-10">
+				<div class="input-group">
+			<input class="form-control" name="ipaddrv6" id="ipaddrv6" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="subnetv6" id="subnetv6">
+		<option value="128">128</option><option value="127">127</option><option value="126">126</option><option value="125">125</option><option value="124">124</option><option value="123">123</option><option value="122">122</option><option value="121">121</option><option value="120">120</option><option value="119">119</option><option value="118">118</option><option value="117">117</option><option value="116">116</option><option value="115">115</option><option value="114">114</option><option value="113">113</option><option value="112">112</option><option value="111">111</option><option value="110">110</option><option value="109">109</option><option value="108">108</option><option value="107">107</option><option value="106">106</option><option value="105">105</option><option value="104">104</option><option value="103">103</option><option value="102">102</option><option value="101">101</option><option value="100">100</option><option value="99">99</option><option value="98">98</option><option value="97">97</option><option value="96">96</option><option value="95">95</option><option value="94">94</option><option value="93">93</option><option value="92">92</option><option value="91">91</option><option value="90">90</option><option value="89">89</option><option value="88">88</option><option value="87">87</option><option value="86">86</option><option value="85">85</option><option value="84">84</option><option value="83">83</option><option value="82">82</option><option value="81">81</option><option value="80">80</option><option value="79">79</option><option value="78">78</option><option value="77">77</option><option value="76">76</option><option value="75">75</option><option value="74">74</option><option value="73">73</option><option value="72">72</option><option value="71">71</option><option value="70">70</option><option value="69">69</option><option value="68">68</option><option value="67">67</option><option value="66">66</option><option value="65">65</option><option value="64">64</option><option value="63">63</option><option value="62">62</option><option value="61">61</option><option value="60">60</option><option value="59">59</option><option value="58">58</option><option value="57">57</option><option value="56">56</option><option value="55">55</option><option value="54">54</option><option value="53">53</option><option value="52">52</option><option value="51">51</option><option value="50">50</option><option value="49">49</option><option value="48">48</option><option value="47">47</option><option value="46">46</option><option value="45">45</option><option value="44">44</option><option value="43">43</option><option value="42">42</option><option value="41">41</option><option value="40">40</option><option value="39">39</option><option value="38">38</option><option value="37">37</option><option value="36">36</option><option value="35">35</option><option value="34">34</option><option value="33">33</option><option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Use IPv4 connectivity as parent interface</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="ipv6usev4iface" id="ipv6usev4iface" type="checkbox" value="yes"> IPv6 will use the IPv4 connectivity link (PPPoE)</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IPv6 Upstream gateway</span>
+		</label>
+			<div class="col-sm-5">
+			<select class="form-control" name="gatewayv6" id="gatewayv6">
+		<option value="none">None</option>
+	</select>
+
+		
+	</div>	<div class="col-sm-5">
+		<button class="btn btn-success" type="button" value="Add a new gateway" name="addgw6" id="addgw6" data-target="#newgateway6" data-toggle="modal"><i class="fa fa-plus icon-embed-btn"> </i>Add a new gateway</button>
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			If this interface is an Internet connection, select an existing Gateway from the list or add a new one using the "Add" button.<br>On local LANs the upstream gateway should be "none". 
+		</span>
+	</div>
+	</div>
+		</div>
+	</div>	<div id="newgateway6" class="modal fade" role="dialog" aria-labelledby="newgateway6" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">×</span>
+					</button>
+					<h3 class="modal-title">New IPv6 Gateway</h3>
+				</div>
+<!--				<form class="form-horizontal" action="" method="post"><input type='hidden' name='__csrf_magic' value="sid:eb4791bd5cb72edd967fc19f907665c981571fec,1783948440" /> -->
+					<div class="modal-body">
+							<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Default</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="defaultgw6" id="defaultgw6" type="checkbox" value="yes"> Default gateway</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway name</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="name6" id="name6" type="text" value="LANGWv6">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway IPv6</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gatewayip6" id="gatewayip6" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Description</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gatewaydescr6" id="gatewaydescr6" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		<button class="btn btn-success" type="button" value="Add" name="add6" id="add6"><i class="fa fa-plus icon-embed-btn"> </i>Add</button><button class="btn btn-warning" type="button" value="Cancel" name="cnx6" id="cnx6"><i class="fa fa-undo icon-embed-btn"> </i>Cancel</button>
+
+		
+	</div>
+		
+	</div>
+					</div>
+					<div class="modal-footer">
+						
+					</div>
+<!--				</form> -->
+			</div>
+		</div>
+	</div>	<div class="panel panel-default dhcp" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">DHCP Client Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Options</span>
+		</label>
+			<div class="checkbox col-sm-5">
+		<label class="chkboxlbl"><input name="adv_dhcp_config_advanced" id="adv_dhcp_config_advanced" type="checkbox" value="yes"> Advanced Configuration</label>
+
+		<span class="help-block">Use advanced DHCP configuration options.</span>
+	</div>	<div class="checkbox col-sm-5">
+		<label class="chkboxlbl"><input name="adv_dhcp_config_file_override" id="adv_dhcp_config_file_override" type="checkbox" value="yes"> Configuration Override</label>
+
+		<span class="help-block">Override the configuration from this file.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Hostname</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="dhcphostname" id="dhcphostname" type="text">
+
+		<span class="help-block">The value in this field is sent as the DHCP client identifier and hostname when requesting a DHCP lease. Some ISPs may require this (for client identification).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Alias IPv4 address</span>
+		</label>
+			<div class="col-sm-10">
+				<div class="input-group">
+			<input class="form-control" name="alias-address" id="alias-address" title="An IPv4 address like 1.2.3.4" type="text">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="alias-subnet" id="alias-subnet">
+		<option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+
+		<span class="help-block">The value in this field is used as a fixed alias IPv4 address by the DHCP client.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Reject leases from</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="dhcprejectfrom" id="dhcprejectfrom" type="text">
+
+		<span class="help-block">To have the DHCP client reject offers from specific DHCP servers, enter their IP addresses here (separate multiple entries with a comma). This is useful for rejecting leases from cable modems that offer private IP addresses when they lose upstream sync.</span>
+	</div>
+		
+	</div>	<div class="form-group dhcpadvanced" style="display: none;">
+		<label class="col-sm-2 control-label">
+			<span>Protocol timing</span>
+		</label>
+			<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_timeout" id="adv_dhcp_pt_timeout" type="number" min="1" step="1">
+
+		<span class="help-block">Timeout</span>
+	</div>	<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_retry" id="adv_dhcp_pt_retry" type="number" min="1" step="1">
+
+		<span class="help-block">Retry</span>
+	</div>	<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_select_timeout" id="adv_dhcp_pt_select_timeout" type="number" min="0" step="1">
+
+		<span class="help-block">Select timeout</span>
+	</div>	<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_reboot" id="adv_dhcp_pt_reboot" type="number" min="1" step="1">
+
+		<span class="help-block">Reboot</span>
+	</div>	<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_backoff_cutoff" id="adv_dhcp_pt_backoff_cutoff" type="number" min="1" step="1">
+
+		<span class="help-block">Backoff cutoff</span>
+	</div>	<div class="col-sm-1">
+		<input class="form-control" name="adv_dhcp_pt_initial_interval" id="adv_dhcp_pt_initial_interval" type="number" min="1" step="1">
+
+		<span class="help-block">Initial interval</span>
+	</div>
+		
+	</div>	<div class="form-group dhcpadvanced" style="display: none;">
+		<label class="col-sm-2 control-label">
+			<span>Presets</span>
+		</label>
+			<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp_pt_values" id="adv_dhcp_pt_values_DHCP:7487" type="radio" value="DHCP"> FreeBSD default</label>
+
+		
+	</div>	<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp_pt_values" id="adv_dhcp_pt_values_Clear:7500" type="radio" value="Clear"> Clear</label>
+
+		
+	</div>	<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp_pt_values" id="adv_dhcp_pt_values_pfSense:7633" type="radio" value="pfSense"> pfSense Default</label>
+
+		
+	</div>	<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp_pt_values" id="adv_dhcp_pt_values_SavedCfg:772b" type="radio" value="SavedCfg"> Saved Cfg</label>
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			The values in these fields are DHCP protocol timings used when requesting a lease.<br><a target="_blank" href="https://www.freebsd.org/cgi/man.cgi?query=dhclient.conf&amp;sektion=5#PROTOCOL_TIMING">See here more information</a>
+		</span>
+	</div>
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Configuration File Override</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp_config_file_override_path" id="adv_dhcp_config_file_override_path" type="text">
+
+		<span class="help-block">The value in this field is the full absolute path to a DHCP client configuration file.	 [/[dirname/[.../]]filename[.ext]]<br>Value Substitutions in Config File: {interface}, {hostname}, {mac_addr_asciiCD}, {mac_addr_hexCD}<br>Where C is U(pper) or L(ower) Case, and D is ":-." Delimiter (space, colon, hyphen, or period) (omitted for none).<br>Some ISPs may require certain options be or not be sent.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default dhcpadvanced" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Lease Requirements and Requests</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Send options</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp_send_options" id="adv_dhcp_send_options" type="text">
+
+		<span class="help-block">The values in this field are DHCP options to be sent when requesting a DHCP lease.	 [option declaration [, ...]]<br>Value Substitutions: {interface}, {hostname}, {mac_addr_asciiCD}, {mac_addr_hexCD}<br>Where C is U(pper) or L(ower) Case, and D is " :-." Delimiter (space, colon, hyphen, or period) (omitted for none).<br>Some ISPs may require certain options be or not be sent.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Request options</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp_request_options" id="adv_dhcp_request_options" type="text">
+
+		<span class="help-block">The values in this field are DHCP option 55 to be sent when requesting a DHCP lease.  [option [, ...]]<br>Some ISPs may require certain options be or not be requested.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Require options</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp_required_options" id="adv_dhcp_required_options" type="text">
+
+		<span class="help-block">The values in this field are DHCP options required by the client when requesting a DHCP lease.	 [option [, ...]]</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Option modifiers</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp_option_modifiers" id="adv_dhcp_option_modifiers" type="text">
+
+		<span class="help-block">The values in this field are DHCP option modifiers applied to the obtained DHCP lease.	 [modifier option declaration [, ...]]<br>modifiers: (default, supersede, prepend, append)<br><a target="_blank" href="https://www.freebsd.org/cgi/man.cgi?query=dhclient.conf&amp;sektion=5#LEASE_REQUIREMENTS_AND_REQUESTS">See here more information</a></span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default dhcp6" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">DHCP6 Client Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Options</span>
+		</label>
+			<div class="checkbox col-sm-5">
+		<label class="chkboxlbl"><input name="adv_dhcp6_config_advanced" id="adv_dhcp6_config_advanced" type="checkbox" value="yes"> Advanced Configuration</label>
+
+		<span class="help-block">Use advanced DHCPv6 configuration options.</span>
+	</div>	<div class="checkbox col-sm-5">
+		<label class="chkboxlbl"><input name="adv_dhcp6_config_file_override" id="adv_dhcp6_config_file_override" type="checkbox" value="yes"> Configuration Override</label>
+
+		<span class="help-block">Override the configuration from this file.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Use IPv4 connectivity as parent interface</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6usev4iface" id="dhcp6usev4iface" type="checkbox" value="yes"> Request a IPv6 prefix/information through the IPv4 connectivity link</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Request only an IPv6 prefix</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6prefixonly" id="dhcp6prefixonly" type="checkbox" value="yes"> Only request an IPv6 prefix, do not request an IPv6 address</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>DHCPv6 Prefix Delegation size</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="dhcp6-ia-pd-len" id="dhcp6-ia-pd-len">
+		<option value="none">None</option><option value="16">48</option><option value="12">52</option><option value="8">56</option><option value="5">59</option><option value="4">60</option><option value="3">61</option><option value="2">62</option><option value="1">63</option><option value="0" selected="">64</option>
+	</select>
+
+		<span class="help-block">The value in this field is the delegated prefix length provided by the DHCPv6 server. Normally specified by the ISP.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Send IPv6 prefix hint</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6-ia-pd-send-hint" id="dhcp6-ia-pd-send-hint" type="checkbox" value="yes"> Send an IPv6 prefix hint to indicate the desired prefix size for delegation</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Debug</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6debug" id="dhcp6debug" type="checkbox" value="yes"> Start DHCP6 client in debug mode</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Do not wait for a RA</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6withoutra" id="dhcp6withoutra" type="checkbox" value="yes"> Required by some ISPs, especially those not using PPPoE</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Do not allow PD/Address release</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="dhcp6norelease" id="dhcp6norelease" type="checkbox" value="yes"> dhcp6c will send a release to the ISP on exit, some ISPs then release the allocated address or prefix. This option prevents that signal ever being sent</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Configuration File Override</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp6_config_file_override_path" id="adv_dhcp6_config_file_override_path" type="text">
+
+		<span class="help-block">The value in this field is the full absolute path to a DHCP client configuration file.	 [/[dirname/[.../]]filename[.ext]]<br>Value Substitutions in Config File: {interface}, {hostname}, {mac_addr_asciiCD}, {mac_addr_hexCD}<br>Where C is U(pper) or L(ower) Case, and D is " :-." Delimiter (space, colon, hyphen, or period) (omitted for none).<br>Some ISPs may require certain options be or not be sent.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default dhcp6advanced" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Advanced DHCP6 Client Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Information only</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="adv_dhcp6_interface_statement_information_only_enable" id="adv_dhcp6_interface_statement_information_only_enable" type="checkbox" value="Selected"> Exchange Information Only</label>
+
+		<span class="help-block">Only exchange informational configuration parameters with servers.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Send options</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp6_interface_statement_send_options" id="adv_dhcp6_interface_statement_send_options" type="text">
+
+		<span class="help-block">DHCP send options to be sent when requesting a DHCP lease.	 [option declaration [, ...]]<br>Value Substitutions: {interface}, {hostname}, {mac_addr_asciiCD}, {mac_addr_hexCD}<br>Where C is U(pper) or L(ower) Case, and D is \" :-.\" Delimiter (space, colon, hyphen, or period) (omitted for none).<br>Some DHCP services may require certain options be or not be sent.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Request Options</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp6_interface_statement_request_options" id="adv_dhcp6_interface_statement_request_options" type="text">
+
+		<span class="help-block">DHCP request options to be sent when requesting a DHCP lease.	[option [, ...]]<br>Some DHCP services may require certain options be or not be requested.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Scripts</span>
+		</label>
+			<div class="col-sm-9">
+		<input class="form-control" name="adv_dhcp6_interface_statement_script" id="adv_dhcp6_interface_statement_script" type="text">
+
+		<span class="help-block">Absolute path to a script invoked on certain conditions including when a reply message is received.<br>[/[dirname/[.../]]filename[.ext]].</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Identity Association Statement</span>
+		</label>
+			<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp6_id_assoc_statement_address_enable" id="adv_dhcp6_id_assoc_statement_address_enable" type="checkbox" value="Selected"> Non-Temporary Address Allocation</label>
+
+		
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_address_id" id="adv_dhcp6_id_assoc_statement_address_id" type="text">
+
+		<span class="help-block">id-assoc na ID</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_address" id="adv_dhcp6_id_assoc_statement_address" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text">
+
+		<span class="help-block">IPv6 address</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_address_pltime" id="adv_dhcp6_id_assoc_statement_address_pltime" type="text">
+
+		<span class="help-block">pltime</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_address_vltime" id="adv_dhcp6_id_assoc_statement_address_vltime" type="text">
+
+		<span class="help-block">vltime</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="checkbox col-sm-2">
+		<label class="chkboxlbl"><input name="adv_dhcp6_id_assoc_statement_prefix_enable" id="adv_dhcp6_id_assoc_statement_prefix_enable" type="checkbox" value="Selected"> Prefix Delegation </label>
+
+		
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_prefix_id" id="adv_dhcp6_id_assoc_statement_prefix_id" type="text">
+
+		<span class="help-block">id-assoc pd ID</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_prefix" id="adv_dhcp6_id_assoc_statement_prefix" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1 or an alias" type="text">
+
+		<span class="help-block">IPv6 prefix</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_prefix_pltime" id="adv_dhcp6_id_assoc_statement_prefix_pltime" type="text">
+
+		<span class="help-block">pltime</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_id_assoc_statement_prefix_vltime" id="adv_dhcp6_id_assoc_statement_prefix_vltime" type="text">
+
+		<span class="help-block">vltime</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Prefix interface statement</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="adv_dhcp6_prefix_interface_statement_sla_id" id="adv_dhcp6_prefix_interface_statement_sla_id" type="text">
+
+		<span class="help-block">Prefix Interface sla-id</span>
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="adv_dhcp6_prefix_interface_statement_sla_len" id="adv_dhcp6_prefix_interface_statement_sla_len" type="text">
+
+		<span class="help-block">sla-len</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Prefix Interface</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="adv_dhcp6_prefix_selected_interface" id="adv_dhcp6_prefix_selected_interface">
+		<option value="wan">WAN</option><option value="lan">LAN</option><option value="opt1">OPT1</option>
+	</select>
+
+		<span class="help-block">Select the interface on which to apply the prefix delegation.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Authentication statement</span>
+		</label>
+			<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_authentication_statement_authname" id="adv_dhcp6_authentication_statement_authname" type="text">
+
+		<span class="help-block">Authname</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_authentication_statement_protocol" id="adv_dhcp6_authentication_statement_protocol" type="text">
+
+		<span class="help-block">Protocol</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_authentication_statement_algorithm" id="adv_dhcp6_authentication_statement_algorithm" type="text">
+
+		<span class="help-block">Algorithm</span>
+	</div>	<div class="col-sm-2">
+		<input class="form-control" name="adv_dhcp6_authentication_statement_rdm" id="adv_dhcp6_authentication_statement_rdm" type="text">
+
+		<span class="help-block">RDM</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Keyinfo statement</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="adv_dhcp6_key_info_statement_keyname" id="adv_dhcp6_key_info_statement_keyname" type="text">
+
+		<span class="help-block">Keyname</span>
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="adv_dhcp6_key_info_statement_realm" id="adv_dhcp6_key_info_statement_realm" type="text">
+
+		<span class="help-block">Realm</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-3">
+		<input class="form-control" name="adv_dhcp6_key_info_statement_keyid" id="adv_dhcp6_key_info_statement_keyid" type="text">
+
+		<span class="help-block">KeyID</span>
+	</div>	<div class="col-sm-3">
+		<input class="form-control" name="adv_dhcp6_key_info_statement_secret" id="adv_dhcp6_key_info_statement_secret" type="text">
+
+		<span class="help-block">Secret</span>
+	</div>	<div class="col-sm-3">
+		<input class="form-control" name="adv_dhcp6_key_info_statement_expire" id="adv_dhcp6_key_info_statement_expire" type="text">
+
+		<span class="help-block">Expire</span>
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			<a target="_blank" href="https://www.freebsd.org/cgi/man.cgi?query=dhcp6c.conf&amp;sektion=5&amp;apropos=0&amp;manpath=FreeBSD+10.1-RELEASE+and+Ports#Interface_statement">See here more information</a>
+		</span>
+	</div>
+	</div>
+		</div>
+	</div>	<div class="panel panel-default _6rd" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">6RD Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>6RD Prefix</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="prefix-6rd" id="prefix-6rd" type="text">
+
+		<span class="help-block">6RD IPv6 prefix assigned by the ISP. e.g. "2001:db8::/32"</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">6RD Border relay</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gateway-6rd" id="gateway-6rd" type="text">
+
+		<span class="help-block">6RD IPv4 gateway address assigned by the ISP</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>6RD IPv4 Prefix length</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="prefix-6rd-v4plen" id="prefix-6rd-v4plen">
+		<option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option>
+	</select>
+
+		<span class="help-block">6RD IPv4 prefix length. Normally specified by the ISP. A value of 0 means embed the entire IPv4 address in the 6RD prefix.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default track6" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Track IPv6 Interface</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">IPv6 Interface</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="track6-interface" id="track6-interface">
+		<option value="" selected="">&nbsp;</option>
+	</select>
+
+		<span class="help-block">Selects the dynamic IPv6 WAN interface to track for configuration.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IPv6 Prefix ID</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="track6-prefix-id--hex" id="track6-prefix-id--hex" type="text" value="0">
+
+		<span class="help-block"><span id="track6-prefix-id-range"></span>The value in this field is the (Delegated) IPv6 prefix ID. This determines the configurable network ID based on the dynamic IPv6 connection. The default value is 0.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="track6-prefix-id-max" id="track6-prefix-id-max" type="hidden" value="0">
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default ppp" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">PPP Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Country</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="country" id="country">
+		
+	</select>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Provider</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="provider_list" id="provider_list">
+		
+	</select>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Plan</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="providerplan" id="providerplan">
+		
+	</select>
+
+		<span class="help-block">Select to fill in service provider data.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Username</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="ppp_username" id="ppp_username" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Password</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="ppp_password" id="ppp_password" type="password" placeholder="Password">
+
+		
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="ppp_password_confirm" id="ppp_password_confirm" type="password" placeholder="Password">
+
+		<span class="help-block">Confirm</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Phone number</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="phone" id="phone" type="text">
+
+		<span class="help-block">Typically *99# for GSM networks and #777 for CDMA networks.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Access Point Name</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="apn" id="apn" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Modem port</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="port" id="port">
+		<option value="" selected="">None</option>
+	</select>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Advanced PPP</span>
+		</label>
+			<div class="col-sm-10">
+		<a class="btn btn-default btn-info" href="interfaces_ppps_edit.php" type="button"><i class="fa fa-cog icon-embed-btn"> </i>Advanced PPP</a>
+
+		<span class="help-block">Create a new PPP configuration.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default pppoe" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">PPPoE Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Username</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="pppoe_username" id="pppoe_username" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Password</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="pppoe_password" id="pppoe_password" type="password" placeholder="*Password">
+
+		
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="pppoe_password_confirm" id="pppoe_password_confirm" type="password" placeholder="*Password">
+
+		<span class="help-block">Confirm</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Service name</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="provider" id="provider" type="text">
+
+		<span class="help-block">This field can usually be left empty.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Dial on demand</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="pppoe_dialondemand" id="pppoe_dialondemand" type="checkbox" value="enable"> Enable Dial-On-Demand mode </label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Idle timeout</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="pppoe_idletimeout" id="pppoe_idletimeout" type="number" min="0" step="1">
+
+		<span class="help-block">If no qualifying outgoing packets are transmitted for the specified number of seconds, the connection is brought down. An idle timeout of zero disables this feature.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Periodic reset</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="pppoe-reset-type" id="pppoe-reset-type">
+		<option value="" selected="">Disabled</option><option value="custom">Custom</option><option value="preset">Pre-set</option>
+	</select>
+
+		<span class="help-block">Select a reset timing type.</span>
+	</div>
+		
+	</div>	<div class="form-group pppoecustom" style="display: none;">
+		<label class="col-sm-2 control-label">
+			<span>Custom reset</span>
+		</label>
+			<div class="col-sm-3">
+		<input class="form-control" name="pppoe_resethour" id="pppoe_resethour" type="number" min="0" max="23" step="1">
+
+		<span class="help-block">Hour (0-23)</span>
+	</div>	<div class="col-sm-3">
+		<input class="form-control" name="pppoe_resetminute" id="pppoe_resetminute" type="number" min="0" max="59" step="1">
+
+		<span class="help-block">Minutes (0-59)</span>
+	</div>	<div class="col-sm-3">
+		<input class="form-control hasDatepicker" name="pppoe_resetdate" id="pppoe_resetdate" type="text">
+
+		<span class="help-block">Specific date (mm/dd/yyyy)</span>
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Leave the date field empty, for the reset to be executed each day at the time specified by the minutes and hour fields
+		</span>
+	</div>
+	</div>	<div class="form-group pppoepreset" style="display: none;">
+		<label class="col-sm-2 control-label">
+			cron based reset
+		</label>
+
+		<div class="checkbox multi col-sm-10">
+			<label class="chkboxlbl"><input name="pppoe_pr_preset_val" id="pppoe_pr_preset_val_monthly:9d8a" type="radio" value="monthly"> Reset at each month ("0 0 1 * *")</label><label class="chkboxlbl"><input name="pppoe_pr_preset_val" id="pppoe_pr_preset_val_weekly:9e0d" type="radio" value="weekly"> Reset at each week ("0 0 * * 0")</label><label class="chkboxlbl"><input name="pppoe_pr_preset_val" id="pppoe_pr_preset_val_daily:9e92" type="radio" value="daily"> Reset at each day ("0 0 * * *")</label><label class="chkboxlbl"><input name="pppoe_pr_preset_val" id="pppoe_pr_preset_val_hourly:9f72" type="radio" value="hourly"> Reset at each hour ("0 * * * *")</label>
+		<a name="btntoggleall" class="btn btn-xs btn-info"><i class="fa fa-check-square-o icon-embed-btn"></i>Toggle All</a></div>
+
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Advanced and MLPPP</span>
+		</label>
+			<div class="col-sm-10">
+		<a class="btn btn-default btn-info" href="interfaces_ppps_edit.php" type="button"><i class="fa fa-cog icon-embed-btn"> </i>Advanced and MLPPP</a>
+
+		<span class="help-block">Click for additional PPPoE configuration options. Save first if changes have been made.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default pptp" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">PPTP/L2TP Configuration</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Username</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="pptp_username" id="pptp_username" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Password</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="pptp_password" id="pptp_password" type="password" placeholder="*Password">
+
+		
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="pptp_password_confirm" id="pptp_password_confirm" type="password" placeholder="*Password">
+
+		<span class="help-block">Confirm</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Local IP address</span>
+		</label>
+			<div class="col-sm-10">
+				<div class="input-group">
+			<input class="form-control" name="pptp_local0" id="pptp_local0" title="An IPv4 address like 1.2.3.4" type="text">
+			<span class="input-group-addon input-group-inbetween pfIpMask">/</span>
+				<select class="form-control pfIpMask" name="pptp_subnet0" id="pptp_subnet0">
+		<option value="128">128</option><option value="127">127</option><option value="126">126</option><option value="125">125</option><option value="124">124</option><option value="123">123</option><option value="122">122</option><option value="121">121</option><option value="120">120</option><option value="119">119</option><option value="118">118</option><option value="117">117</option><option value="116">116</option><option value="115">115</option><option value="114">114</option><option value="113">113</option><option value="112">112</option><option value="111">111</option><option value="110">110</option><option value="109">109</option><option value="108">108</option><option value="107">107</option><option value="106">106</option><option value="105">105</option><option value="104">104</option><option value="103">103</option><option value="102">102</option><option value="101">101</option><option value="100">100</option><option value="99">99</option><option value="98">98</option><option value="97">97</option><option value="96">96</option><option value="95">95</option><option value="94">94</option><option value="93">93</option><option value="92">92</option><option value="91">91</option><option value="90">90</option><option value="89">89</option><option value="88">88</option><option value="87">87</option><option value="86">86</option><option value="85">85</option><option value="84">84</option><option value="83">83</option><option value="82">82</option><option value="81">81</option><option value="80">80</option><option value="79">79</option><option value="78">78</option><option value="77">77</option><option value="76">76</option><option value="75">75</option><option value="74">74</option><option value="73">73</option><option value="72">72</option><option value="71">71</option><option value="70">70</option><option value="69">69</option><option value="68">68</option><option value="67">67</option><option value="66">66</option><option value="65">65</option><option value="64">64</option><option value="63">63</option><option value="62">62</option><option value="61">61</option><option value="60">60</option><option value="59">59</option><option value="58">58</option><option value="57">57</option><option value="56">56</option><option value="55">55</option><option value="54">54</option><option value="53">53</option><option value="52">52</option><option value="51">51</option><option value="50">50</option><option value="49">49</option><option value="48">48</option><option value="47">47</option><option value="46">46</option><option value="45">45</option><option value="44">44</option><option value="43">43</option><option value="42">42</option><option value="41">41</option><option value="40">40</option><option value="39">39</option><option value="38">38</option><option value="37">37</option><option value="36">36</option><option value="35">35</option><option value="34">34</option><option value="33">33</option><option value="32">32</option><option value="31">31</option><option value="30">30</option><option value="29">29</option><option value="28">28</option><option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option><option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option><option value="19">19</option><option value="18">18</option><option value="17">17</option><option value="16">16</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+	</select>
+		</div>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Remote IP address</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="pptp_remote0" id="pptp_remote0" title="An IPv4 address like 1.2.3.4 or a host name like myhost.example.com" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Dial on demand</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="pptp_dialondemand" id="pptp_dialondemand" type="checkbox" value="enable"> Enable Dial-On-Demand mode </label>
+
+		<span class="help-block">This option causes the interface to operate in dial-on-demand mode, allowing it to be a virtual full time connection. The interface is configured, but the actual connection of the link is delayed until qualifying outgoing traffic is detected.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Idle timeout (seconds)</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="pptp_idletimeout" id="pptp_idletimeout" type="number" min="0" step="1">
+
+		<span class="help-block">If no qualifying outgoing packets are transmitted for the specified number of seconds, the connection is brought down. An idle timeout of zero disables this feature.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Advanced and MLPPP</span>
+		</label>
+			<div class="col-sm-10">
+		<a class="btn btn-default btn-info" href="interfaces_ppps_edit.php" type="button"><i class="fa fa-cog icon-embed-btn"> </i>Advanced and MLPPP</a>
+
+		<span class="help-block">Click for additional PPTP and L2TP configuration options. Save first if changes have been made.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Reserved Networks</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Block private networks and loopback addresses</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="blockpriv" id="blockpriv" type="checkbox" value="yes"></label>
+
+		<span class="help-block">Blocks traffic from IP addresses that are reserved for private networks per RFC 1918 (10/8, 172.16/12, 192.168/16) and unique local addresses per RFC 4193 (fc00::/7) as well as loopback addresses (127/8). This option should generally be turned on, unless this network interface resides in such a private address space, too.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Block bogon networks</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="blockbogons" id="blockbogons" type="checkbox" value="yes"></label>
+
+		<span class="help-block">Blocks traffic from reserved IP addresses (but not RFC 1918) or not yet assigned by IANA. Bogons are prefixes that should never appear in the Internet routing table, and so should not appear as the source address in any packets received.<br>Note: The update frequency can be changed under System-&gt;Advanced Firewall/NAT settings.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div id="newgateway" class="modal fade" role="dialog" aria-labelledby="newgateway" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">×</span>
+					</button>
+					<h3 class="modal-title">New Gateway</h3>
+				</div>
+<!--				<form class="form-horizontal" action="" method="post"><input type='hidden' name='__csrf_magic' value="sid:eb4791bd5cb72edd967fc19f907665c981571fec,1783948440" /> -->
+					<div class="modal-body">
+							<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Default</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="defaultgw" id="defaultgw" type="checkbox" value="yes"> Default gateway</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway name</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="name" id="name" type="text" value="LANGW">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway IPv4</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gatewayip" id="gatewayip" title="An IPv4 address like 1.2.3.4" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Description</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gatewaydescr" id="gatewaydescr" type="text">
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		<button class="btn btn-success" type="button" value="Add" name="add" id="add"><i class="fa fa-plus icon-embed-btn"> </i>Add</button><button class="btn btn-warning" type="button" value="Cancel" name="cnx" id="cnx"><i class="fa fa-undo icon-embed-btn"> </i>Cancel</button>
+
+		
+	</div>
+		
+	</div>
+					</div>
+					<div class="modal-footer">
+						
+					</div>
+<!--				</form> -->
+			</div>
+		</div>
+	</div><input class="form-control" name="if" id="if" type="hidden" value="lan"><input class="form-control" name="ptpid" id="ptpid" type="hidden" value="0"><div class="col-sm-10 col-sm-offset-2"><button class="btn btn-primary" type="submit" value="Save" name="save" id="save"><i class="fa fa-save icon-embed-btn"> </i>Save</button></div>
+	</form>
+<script type="text/javascript">
+//<![CDATA[
+events.push(function() {
+	function updateType(t) {
+
+		switch (t) {
+			case "none": {
+				$('.dhcpadvanced, .staticv4, .dhcp, .pppoe, .pptp, .ppp').hide();
+				break;
+			}
+			case "staticv4": {
+				$('.dhcpadvanced, .none, .dhcp').hide();
+				$('.pppoe, .pptp, .ppp').hide();
+				break;
+			}
+			case "dhcp": {
+				$('.dhcpadvanced, .none').hide();
+				$('.staticv4').hide();	// MYSTERY: This line makes the page very slow to load, but why? There is nothing special
+										//			about the staticv4 class
+				$('.pppoe, .pptp, .ppp').hide();
+				break;
+			}
+			case "ppp": {
+				$('.dhcpadvanced, .none, .staticv4, .dhcp, .pptp, .pppoe').hide();
+				country_list();
+				break;
+			}
+			case "pppoe": {
+				$('.dhcpadvanced, .none, .staticv4, .dhcp, .pptp, .ppp').hide();
+				break;
+			}
+			case "l2tp":
+			case "pptp": {
+				$('.dhcpadvanced, .none, .staticv4, .dhcp, .pppoe, .ppp').hide();
+				$('.pptp').show();
+				break;
+			}
+		}
+
+		if (t != "l2tp" && t != "pptp") {
+			$('.'+t).show();
+		}
+	}
+
+	function updateTypeSix(t) {
+		if (!isNaN(t[0])) {
+			t = '_' + t;
+		}
+
+		switch (t) {
+			case "none": {
+				$('.dhcp6advanced, .staticv6, .dhcp6, ._6rd, ._6to4, .track6, .slaac').hide();
+				break;
+			}
+			case "staticv6": {
+				$('.dhcp6advanced, .none, .dhcp6, ._6rd, ._6to4, .track6, .slaac').hide();
+				break;
+			}
+			case "slaac": {
+				$('.dhcp6advanced, .none, .staticv6, ._6rd, ._6to4, .track6, .dhcp6').hide();
+				break;
+			}
+			case "dhcp6": {
+				$('.dhcp6advanced, .none, .staticv6, ._6rd, ._6to4, .track6, .slaac').hide();
+				break;
+			}
+			case "_6rd": {
+				$('.dhcp6advanced, .none, .dhcp6, .staticv6, ._6to4, .track6, .slaac').hide();
+				break;
+			}
+			case "_6to4": {
+				$('.dhcp6advanced, .none, .dhcp6, .staticv6, ._6rd, .track6, .slaac').hide();
+				break;
+			}
+			case "track6": {
+				$('.dhcp6advanced, .none, .dhcp6, .staticv6, ._6rd, ._6to4, .slaac').hide();
+				update_track6_prefix();
+				break;
+			}
+		}
+
+		if (t != "l2tp" && t != "pptp") {
+			$('.'+t).show();
+		}
+	}
+
+	function show_reset_settings(reset_type) {
+		if (reset_type == 'preset') {
+			$('.pppoepreset').show();
+			$('.pppoecustom').hide();
+		} else if (reset_type == 'custom') {
+			$('.pppoecustom').show();
+			$('.pppoepreset').hide();
+		} else {
+			$('.pppoecustom').hide();
+			$('.pppoepreset').hide();
+		}
+	}
+
+	function update_track6_prefix() {
+		var iface = $("#track6-interface").val();
+		if (iface == null) {
+			return;
+		}
+
+		var track6_prefix_ids = $('#ipv6-num-prefix-ids-' + iface).val();
+		if (track6_prefix_ids == null) {
+			return;
+		}
+
+		track6_prefix_ids = parseInt(track6_prefix_ids).toString(16);
+		$('#track6-prefix-id-range').html('(<b>hexadecimal</b> from 0 to ' + track6_prefix_ids + ')');
+	}
+
+	// Create the new gateway from the data entered in the modal pop-up
+	function hide_add_gatewaysave() {
+		var iface = $('#if').val();
+		name = $('#name').val();
+		var descr = $('#gatewaydescr').val();
+		gatewayip = $('#gatewayip').val();
+
+		var defaultgw = '';
+		if ($('#defaultgw').is(':checked')) {
+			defaultgw = '&defaultgw=on';
+		}
+
+		var url = "system_gateways_edit.php";
+		var pars = 'isAjax=true&ipprotocol=inet' + defaultgw + '&interface=' + escape(iface) + '&name=' + escape(name) + '&descr=' + escape(descr) + '&gateway=' + escape(gatewayip);
+		$.ajax(
+			url,
+			{
+				type: 'post',
+				data: pars,
+				error: report_failure,
+				complete: save_callback
+			});
+		}
+
+	function save_callback(response) {
+		if (response) {
+			var gwtext = escape(name) + " - " + gatewayip;
+			addOption($('#gateway'), gwtext, name);
+		} else {
+			report_failure();
+		}
+
+		$("#newgateway").modal('hide');
+	}
+
+	function report_failure(request, textStatus, errorThrown) {
+		contenttype = ";"+request.getResponseHeader("Content-Type")+";";
+		if (textStatus === "error" && contenttype.indexOf(";text/plain;") !== -1) {
+			alert(request.responseText);
+		} else {
+			alert("The IPv4 gateway could not be created.");
+		}
+
+		$("#newgateway").modal('hide');
+	}
+
+	function addOption(selectbox, text, value) {
+		var optn = document.createElement("OPTION");
+		optn.text = text;
+		optn.value = value;
+		selectbox.append(optn);
+		selectbox.prop('selectedIndex', selectbox.children().length - 1);
+	}
+
+	function hide_add_gatewaysave_v6() {
+
+		var iface = $('#if').val();
+		name = $('#name6').val();
+		var descr = $('#gatewaydescr6').val();
+		gatewayip = $('#gatewayip6').val();
+		var defaultgw = '';
+		if ($('#defaultgw6').is(':checked')) {
+			defaultgw = '&defaultgw=on';
+		}
+		var url_v6 = "system_gateways_edit.php";
+		var pars_v6 = 'isAjax=true&ipprotocol=inet6' + defaultgw + '&interface=' + escape(iface) + '&name=' + escape(name) + '&descr=' + escape(descr) + '&gateway=' + escape(gatewayip);
+		$.ajax(
+			url_v6,
+			{
+				type: 'post',
+				data: pars_v6,
+				error: report_failure_v6,
+				success: save_callback_v6
+			});
+	}
+
+
+	function addOption_v6(selectbox, text, value) {
+		var optn = document.createElement("OPTION");
+		optn.text = text;
+		optn.value = value;
+		selectbox.append(optn);
+		selectbox.prop('selectedIndex', selectbox.children().length - 1);
+	}
+
+	function report_failure_v6(request, textStatus, errorThrown) {
+		if (textStatus === "error" && request.getResponseHeader("Content-Type") === "text/plain") {
+			alert(request.responseText);
+		} else {
+			alert("The IPv6 gateway could not be created.");
+		}
+
+		$("#newgateway6").modal('hide');
+	}
+
+	function save_callback_v6(response_v6) {
+		if (response_v6) {
+
+			var gwtext_v6 = escape(name) + " - " + gatewayip;
+			addOption_v6($('#gatewayv6'), gwtext_v6, name);
+		} else {
+			report_failure_v6();
+		}
+
+		$("#newgateway6").modal('hide');
+	}
+
+	function country_list() {
+		$('#country').children().remove();
+		$('#provider_list').children().remove();
+		$('#providerplan').children().remove();
+		$.ajax("getserviceproviders.php",{
+			success: function(response) {
+
+				var responseTextArr = response.split("\n");
+				responseTextArr.sort();
+
+				responseTextArr.forEach( function(value) {
+					country = value.split(":");
+					$('#country').append($('<option>', {
+						value: country[1],
+						text : country[0]
+					}));
+				});
+			}
+		});
+	}
+
+	function providers_list() {
+		$('#provider_list').children().remove();
+		$('#providerplan').children().remove();
+		$.ajax("getserviceproviders.php",{
+			type: 'post',
+			data: {country : $('#country').val()},
+			success: function(response) {
+				var responseTextArr = response.split("\n");
+				responseTextArr.sort();
+				responseTextArr.forEach( function(value) {
+					$('#provider_list').append($('<option>', {
+							value: value,
+							text : value
+					}));
+				});
+			}
+		});
+	}
+
+	function providerplan_list() {
+		$('#providerplan').children().remove();
+		$.ajax("getserviceproviders.php",{
+			type: 'post',
+			data: {country : $('#country').val(), provider : $('#provider_list').val()},
+			success: function(response) {
+				var responseTextArr = response.split("\n");
+				responseTextArr.sort();
+
+				$('#providerplan').append($('<option>', {
+					value: '',
+					text : ''
+				}));
+
+				responseTextArr.forEach( function(value) {
+					if (value != "") {
+						providerplan = value.split(":");
+
+						$('#providerplan').append($('<option>', {
+							value: providerplan[1],
+							text : providerplan[0] + " - " + providerplan[1]
+						}));
+					}
+				});
+			}
+		});
+	}
+
+	function prefill_provider() {
+		$.ajax("getserviceproviders.php",{
+			type: 'post',
+			data: {country : $('#country').val(), provider : $('#provider_list').val(), plan : $('#providerplan').val()},
+			success: function(data, textStatus, response) {
+				var xmldoc = response.responseXML;
+				var provider = xmldoc.getElementsByTagName('connection')[0];
+				$('#ppp_username').val('');
+				$('#ppp_password').val('');
+				if (provider.getElementsByTagName('apn')[0].firstChild.data == "CDMA") {
+					$('#phone').val('#777');
+					$('#apn').val('');
+				} else {
+					$('#phone').val('*99#');
+					$('#apn').val(provider.getElementsByTagName('apn')[0].firstChild.data);
+				}
+				ppp_username = provider.getElementsByTagName('ppp_username')[0].firstChild.data;
+				ppp_password = provider.getElementsByTagName('ppp_password')[0].firstChild.data;
+				$('#ppp_username').val(ppp_username);
+				$('#ppp_password').val(ppp_password);
+			}
+		});
+	}
+
+	function show_dhcp6adv() {
+		var ovr = $('#adv_dhcp6_config_file_override').prop('checked');
+		var adv = $('#adv_dhcp6_config_advanced').prop('checked');
+
+		hideCheckbox('dhcp6usev4iface', ovr);
+		hideCheckbox('dhcp6prefixonly', ovr);
+		hideInput('dhcp6-ia-pd-len', ovr);
+		hideCheckbox('dhcp6-ia-pd-send-hint', ovr);
+		hideInput('adv_dhcp6_config_file_override_path', !ovr);
+
+		hideClass('dhcp6advanced', !adv || ovr);
+	}
+
+	function setDHCPoptions() {
+		var adv = $('#adv_dhcp_config_advanced').prop('checked');
+		var ovr = $('#adv_dhcp_config_file_override').prop('checked');
+
+		if (ovr) {
+			hideInput('dhcphostname', true);
+			hideIpAddress('alias-address', true);
+			hideInput('dhcprejectfrom', true);
+			hideInput('adv_dhcp_config_file_override_path', false);
+			hideClass('dhcpadvanced', true);
+		} else {
+			hideInput('dhcphostname', false);
+			hideIpAddress('alias-address', false);
+			hideInput('dhcprejectfrom', false);
+			hideInput('adv_dhcp_config_file_override_path', true);
+			hideClass('dhcpadvanced', !adv);
+		}
+	}
+
+	// DHCP preset actions
+	// Set presets from value of radio buttons
+	function setPresets(val) {
+		// timeout, retry, select-timeout, reboot, backoff-cutoff, initial-interval
+		if (val == "DHCP")		setPresetsnow("60", "300", "0", "10", "120", "10");
+		if (val == "pfSense")	setPresetsnow("60", "15", "0", "", "", "1");
+		if (val == "SavedCfg")	setPresetsnow("", "", "", "", "", "");
+		if (val == "Clear")		setPresetsnow("", "", "", "", "", "");
+	}
+
+	function setPresetsnow(timeout, retry, selecttimeout, reboot, backoffcutoff, initialinterval) {
+		$('#adv_dhcp_pt_timeout').val(timeout);
+		$('#adv_dhcp_pt_retry').val(retry);
+		$('#adv_dhcp_pt_select_timeout').val(selecttimeout);
+		$('#adv_dhcp_pt_reboot').val(reboot);
+		$('#adv_dhcp_pt_backoff_cutoff').val(backoffcutoff);
+		$('#adv_dhcp_pt_initial_interval').val(initialinterval);
+	}
+
+	function setDialOnDemandItems() {
+		setRequired('pppoe_idletimeout', $('#pppoe_dialondemand').prop('checked'));
+	}
+
+	// ---------- On initial page load ------------------------------------------------------------
+
+	updateType($('#type').val());
+	updateTypeSix($('#type6').val());
+	show_reset_settings($('#pppoe-reset-type').val());
+	hideClass('dhcp6advanced', true);
+	hideClass('dhcpadvanced', true);
+	show_dhcp6adv();
+	setDHCPoptions();
+	setDialOnDemandItems();
+
+	// Set preset buttons on page load
+	var sv = "";
+	if (sv == "") {
+		$("input[name=adv_dhcp_pt_values][value='SavedCfg']").prop('checked', true);
+	} else {
+		$("input[name=adv_dhcp_pt_values][value="+sv+"]").prop('checked', true);
+	}
+
+	// Set preset from value
+	setPresets(sv);
+
+	// ---------- Click checkbox handlers ---------------------------------------------------------
+
+	$('#type').on('change', function() {
+		updateType(this.value);
+	});
+
+	$('#type6').on('change', function() {
+		updateTypeSix(this.value);
+	});
+
+	$('#track6-interface').on('change', function() {
+		update_track6_prefix();
+	});
+
+	$('#pppoe-reset-type').on('change', function() {
+		show_reset_settings(this.value);
+	});
+
+	$("#add").click(function() {
+		hide_add_gatewaysave();
+	});
+
+	$("#cnx").click(function() {
+		$("#newgateway").modal('hide');
+	});
+
+	$("#add6").click(function() {
+		hide_add_gatewaysave_v6();
+	});
+
+	$("#cnx6").click(function() {
+		$("#newgateway6").modal('hide');
+	});
+
+	$('#country').on('change', function() {
+		providers_list();
+	});
+
+	$('#provider_list').on('change', function() {
+		providerplan_list();
+	});
+
+	$('#providerplan').on('change', function() {
+		prefill_provider();
+	});
+
+	$('#adv_dhcp_config_advanced, #adv_dhcp_config_file_override').click(function () {
+		setDHCPoptions();
+	});
+
+	$('#adv_dhcp6_config_advanced').click(function () {
+		show_dhcp6adv();
+	});
+
+	$('#adv_dhcp6_config_file_override').click(function () {
+		show_dhcp6adv();
+	});
+
+	// On click . .
+	$('#pppoe_dialondemand').click(function () {
+		setDialOnDemandItems();
+	});
+
+	$('[name=adv_dhcp_pt_values]').click(function () {
+	   setPresets($('input[name=adv_dhcp_pt_values]:checked').val());
+	});
+
+	$('#pppoe_resetdate').datepicker();
+
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="" href="#" title="Top of page"><i class="fa fa-caret-square-o-up pull-left"></i></a>
+				<a target="_blank" href="https://www.pfsense.org/?gui=bootstrap">pfSense</a> is ©
+				2004 - 2026 by <a href="https://pfsense.org/license" class="tblnk">Rubicon Communications, LLC (Netgate)</a>. All Rights Reserved.
+				[<a href="/license.php" class="tblnk">view license</a>]
+				<a id="tpr" style="" href="#" title="Top of page"><i class="fa fa-caret-square-o-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<script src="/vendor/jquery/jquery-1.12.0.min.js"></script>
+	<script src="/vendor/jquery/jquery-ui-1.11.4.min.js"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
+	<script src="/js/pfSense.js"></script>
+	<script src="/js/pfSenseHelpers.js"></script>
+	<script src="/js/polyfills.js"></script>
+	<script src="/vendor/sortable/sortable.js"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+<div id="ui-datepicker-div" class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all"></div></body></html>

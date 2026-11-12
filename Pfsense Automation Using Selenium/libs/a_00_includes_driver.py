@@ -1,16 +1,3 @@
-"""
-a_00_includes_driver — Initialize the Selenium Firefox WebDriver.
-
-The driver is initialized once and reused by all subsequent modules.
-GeckoDriver is resolved from the project root automatically.
-
-Requirements:
-    - Firefox must be installed at the default path.
-    - geckodriver.exe must be placed in the project root or inside
-      a 'geckodriver-v<version>-win64/' subfolder.
-    - Download GeckoDriver from: https://github.com/mozilla/geckodriver/releases
-"""
-
 import os
 import traceback
 
@@ -27,14 +14,10 @@ try:
 except NameError:
     CURRENT_SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     GECKODRIVER_037_PATH = os.path.join(CURRENT_SCRIPT_DIR, "geckodriver-v0.37.0-win64", "geckodriver.exe")
-    GECKODRIVER_PATH = (
-        GECKODRIVER_037_PATH
-        if os.path.exists(GECKODRIVER_037_PATH)
-        else os.path.join(CURRENT_SCRIPT_DIR, "geckodriver.exe")
-    )
+    GECKODRIVER_PATH = GECKODRIVER_037_PATH if os.path.exists(GECKODRIVER_037_PATH) else os.path.join(CURRENT_SCRIPT_DIR, "geckodriver.exe")
     FIREFOX_BINARY_PATH = r"C:\Program Files\Mozilla Firefox\firefox.exe"
 
-    FFprofile = webdriver.FirefoxProfile()
+    FFprofile = webdriver.FirefoxProfile() # create a new Firefox session
     FFprofile.DEFAULT_PREFERENCES['frozen']["browser.cache.check_doc_frequency"] = 1
     FFprofile.set_preference("dom.ipc.processCount", 1)
     FFprofile.set_preference("security.sandbox.content.level", 0)
@@ -59,7 +42,6 @@ except NameError:
         print("Current exception stack:")
         traceback.print_exc()
         raise
-
     driver.implicitly_wait(30)
     driver.maximize_window()
     wait = WebDriverWait(driver, 300)

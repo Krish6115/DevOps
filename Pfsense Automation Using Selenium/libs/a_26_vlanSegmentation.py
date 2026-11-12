@@ -277,7 +277,7 @@ def _create_vlan(vlan: VlanDefinition) -> tuple[str, bool]:
     return edit_url, True
 
 
-def _assigned_interface_for_device(device: str) -> str | None:
+def _assigned_interface_for_device(device: str, vlan: VlanDefinition = None) -> str | None:
     driver.implicitly_wait(0)
     try:
         for select_element in driver.find_elements(By.TAG_NAME, "select"):
@@ -288,7 +288,9 @@ def _assigned_interface_for_device(device: str) -> str | None:
                 selected = Select(select_element).first_selected_option
             except Exception:
                 continue
-            if (selected.get_attribute("value") or "").lower() == device.lower():
+            val = (selected.get_attribute("value") or "").lower()
+            txt = selected.text.lower()
+            if val == device.lower() or (vlan and vlan.parent_interface.lower() in txt and str(vlan.vlan_id) in txt and "vlan" in txt):
                 return select_id
     finally:
         driver.implicitly_wait(30)
@@ -298,7 +300,8 @@ def _assigned_interface_for_device(device: str) -> str | None:
             row = link.find_element(By.XPATH, "ancestor::tr[1]")
         except NoSuchElementException:
             continue
-        if device.lower() in row.text.lower():
+        row_text = row.text.lower()
+        if device.lower() in row_text or (vlan and vlan.parent_interface.lower() in row_text and str(vlan.vlan_id) in row_text and "vlan" in row_text):
             match = re.search(r"interfaces\.php\?if=([a-z0-9_]+)", link.get_attribute("href"), re.IGNORECASE)
             if match:
                 return match.group(1).lower()
@@ -312,7 +315,7 @@ def _assigned_interface_for_device(device: str) -> str | None:
 
 def _assign_interface(vlan: VlanDefinition, device: str) -> str:
     _navigate(ASSIGN_URL, ("if_add", "wan", "lan", "opt1", "opt2"))
-    existing = _assigned_interface_for_device(device)
+    existing = _assigned_interface_for_device(device, vlan)
     if existing:
         LOGGER.info("interface_existing vlan=%s device=%s interface=%s", vlan.section, device, existing)
         return existing
@@ -321,7 +324,8 @@ def _assign_interface(vlan: VlanDefinition, device: str) -> str:
     wanted = device.lower()
     for option in selector.options:
         option_value = option.get_attribute("value") or ""
-        if wanted in (option_value + " " + option.text).lower():
+        option_text = (option_value + " " + option.text).lower()
+        if wanted in option_text or (vlan.parent_interface.lower() in option_text and str(vlan.vlan_id) in option_text and "vlan" in option_text):
             selector.select_by_visible_text(option.text)
             break
     else:
@@ -338,7 +342,7 @@ def _assign_interface(vlan: VlanDefinition, device: str) -> str:
     if save:
         _save(apply=False)
     _navigate(ASSIGN_URL, ("if_add", "wan", "lan", "opt1", "opt2"))
-    assigned = _assigned_interface_for_device(device)
+    assigned = _assigned_interface_for_device(device, vlan)
     if not assigned:
         raise RuntimeError("Interface assignment could not be verified for " + device)
     LOGGER.info("interface_assigned vlan=%s device=%s interface=%s", vlan.section, device, assigned)
@@ -544,7 +548,7 @@ def _rollback(created_urls: list[str]) -> None:
     LOGGER.warning("rollback_started count=%s", len(created_urls))
     print("Attempting VLAN rollback for " + str(len(created_urls)) + " newly created VLAN(s).")
     try:
-        _navigate(VLAN_LIST_URL, ("vlan", "mainarea"))
+        _navigate(VLAN_LIST_URL, ("showinfo0", "act", "id"))
         for edit_url in created_urls:
             edit_path = edit_url.split("/")[-1]
             links = driver.find_elements(By.XPATH, "//a[contains(@href, '" + edit_path + "')]")

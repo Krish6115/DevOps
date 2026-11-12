@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import time
+import ipaddress
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
@@ -21,6 +22,8 @@ BASE_URL = "http://" + LANInterfaceIP + ":" + LANInterfacePort
 OPENVPN_SERVER_URL = BASE_URL + "/vpn_openvpn_server.php"
 OPENVPN_SERVER_ADD_URL = OPENVPN_SERVER_URL + "?act=new"
 OPENVPN_STATUS_URL = BASE_URL + "/status_openvpn.php"
+FIREWALL_EDIT_URL = BASE_URL + "/firewall_rules_edit.php?if="
+FIREWALL_LIST_URL = BASE_URL + "/firewall_rules.php?if="
 LOGGER = logging.getLogger("pfsense.vpn_automation")
 
 driver = None
@@ -211,6 +214,14 @@ def _select_value(element_id: str, value: str, required: bool = True) -> bool:
                 return True
             return False
     if required:
+        options = [
+            f"value={option.get_attribute('value')!r}, text={option.text.strip()!r}"
+            for option in selector.options
+        ]
+        print(
+            f"[VPN DEBUG] element_id={element_id!r}, "
+            f"requested={value!r}, available_options={options}"
+        )
         raise RuntimeError("Value '" + value + "' is not available in " + element_id)
     return False
 
@@ -350,10 +361,267 @@ def _configure_openvpn_server(vpn: VpnDefinition) -> dict:
         raise RuntimeError("OpenVPN server was not found after save: " + vpn.name)
     _navigate(verify_url, ("description", "mode", "save"))
     _verify_openvpn_server(vpn)
+    _configure_vpn_firewall(vpn)
     _navigate(OPENVPN_STATUS_URL, ("__openvpn_status",))
     LOGGER.info("vpn_verified name=%s changed=%s", vpn.name, changed)
     return {"name": vpn.name, "type": vpn.vpn_type, "mode": vpn.mode, "changed": changed}
 
+
+
+def _configure_endpoint(prefix: str, endpoint_type: str, endpoint_value: str, interface_id: str) -> None:
+    type_id = prefix + "type"
+    value_id = prefix
+    mask_id = prefix + "mask"
+    normalized_type = endpoint_type.strip().lower()
+    normalized_value = endpoint_value.strip()
+
+    if normalized_type in {"", "any"}:
+        _select_value(type_id, "any")
+        return
+    if normalized_type == "this firewall":
+        _select_value(type_id, "This Firewall")
+        return
+    if normalized_type == "network":
+        try:
+            network = ipaddress.ip_network(normalized_value, strict=False)
+        except ValueError as exc:
+            raise RuntimeError("Invalid firewall network: " + normalized_value) from exc
+        _select_value(type_id, "Network")
+        _fill_if_changed(value_id, str(network.network_address), required=True)
+        _select_value(mask_id, str(network.prefixlen), required=True)
+        return
+    if normalized_type in {"address", "alias", "address or alias", "single"}:
+        _select_value(type_id, "single")
+        _fill_if_changed(value_id, normalized_value, required=True)
+        return
+    _select_value(type_id, endpoint_type)
+    if normalized_value:
+        _fill_if_changed(value_id, normalized_value)
+
+def _configure_port_range(prefix: str, value: str) -> None:
+    if not value:
+        return
+    if "-" in value:
+        begin, end = [part.strip() for part in value.split("-", 1)]
+    else:
+        begin = end = value.strip()
+    _select_value(prefix + "beginport", "Other", required=False)
+    _select_value(prefix + "endport", "Other", required=False)
+    toggle = _first_element(("btn" + prefix + "toggle",), required=False)
+    custom_port = _first_element((prefix + "beginport_cust",), required=False)
+    if toggle and custom_port and not custom_port.is_displayed():
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", toggle)
+        toggle.click()
+    _fill_if_changed(prefix + "beginport_cust", begin, required=True)
+    _fill_if_changed(prefix + "endport_cust", end, required=True)
+
+
+
+
+
+def _map_to_table_text(endpoint_type: str, endpoint_value: str) -> str:
+    if endpoint_type in ("any", ""):
+        return "*"
+    if endpoint_type.endswith("ip"):
+        prefix = endpoint_type[:-2]
+        if prefix == "wan":
+            return "WAN address"
+        elif prefix == "lan":
+            return "LAN address"
+        else:
+            return prefix.upper() + " address"
+    if endpoint_type in ("network", "single"):
+        if endpoint_value.endswith("/32"):
+            return endpoint_value[:-3]
+        return endpoint_value
+    return endpoint_value
+
+def _map_port_to_table_text(port_val: str) -> str:
+    if not port_val or str(port_val).lower() == "any":
+        return "*"
+    return str(port_val).lower()
+
+def _match_port(expected: str, actual: str) -> bool:
+    if expected == actual:
+        return True
+    import re
+    match = re.fullmatch(r'[a-z0-9_\- ]+\((\d+)\)', actual)
+    if match:
+        extracted_port = match.group(1)
+        if expected == extracted_port:
+            return True
+    return False
+
+def _verify_rule_in_table(description: str, action: str, protocol: str, source_type: str, source: str, source_ports: str, destination_type: str, destination: str, destination_ports: str) -> bool:
+    try:
+        table = driver.find_element(By.ID, "ruletable")
+        for row in table.find_elements(By.XPATH, ".//tbody/tr"):
+            cells = row.find_elements(By.TAG_NAME, "td")
+            if len(cells) > 11:
+                row_desc = cells[11].text.strip().lower()
+                if description.lower() == row_desc:
+                    title_attr = cells[1].get_attribute("title")
+                    if title_attr and "pass" in title_attr.lower():
+                        row_action = "pass"
+                    elif title_attr and "block" in title_attr.lower():
+                        row_action = "block"
+                    elif title_attr and "reject" in title_attr.lower():
+                        row_action = "reject"
+                    else:
+                        row_action = "unrecognized"
+
+                    row_proto = cells[3].text.strip().lower()
+                    row_src = cells[4].text.strip().lower()
+                    row_src_port = cells[5].text.strip().lower()
+                    row_dst = cells[6].text.strip().lower()
+                    row_dst_port = cells[7].text.strip().lower()
+                    
+                    expected_src = _map_to_table_text(source_type, source).lower()
+                    expected_dst = _map_to_table_text(destination_type, destination).lower()
+                    expected_src_port = _map_port_to_table_text(source_ports)
+                    expected_dst_port = _map_port_to_table_text(destination_ports)
+                    expected_proto = protocol.lower() if protocol.lower() != "any" else "*"
+                    expected_action = action.lower()
+                    
+                    conflict = False
+                    if expected_action != row_action: conflict = True
+                    norm_row_proto = " ".join(row_proto.split())
+                    proto_matches = (
+                        expected_proto == norm_row_proto
+                        or norm_row_proto == f"ipv4 {expected_proto}"
+                        or (expected_proto == "*" and norm_row_proto in ("ipv4 *", "ipv6 *"))
+                    )
+                    if not proto_matches:
+                        conflict = True
+                    if expected_src != row_src: conflict = True
+                    if expected_dst != row_dst: conflict = True
+                    
+                    if not _match_port(expected_src_port, row_src_port): conflict = True
+                    if not _match_port(expected_dst_port, row_dst_port): conflict = True
+                    
+                    if conflict:
+                        raise RuntimeError(f"Conflict: Rule '{description}' exists but properties do not match intended configuration (Found: {row_action}, {row_proto}, {row_src}, {row_dst}, ports: {row_src_port}, {row_dst_port})")
+                    return True
+    except NoSuchElementException:
+        pass
+    return False
+
+def _find_rule_edit_url(description: str) -> str | None:
+    if driver is None:
+        return None
+    try:
+        table = driver.find_element(By.ID, "ruletable")
+        for row in table.find_elements(By.XPATH, ".//tbody/tr"):
+            cells = row.find_elements(By.TAG_NAME, "td")
+            if len(cells) > 11:
+                row_desc = cells[11].text.strip().lower()
+                if description.lower() == row_desc:
+                    edit_links = row.find_elements(
+                        By.XPATH, ".//a[contains(@href, 'firewall_rules_edit.php') and contains(@href, 'id=')]"
+                    )
+                    if edit_links:
+                        return edit_links[0].get_attribute("href")
+    except NoSuchElementException:
+        pass
+    return None
+
+
+def _add_firewall_rule(interface_id: str, description: str, action: str, protocol: str, 
+                       source_type: str, source: str, source_ports: str, 
+                       destination_type: str, destination: str, destination_ports: str) -> bool:
+    _navigate(FIREWALL_LIST_URL + interface_id, ("ruletable",))
+    rule_matched = False
+    try:
+        if _verify_rule_in_table(description, action, protocol, source_type, source, source_ports, destination_type, destination, destination_ports):
+            rule_matched = True
+    except RuntimeError as exc:
+        if "Conflict:" not in str(exc):
+            raise
+        LOGGER.info("firewall_discrepancy_detected description=%s: %s", description, exc)
+
+    if rule_matched:
+        LOGGER.info("firewall_existing description=%s", description)
+        return False
+
+    edit_url = _find_rule_edit_url(description)
+    target_url = edit_url or (FIREWALL_EDIT_URL + interface_id + "&after=-1")
+    _navigate(target_url, ("type", "interface"))
+    _select_value("type", action)
+    _select_value("interface", interface_id)
+    _select_value("proto", protocol)
+    _configure_endpoint("src", source_type, source, interface_id)
+    _configure_port_range("src", source_ports)
+    _configure_endpoint("dst", destination_type, destination, interface_id)
+    _configure_port_range("dst", destination_ports)
+    _fill_if_changed("descr", description, required=True)
+    _save()
+    _navigate(FIREWALL_LIST_URL + interface_id, ("ruletable",))
+    if not _verify_rule_in_table(description, action, protocol, source_type, source, source_ports, destination_type, destination, destination_ports):
+        raise RuntimeError("Firewall rule save did not persist: " + description)
+    LOGGER.info("firewall_saved description=%s interface=%s existing=%s", description, interface_id, bool(edit_url))
+    return True
+
+def _configure_vpn_firewall(vpn: VpnDefinition) -> None:
+    if vpn.create_wan_rule:
+        protocol = vpn.protocol.lower().replace("4", "").replace("6", "")
+        desc = vpn.wan_rule_description or ("Allow " + vpn.name)
+        
+        src_value = vpn.allow_source
+        if not src_value or src_value.lower() == "any":
+            src_type = "any"
+            src_value = ""
+        else:
+            src_type = "network" if "/" in src_value else "single"
+            
+        dst_value = vpn.allow_destination
+        if dst_value.lower() == "wan_address":
+            dst_type = vpn.interface + "ip"
+            dst_value = ""
+        elif not dst_value or dst_value.lower() == "any":
+            dst_type = "any"
+            dst_value = ""
+        else:
+            dst_type = "network" if "/" in dst_value else "single"
+            
+        _add_firewall_rule(
+            interface_id=vpn.interface,
+            description=desc,
+            action="pass",
+            protocol=protocol,
+            source_type=src_type,
+            source=src_value,
+            source_ports="",
+            destination_type=dst_type,
+            destination=dst_value,
+            destination_ports=str(vpn.allow_destination_port or vpn.local_port)
+        )
+
+    if not vpn.local_networks:
+        raise RuntimeError("Missing local_networks for VPN " + vpn.name + " to construct safe tunnel rule")
+    
+    sources = []
+    if vpn.tunnel_network:
+        sources.append(vpn.tunnel_network)
+    if vpn.remote_networks:
+        sources.extend(vpn.remote_networks)
+    
+    for i, src in enumerate(sources):
+        src_type = "network" if "/" in src else "single"
+        for j, dst in enumerate(vpn.local_networks):
+            dst_type = "network" if "/" in dst else "single"
+            desc = vpn.name + " - Tunnel Traffic " + str(i) + "_" + str(j)
+            _add_firewall_rule(
+                interface_id="openvpn",
+                description=desc,
+                action="pass",
+                protocol="any",
+                source_type=src_type,
+                source=src,
+                source_ports="",
+                destination_type=dst_type,
+                destination=dst,
+                destination_ports=""
+            )
 
 def _verify_openvpn_server(vpn: VpnDefinition) -> None:
     checks = {

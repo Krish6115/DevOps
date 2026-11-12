@@ -1,0 +1,72 @@
+endpoint,url,filename,title,status
+/diag_command.php,http://10.0.0.1:80/diag_command.php,diag_command.php.html,pfSense.localdomain - Diagnostics: Command Prompt,saved
+/diag_reboot.php,http://10.0.0.1:80/diag_reboot.php,diag_reboot.php.html,pfSense.localdomain - Diagnostics: Reboot,saved
+/firewall_aliases.php,http://10.0.0.1:80/firewall_aliases.php,firewall_aliases.php.html,pfSense.localdomain - Firewall: Aliases: IP,saved
+/firewall_aliases_edit.php?tab=ip,http://10.0.0.1:80/firewall_aliases_edit.php?tab=ip,firewall_aliases_edit.php_tab=ip.html,pfSense.localdomain - Firewall: Aliases: Edit,saved
+/firewall_nat.php,http://10.0.0.1:80/firewall_nat.php,firewall_nat.php.html,pfSense.localdomain - Firewall: NAT: Port Forward,saved
+/firewall_nat_edit.php,http://10.0.0.1:80/firewall_nat_edit.php,firewall_nat_edit.php.html,pfSense.localdomain - Firewall: NAT: Port Forward: Edit,saved
+/firewall_rules.php?if=,http://10.0.0.1:80/firewall_rules.php?if=,firewall_rules.php_if=.html,pfSense.localdomain - Firewall: Rules: WAN,saved
+/firewall_rules_edit.php?if=,http://10.0.0.1:80/firewall_rules_edit.php?if=,firewall_rules_edit.php_if=.html,pfSense.localdomain - Firewall: Rules: Edit,saved
+/firewall_rules_edit.php?if=FloatingRules,http://10.0.0.1:80/firewall_rules_edit.php?if=FloatingRules,firewall_rules_edit.php_if=FloatingRules.html,pfSense.localdomain - Firewall: Rules: Floating: Edit,saved
+/firewall_rules_edit.php?if=lan&after=-1,http://10.0.0.1:80/firewall_rules_edit.php?if=lan&after=-1,firewall_rules_edit.php_if=lan_after=-1.html,pfSense.localdomain - Firewall: Rules: Edit,saved
+/firewall_shaper_vinterface.php?pipe=,http://10.0.0.1:80/firewall_shaper_vinterface.php?pipe=,firewall_shaper_vinterface.php_pipe=.html,pfSense.localdomain - Firewall: Traffic Shaper: Limiters,saved
+/firewall_shaper_vinterface.php?pipe=new&action=add,http://10.0.0.1:80/firewall_shaper_vinterface.php?pipe=new&action=add,firewall_shaper_vinterface.php_pipe=new_action=add.html,pfSense.localdomain - Firewall: Traffic Shaper: Limiters,saved
+/interfaces.php?if=,http://10.0.0.1:80/interfaces.php?if=,interfaces.php_if=.html,pfSense.localdomain - Interfaces: WAN,saved
+/interfaces.php?if=lan,http://10.0.0.1:80/interfaces.php?if=lan,interfaces.php_if=lan.html,pfSense.localdomain - Interfaces: LAN,saved
+/interfaces.php?if=wan,http://10.0.0.1:80/interfaces.php?if=wan,interfaces.php_if=wan.html,pfSense.localdomain - Interfaces: WAN,saved
+/packages/cron/cron_edit.php,http://10.0.0.1:80/packages/cron/cron_edit.php,packages__cron__cron_edit.php.html,404 Not Found,saved
+/pfblockerng/pfblockerng_update.php,http://10.0.0.1:80/pfblockerng/pfblockerng_update.php,pfblockerng__pfblockerng_update.php.html,404 Not Found,saved
+/pkg.php?xml=freeradius.xml,http://10.0.0.1:80/pkg.php?xml=freeradius.xml,pkg.php_xml=freeradius.xml.html,pfSense.localdomain -,saved
+/pkg.php?xml=freeradiusauthorizedmacs.xml,http://10.0.0.1:80/pkg.php?xml=freeradiusauthorizedmacs.xml,pkg.php_xml=freeradiusauthorizedmacs.xml.html,pfSense.localdomain -,saved
+/pkg_edit.php?xml=/pfblockerng/pfblockerng_dnsbl.xml,http://10.0.0.1:80/pkg_edit.php?xml=/pfblockerng/pfblockerng_dnsbl.xml,pkg_edit.php_xml=__pfblockerng__pfblockerng_dnsbl.xml.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=/pfblockerng/pfblockerng_dnsbl_lists.xml&id=1,http://10.0.0.1:80/pkg_edit.php?xml=/pfblockerng/pfblockerng_dnsbl_lists.xml&id=1,pkg_edit.php_xml=__pfblockerng__pfblockerng_dnsbl_lists.xml_id=1.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=freeradiusclients.xml&id=0,http://10.0.0.1:80/pkg_edit.php?xml=freeradiusclients.xml&id=0,pkg_edit.php_xml=freeradiusclients.xml_id=0.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=freeradiusinterfaces.xml&id=0,http://10.0.0.1:80/pkg_edit.php?xml=freeradiusinterfaces.xml&id=0,pkg_edit.php_xml=freeradiusinterfaces.xml_id=0.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=freeradiusinterfaces.xml&id=1,http://10.0.0.1:80/pkg_edit.php?xml=freeradiusinterfaces.xml&id=1,pkg_edit.php_xml=freeradiusinterfaces.xml_id=1.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=freeradiussettings.xml&id=0,http://10.0.0.1:80/pkg_edit.php?xml=freeradiussettings.xml&id=0,pkg_edit.php_xml=freeradiussettings.xml_id=0.html,pfSense.localdomain - Package: Editor,saved
+/pkg_edit.php?xml=pfblockerng.xml,http://10.0.0.1:80/pkg_edit.php?xml=pfblockerng.xml,pkg_edit.php_xml=pfblockerng.xml.html,pfSense.localdomain - Package: Editor,saved
+/pkg_mgr.php,http://10.0.0.1:80/pkg_mgr.php,pkg_mgr.php.html,pfSense.localdomain - System: Package Manager: Available Packages,saved
+/pkg_mgr_install.php?pkg=pfSense-pkg-cron,http://10.0.0.1:80/pkg_mgr_install.php?pkg=pfSense-pkg-cron,pkg_mgr_install.php_pkg=pfSense-pkg-cron.html,pfSense.localdomain - System: Package Manager: Package Installer,saved
+/pkg_mgr_install.php?pkg=pfSense-pkg-freeradius3,http://10.0.0.1:80/pkg_mgr_install.php?pkg=pfSense-pkg-freeradius3,pkg_mgr_install.php_pkg=pfSense-pkg-freeradius3.html,pfSense.localdomain - System: Package Manager: Package Installer,saved
+/pkg_mgr_install.php?pkg=pfSense-pkg-pfblockerng,http://10.0.0.1:80/pkg_mgr_install.php?pkg=pfSense-pkg-pfblockerng,pkg_mgr_install.php_pkg=pfSense-pkg-pfblockerng.html,pfSense.localdomain - System: Package Manager: Package Installer,saved
+/pkg_mgr_install.php?pkg=pfSense-pkg-service_watchdog,http://10.0.0.1:80/pkg_mgr_install.php?pkg=pfSense-pkg-service_watchdog,pkg_mgr_install.php_pkg=pfSense-pkg-service_watchdog.html,pfSense.localdomain - System: Package Manager: Package Installer,saved
+/pkg_mgr_installed.php,http://10.0.0.1:80/pkg_mgr_installed.php,pkg_mgr_installed.php.html,pfSense.localdomain - System: Package Manager: Installed Packages,saved
+/services_captiveportal.php?zone=,http://10.0.0.1:80/services_captiveportal.php?zone=,services_captiveportal.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_filemanager.php?zone=,http://10.0.0.1:80/services_captiveportal_filemanager.php?zone=,services_captiveportal_filemanager.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_ip.php?zone=,http://10.0.0.1:80/services_captiveportal_ip.php?zone=,services_captiveportal_ip.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_ip_edit.php?zone=,http://10.0.0.1:80/services_captiveportal_ip_edit.php?zone=,services_captiveportal_ip_edit.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_mac.php?zone=,http://10.0.0.1:80/services_captiveportal_mac.php?zone=,services_captiveportal_mac.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_mac_edit.php?zone=,http://10.0.0.1:80/services_captiveportal_mac_edit.php?zone=,services_captiveportal_mac_edit.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_vouchers.php?zone=,http://10.0.0.1:80/services_captiveportal_vouchers.php?zone=,services_captiveportal_vouchers.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_vouchers_edit.php?zone=,http://10.0.0.1:80/services_captiveportal_vouchers_edit.php?zone=,services_captiveportal_vouchers_edit.php_zone=.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_zones.php,http://10.0.0.1:80/services_captiveportal_zones.php,services_captiveportal_zones.php.html,pfSense.localdomain - Services: Captive Portal,saved
+/services_captiveportal_zones_edit.php,http://10.0.0.1:80/services_captiveportal_zones_edit.php,services_captiveportal_zones_edit.php.html,pfSense.localdomain - Services: Captive Portal: Add Zone,saved
+/services_dhcp.php,http://10.0.0.1:80/services_dhcp.php,services_dhcp.php.html,pfSense.localdomain - Services: DHCP Server: LAN,saved
+/services_dhcp_edit.php?if=lan,http://10.0.0.1:80/services_dhcp_edit.php?if=lan,services_dhcp_edit.php_if=lan.html,pfSense.localdomain - Services: DHCP Server: LAN: Edit Static Mapping,saved
+/services_dyndns_edit.php,http://10.0.0.1:80/services_dyndns_edit.php,services_dyndns_edit.php.html,pfSense.localdomain - Services: Dynamic DNS: Dynamic DNS Clients: Edit,saved
+/services_servicewatchdog_add.php,http://10.0.0.1:80/services_servicewatchdog_add.php,services_servicewatchdog_add.php.html,404 Not Found,saved
+/services_unbound.php,http://10.0.0.1:80/services_unbound.php,services_unbound.php.html,pfSense.localdomain - Services: DNS Resolver: General Settings,saved
+/services_unbound_domainoverride_edit.php,http://10.0.0.1:80/services_unbound_domainoverride_edit.php,services_unbound_domainoverride_edit.php.html,pfSense.localdomain - Services: DNS Resolver: General Settings: Edit Domain Override,saved
+/services_unbound_host_edit.php,http://10.0.0.1:80/services_unbound_host_edit.php,services_unbound_host_edit.php.html,pfSense.localdomain - Services: DNS Resolver: General Settings: Edit Host Override,saved
+/services_wol_edit.php,http://10.0.0.1:80/services_wol_edit.php,services_wol_edit.php.html,pfSense.localdomain - Services: Wake-on-LAN: Edit,saved
+/status_logs_settings.php,http://10.0.0.1:80/status_logs_settings.php,status_logs_settings.php.html,pfSense.localdomain - Status: System Logs: Settings,saved
+/system.php,http://10.0.0.1:80/system.php,system.php.html,pfSense.localdomain - System: General Setup,saved
+/system_advanced_admin.php,http://10.0.0.1:80/system_advanced_admin.php,system_advanced_admin.php.html,pfSense.localdomain - System: Advanced: Admin Access,saved
+/system_advanced_firewall.php,http://10.0.0.1:80/system_advanced_firewall.php,system_advanced_firewall.php.html,pfSense.localdomain - System: Advanced: Firewall & NAT,saved
+/system_advanced_misc.php,http://10.0.0.1:80/system_advanced_misc.php,system_advanced_misc.php.html,pfSense.localdomain - System: Advanced: Miscellaneous,saved
+/system_advanced_network.php,http://10.0.0.1:80/system_advanced_network.php,system_advanced_network.php.html,pfSense.localdomain - System: Advanced: Networking,saved
+/system_gateway_groups_edit.php,http://10.0.0.1:80/system_gateway_groups_edit.php,system_gateway_groups_edit.php.html,pfSense.localdomain - System: Routing: Gateway Groups: Edit,saved
+/system_gateways.php,http://10.0.0.1:80/system_gateways.php,system_gateways.php.html,pfSense.localdomain - System: Routing: Gateways,saved
+/system_gateways_edit.php?id=,http://10.0.0.1:80/system_gateways_edit.php?id=,system_gateways_edit.php_id=.html,pfSense.localdomain - System: Routing: Gateways: Edit,saved
+/system_gateways_edit.php?id=0,http://10.0.0.1:80/system_gateways_edit.php?id=0,system_gateways_edit.php_id=0.html,pfSense.localdomain - System: Routing: Gateways: Edit,saved
+/system_gateways_edit.php?id=1,http://10.0.0.1:80/system_gateways_edit.php?id=1,system_gateways_edit.php_id=1.html,pfSense.localdomain - System: Routing: Gateways: Edit,saved
+/system_gateways_edit.php?id=2,http://10.0.0.1:80/system_gateways_edit.php?id=2,system_gateways_edit.php_id=2.html,pfSense.localdomain - System: Routing: Gateways: Edit,saved
+/system_gateways_edit.php?id=3,http://10.0.0.1:80/system_gateways_edit.php?id=3,system_gateways_edit.php_id=3.html,pfSense.localdomain - System: Routing: Gateways: Edit,saved
+/system_groupmanager.php,http://10.0.0.1:80/system_groupmanager.php,system_groupmanager.php.html,pfSense.localdomain - System: User Manager: Groups,saved
+/system_groupmanager.php?act=new,http://10.0.0.1:80/system_groupmanager.php?act=new,system_groupmanager.php_act=new.html,pfSense.localdomain - System: User Manager: Groups: Edit,saved
+/system_groupmanager_addprivs.php?groupid=,http://10.0.0.1:80/system_groupmanager_addprivs.php?groupid=,system_groupmanager_addprivs.php_groupid=.html,pfSense.localdomain - System: User Manager: Groups,saved
+/system_groupmanager_addprivs.php?groupid=0,http://10.0.0.1:80/system_groupmanager_addprivs.php?groupid=0,system_groupmanager_addprivs.php_groupid=0.html,pfSense.localdomain - System: User Manager: Groups: Edit: Add Privileges,saved
+/system_update_settings.php,http://10.0.0.1:80/system_update_settings.php,system_update_settings.php.html,pfSense.localdomain - System: Update: Update Settings,saved
+/system_usermanager.php,http://10.0.0.1:80/system_usermanager.php,system_usermanager.php.html,pfSense.localdomain - System: User Manager: Users,saved
+/system_usermanager.php?act=edit&userid=1,http://10.0.0.1:80/system_usermanager.php?act=edit&userid=1,system_usermanager.php_act=edit_userid=1.html,pfSense.localdomain - System: User Manager: Users: Edit,login_page
+/system_usermanager.php?act=new,http://10.0.0.1:80/system_usermanager.php?act=new,system_usermanager.php_act=new.html,pfSense.localdomain - System: User Manager: Users: Edit,login_page

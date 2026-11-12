@@ -1,0 +1,9 @@
+{
+  "WAN": {
+    "interface_name": "WAN",
+    "last_bandwidth": null,
+    "last_severity": "info",
+    "last_status": "UNKNOWN",
+    "last_top_clients": []
+  }
+}

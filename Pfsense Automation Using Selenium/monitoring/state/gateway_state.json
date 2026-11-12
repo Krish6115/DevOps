@@ -1,0 +1,10 @@
+{
+  "OPT1": {
+    "gateway_name": "OPT1",
+    "last_status": "UNKNOWN"
+  },
+  "WAN": {
+    "gateway_name": "WAN",
+    "last_status": "UNKNOWN"
+  }
+}

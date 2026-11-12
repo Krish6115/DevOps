@@ -157,7 +157,16 @@ def _set_checkbox(ids: tuple[str, ...], desired: bool, required: bool = False) -
     if element is None:
         return False
     if element.is_selected() != desired:
-        element.click()
+        if element.is_displayed() and element.is_enabled():
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+            element.click()
+        else:
+            driver.execute_script(
+                "arguments[0].checked = arguments[1];"
+                "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
+                element,
+                desired,
+            )
         return True
     return False
 
@@ -170,8 +179,18 @@ def _fill_if_changed(element_id: str, value: str, required: bool = False) -> boo
     desired_value = value.strip()
     if current_value == desired_value:
         return False
-    element.clear()
-    element.send_keys(desired_value)
+    if element.is_displayed() and element.is_enabled():
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+        element.clear()
+        element.send_keys(desired_value)
+    else:
+        driver.execute_script(
+            "arguments[0].value = arguments[1];"
+            "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
+            "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
+            element,
+            desired_value,
+        )
     return True
 
 
@@ -186,7 +205,8 @@ def _select_match(element_id: str, value: str, required: bool = True) -> bool:
         if option_value.strip().lower() == wanted or option.text.strip().lower() == wanted:
             if not option.is_selected():
                 selector.select_by_visible_text(option.text)
-            return True
+                return True
+            return False
     if required:
         raise PxeConfigurationError("Value '" + value + "' is not available in " + element_id)
     return False
@@ -198,6 +218,7 @@ def _show_advanced(button_id: str, expected_id: str) -> None:
         return
     button = _first_element((button_id,), required=False)
     if button is not None and button.is_displayed():
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", button)
         button.click()
         WebDriverWait(driver, 15).until(lambda _driver: _first_element((expected_id,), False) is not None)
 
@@ -207,7 +228,11 @@ def _save(apply: bool = True) -> None:
     if save is None:
         raise NoSuchElementException("No save control was found on the DHCP/PXE page")
     old_url = driver.current_url
-    save.click()
+    if save.is_displayed() and save.is_enabled():
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", save)
+        save.click()
+    else:
+        driver.execute_script("arguments[0].click();", save)
     bounded_wait = WebDriverWait(driver, 30)
 
     def submission_complete(current_driver):
@@ -297,12 +322,16 @@ def _configure_tftp_server(server: PxeServerConfiguration) -> dict:
         return {"enabled": False, "changed": False, "running": False, "uploaded": 0}
     if server.install_package:
         LOGGER.info("tftpd_install_check package=%s", server.package_name)
-        installPackage(server.package_name)
+        _navigate(STATUS_SERVICES_URL, ("__status_services",))
+        if _service_row("tftpd") is not None:
+            LOGGER.info("tftpd_already_installed package=%s", server.package_name)
+        else:
+            installPackage(server.package_name)
 
     LOGGER.info("tftpd_configure bind_ip=%s", server.bind_ip)
-    _navigate(TFTPD_SETTINGS_URL, ("enable", "submit", "tftpd_ip"))
+    _navigate(TFTPD_SETTINGS_URL, ("tftpd_enable", "enable", "submit", "tftpd_ip"))
     changed = False
-    changed = _set_checkbox(("enable",), True, required=True) or changed
+    changed = _set_checkbox(("tftpd_enable", "enable"), True, required=True) or changed
     changed = _fill_if_changed("tftpd_ip", server.bind_ip) or changed
     changed = _set_checkbox(("tftpd_ipv4only",), server.ipv4_only) or changed
     if server.max_block_size is not None:
@@ -322,8 +351,8 @@ def _configure_tftp_server(server: PxeServerConfiguration) -> dict:
     if server.verify_service and not running:
         raise RuntimeError("tftpd service did not reach running state")
 
-    _navigate(TFTPD_SETTINGS_URL, ("enable", "submit", "tftpd_ip"))
-    if not _first_element(("enable",), required=True).is_selected():
+    _navigate(TFTPD_SETTINGS_URL, ("tftpd_enable", "enable", "submit", "tftpd_ip"))
+    if not _first_element(("tftpd_enable", "enable"), required=True).is_selected():
         raise RuntimeError("tftpd setting verification failed: service is not enabled")
     if server.bind_ip and _field_value("tftpd_ip") != server.bind_ip:
         raise RuntimeError("tftpd setting verification failed: bind IP mismatch")
@@ -408,6 +437,10 @@ def _expected_pairs(environment: PxeEnvironment) -> tuple[tuple[str, str], ...]:
 
 
 def _environment_matches(environment: PxeEnvironment) -> bool:
+    if environment.dhcp_enabled is not None:
+        enable_el = _first_element(("enable",), required=False)
+        if enable_el is None or enable_el.is_selected() != environment.dhcp_enabled:
+            return False
     if environment.network_boot_enabled:
         netboot = _first_element(("netboot",), required=False)
         if netboot is None or not netboot.is_selected():
@@ -421,6 +454,12 @@ def _environment_matches(environment: PxeEnvironment) -> bool:
             return False
         if _field_value("value" + str(index)) != option.value:
             return False
+        itemtype_el = _first_element(("itemtype" + str(index),), required=False)
+        if itemtype_el is not None:
+            sel = Select(itemtype_el)
+            cur_type = (sel.first_selected_option.get_attribute("value") or sel.first_selected_option.text).strip().lower()
+            if cur_type != option.item_type.strip().lower():
+                return False
     return True
 
 
@@ -451,18 +490,28 @@ def _configure_environment(environment: PxeEnvironment) -> dict:
         changed = _fill_if_changed("maxtime", str(environment.max_lease_time)) or changed
 
     changed = _set_checkbox(("netboot",), environment.network_boot_enabled, required=True) or changed
-    changed = _fill_if_changed("nextserver", environment.next_server, required=True) or changed
-    changed = _fill_if_changed(
-        "filename",
-        environment.boot_filename or environment.bios_filename,
-        required=True,
-    ) or changed
-    changed = _fill_if_changed("filename32", environment.uefi_32_filename) or changed
-    changed = _fill_if_changed("filename64", environment.uefi_64_filename) or changed
-    changed = _fill_if_changed("filename32arm", environment.uefi_32_arm_filename) or changed
-    changed = _fill_if_changed("filename64arm", environment.uefi_64_arm_filename) or changed
-    changed = _fill_if_changed("uefihttpboot", environment.http_boot_url) or changed
-    changed = _fill_if_changed("rootpath", environment.root_path) or changed
+    if environment.network_boot_enabled:
+        changed = _fill_if_changed("nextserver", environment.next_server, required=True) or changed
+        changed = _fill_if_changed(
+            "filename",
+            environment.boot_filename or environment.bios_filename,
+            required=True,
+        ) or changed
+        changed = _fill_if_changed("filename32", environment.uefi_32_filename) or changed
+        changed = _fill_if_changed("filename64", environment.uefi_64_filename) or changed
+        changed = _fill_if_changed("filename32arm", environment.uefi_32_arm_filename) or changed
+        changed = _fill_if_changed("filename64arm", environment.uefi_64_arm_filename) or changed
+        changed = _fill_if_changed("uefihttpboot", environment.http_boot_url) or changed
+        changed = _fill_if_changed("rootpath", environment.root_path) or changed
+    else:
+        changed = _fill_if_changed("nextserver", environment.next_server, required=False) or changed
+        changed = _fill_if_changed("filename", environment.boot_filename or environment.bios_filename, required=False) or changed
+        changed = _fill_if_changed("filename32", environment.uefi_32_filename) or changed
+        changed = _fill_if_changed("filename64", environment.uefi_64_filename) or changed
+        changed = _fill_if_changed("filename32arm", environment.uefi_32_arm_filename) or changed
+        changed = _fill_if_changed("filename64arm", environment.uefi_64_arm_filename) or changed
+        changed = _fill_if_changed("uefihttpboot", environment.http_boot_url) or changed
+        changed = _fill_if_changed("rootpath", environment.root_path) or changed
     changed = _fill_if_changed("tftp", environment.tftp_server) or changed
     changed = _configure_custom_options(environment.custom_options) or changed
 

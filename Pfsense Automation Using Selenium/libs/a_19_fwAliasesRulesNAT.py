@@ -5,6 +5,9 @@ from libs.a_00_includes_functions import *
 
 from selenium.common.exceptions import NoSuchElementException
 
+_firewall_rule_text_cache = {}
+_nat_rule_text_cache = None
+
 def selectByTextOrValue(selectElementId, value):
     valueLower = value.lower()
     if valueLower == "single host or alias":
@@ -35,6 +38,51 @@ def getExistingAliases():
     if loginIfRequired():
         getUrl("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_aliases.php")
     return driver.find_element(By.TAG_NAME, "body").text.lower()
+
+
+def _visible_page_text():
+    return driver.find_element(By.TAG_NAME, "body").text.lower()
+
+
+def _contains_all(text, values):
+    for value in values:
+        value = str(value).strip().lower()
+        if value and value not in text:
+            return False
+    return True
+
+
+def firewallRuleExists(interfaceName, protocol, source_type, source_add, dest_type, dest_add, dest_ports, gateway, inpipe, outpipe, descr):
+    global _firewall_rule_text_cache
+    interfaceId = interfaceName
+    if interfaceName in WANInterfaceNames:
+        interfaceId = WANInterfaceIDs[WANInterfaceNames.index(interfaceName)]
+    elif interfaceName == LANInterfaceID:
+        interfaceId = LANInterfaceID
+    interfaceKey = str(interfaceId).lower()
+    if interfaceKey not in _firewall_rule_text_cache:
+        ensureOnPage("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_rules.php?if="+interfaceKey, "ruletable")
+        _firewall_rule_text_cache[interfaceKey] = _visible_page_text()
+    pageText = _firewall_rule_text_cache[interfaceKey]
+    if descr and descr.lower() in pageText:
+        return True
+    signature = [protocol, source_add, dest_add, dest_ports, gateway, inpipe, outpipe]
+    if source_type and source_type.lower() not in ["any", "single host or alias"]:
+        signature.append(source_type)
+    if dest_type and dest_type.lower() not in ["any", "single host or alias"]:
+        signature.append(dest_type)
+    return _contains_all(pageText, signature)
+
+
+def natRuleExists(interfaceName, protocol, dest_ports, nat_ip, nat_ports, descr):
+    global _nat_rule_text_cache
+    if _nat_rule_text_cache is None:
+        ensureOnPage("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_nat.php", "ruletable")
+        _nat_rule_text_cache = _visible_page_text()
+    pageText = _nat_rule_text_cache
+    if descr and descr.lower() in pageText:
+        return True
+    return _contains_all(pageText, [interfaceName, protocol, dest_ports, nat_ip, nat_ports])
 
 
 if(actionTaken=="reset_add"):
@@ -200,6 +248,9 @@ for rows in tabulardata:
                +", Gateway:"+gateway+", InPipe:"+inpipe+", OutPipe:"+outpipe+", Description:"+descr)
         intfsArr = intfs.split(",")
         for intf in intfsArr:
+            if firewallRuleExists(intf, protocol, source_type, source_add, dest_type, dest_add, dest_ports, gateway, inpipe, outpipe, descr):
+                print("Firewall rule already exists for interface: "+intf, flush=True)
+                continue
             # getUrl("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_rules_edit.php?if="+intf+"&after=-1")
             ensureOnPage("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_rules_edit.php?if=lan&after=-1", "type")
             selectByValueById(None, "type", action, selectBy ="TEXT")
@@ -272,6 +323,9 @@ for rows in tabulardata:
                +", NAT IP:"+nat_ip+", NAT Ports:"+nat_ports+", Description:"+descr)
         intfsArr = intfs.split(",")
         for intf in intfsArr:
+            if natRuleExists(intf, protocol, dest_ports, nat_ip, nat_ports, descr):
+                print("NAT entry already exists for interface: "+intf+" / "+descr, flush=True)
+                continue
             ensureOnPage("http://"+LANInterfaceIP+":"+LANInterfacePort+"/firewall_nat_edit.php", "interface")
             selectInterface("interface", intf)
             selectByValueById(None, "proto", protocol, selectBy ="TEXT")

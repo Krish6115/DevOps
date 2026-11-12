@@ -1,0 +1,568 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css?v=1508836712">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1508836712">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1508836712">
+
+	<title>pfSense.localdomain - System: Routing: Gateways: Edit</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:fe3fd88d9244f0122b29aba1893fc052e724dd11,1783949991";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2" width="105">
+					<title id="pfsense-logo-svg">pfSense Logo</title>
+					<style type="text/css">
+						.logo-st0{fill:#FFFFFF;}
+						.logo-st1{fill:#FFFFFF;}
+						.logo-st2{fill:#FFFFFF;}
+					</style>
+					<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+					<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+					<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+					<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+					<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+					<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+					<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+					<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+					<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+				</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Cert. Manager</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Avail. Sync</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+<li><a href="/interfaces.php?if=opt1" class="navlnk">OPT1</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6.php" class="navlnk">DHCPv6 Server &amp; RA</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/load_balancer_pool.php" class="navlnk">Load Balancer</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP &amp; NAT-PMP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_lb_pool.php" class="navlnk">Load Balancer</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_pkglogs.php" class="navlnk">Package Logs</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php?if=wan" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP &amp; NAT-PMP</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Gold						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="https://www.pfsense.org/gold" target="_blank" class="navlnk">pfSense Gold</a></li>
+</ul>
+				</li>
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=system_gateways_edit.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=redmine" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=doc" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://www.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://www.pfsense.org/j.php?jumpto=forum" target="_blank" class="navlnk">User Forum</a></li>
+</ul>
+				</li>
+						</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout">
+							<i class="fa fa-sign-out" title="Log out"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+	<header class="header">
+
+<ol class="breadcrumb"><li>System</li><li><a href="/system_gateways.php">Routing</a></li><li><a href="/system_gateways.php">Gateways</a></li><li><a href="/system_gateways_edit.php?id=2">Edit</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+<li><a href="#" id="restartservice-dpinger"><i class="fa fa-repeat" title="Restart Service"></i></a>
+<a href="#" id="stopservice-dpinger"><i class="fa fa-stop-circle-o" title="Stop Service"></i></a></li><li><a href="system_gateways.php" title="Related settings"><i class="fa fa-sliders"></i></a></li><li><a href="status_gateways.php" title="Related status"><i class="fa fa-bar-chart"></i></a></li><li><a href="status_logs.php?logfile=gateways" title="Related log entries"><i class="fa fa-list-alt"></i></a></li>			<li>
+			<a href="/help.php?page=system_gateways_edit.php" target="_blank" title="Help for items on this page">
+				<i class="fa fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+	<form class="form-horizontal" method="post" action="/system_gateways_edit.php?id=2"><input type="hidden" name="__csrf_magic" value="sid:fe3fd88d9244f0122b29aba1893fc052e724dd11,1783949991">
+			<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Edit Gateway</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Disabled</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="disabled" id="disabled" type="checkbox" value="yes"> Disable this gateway</label>
+
+		<span class="help-block">Set this option to disable this gateway without removing it from the list.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Interface</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="interface" id="interface">
+		<option value="wan">WAN</option><option value="lan">LAN</option><option value="opt1">OPT1</option>
+	</select>
+
+		<span class="help-block">Choose which interface this gateway applies to.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Address Family</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="ipprotocol" id="ipprotocol">
+		<option value="inet">IPv4</option><option value="inet6">IPv6</option>
+	</select>
+
+		<span class="help-block">Choose the Internet Protocol this gateway uses.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span class="element-required">Name</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="name" id="name" type="text">
+
+		<span class="help-block">Gateway name</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="gateway" id="gateway" type="text">
+
+		<span class="help-block">Gateway IP address</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Default Gateway</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="defaultgw" id="defaultgw" type="checkbox" value="yes"> This will select the above gateway as the default gateway.</label>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway Monitoring</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="monitor_disable" id="monitor_disable" type="checkbox" value="yes" data-target=".toggle-monitor-ip" data-toggle="collapse"> Disable Gateway Monitoring</label>
+
+		<span class="help-block">This will consider this gateway as always being up.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway Action</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="action_disable" id="action_disable" type="checkbox" value="yes"> Disable Gateway Monitoring Action</label>
+
+		<span class="help-block">No action will be taken on gateway events. The gateway is always considered up.</span>
+	</div>
+		
+	</div>	<div class="form-group toggle-monitor-ip collapse in">
+		<label class="col-sm-2 control-label">
+			<span>Monitor IP</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="monitor" id="monitor" type="text" value="">
+
+		<span class="help-block">Enter an alternative address here to be used to monitor the link. This is used for the quality RRD graphs as well as the load balancer entries. Use this if the gateway does not respond to ICMP echo requests (pings).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Force state</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="force_down" id="force_down" type="checkbox" value="yes"> Mark Gateway as Down</label>
+
+		<span class="help-block">This will force this gateway to be considered down.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Description</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="descr" id="descr" type="text">
+
+		<span class="help-block">A description may be entered here for reference (not parsed).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvopts" id="btnadvopts"><i class="fa fa-cog"></i> Display Advanced</button>
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default adnlopts" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Advanced</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Weight</span>
+		</label>
+			<div class="col-sm-10">
+			<select class="form-control" name="weight" id="weight">
+		<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option>
+	</select>
+
+		<span class="help-block">Weight for this gateway when used in a Gateway Group.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Data Payload</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="data_payload" id="data_payload" type="number" placeholder="0" min="1" step="1">
+
+		<span class="help-block">Define data payload to send on ICMP packets to gateway monitor IP.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Latency thresholds</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="latencylow" id="latencylow" type="number" placeholder="200" min="1" step="1">
+
+		
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="latencyhigh" id="latencyhigh" type="number" placeholder="500" min="1" step="1">
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Low and high thresholds for latency in milliseconds.
+	Default is 200/500.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Packet Loss thresholds</span>
+		</label>
+			<div class="col-sm-5">
+		<input class="form-control" name="losslow" id="losslow" type="number" placeholder="10" min="1" step="1">
+
+		
+	</div>	<div class="col-sm-5">
+		<input class="form-control" name="losshigh" id="losshigh" type="number" placeholder="20" min="1" step="1">
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Low and high thresholds for packet loss in %.
+	Default is 10/20.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Probe Interval</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="interval" id="interval" type="number" placeholder="500" max="86400" min="1" step="1">
+
+		<span class="help-block">How often an ICMP probe will be sent in milliseconds. Default is 500.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Loss Interval</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="loss_interval" id="loss_interval" type="number" placeholder="2000" min="1" step="1">
+
+		<span class="help-block">Time interval in milliseconds before packets are treated as lost. Default is 2000.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Time Period</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="time_period" id="time_period" type="number" placeholder="60000" min="1" step="1">
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Time period in milliseconds over which results are averaged. Default is 60000.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Alert interval</span>
+		</label>
+			<div class="col-sm-10">
+		<input class="form-control" name="alert_interval" id="alert_interval" type="number" placeholder="1000" min="1" step="1">
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			Time interval in milliseconds between checking for an alert condition. Default is 1000.
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Additional information</span>
+		</label>
+			<div class="col-sm-10">
+		<span class="help-block">The time period, probe interval and loss interval are closely related. The ratio between these values control the accuracy of the numbers reported and the timeliness of alerts.<br><br>A longer time period will provide smoother results for round trip time and loss, but will increase the time before a latency or loss alert is triggered.<br><br>A shorter probe interval will decrease the time required before a latency or loss alert is triggered, but will use more network resource. Longer probe intervals will degrade the accuracy of the quality graphs.<br><br>The ratio of the probe interval to the time period (minus the loss interval) also controls the resolution of loss reporting. To determine the resolution, the following formula can be used:<br><br>&nbsp;&nbsp;&nbsp;&nbsp;100 * probe interval / (time period - loss interval)<br><br>Rounding up to the nearest whole number will yield the resolution of loss reporting in percent. The default values provide a resolution of 1%.<br><br>The default settings are recommended for most use cases. However if changing the settings, please observe the following restrictions:<br><br>- The time period must be greater than twice the probe interval plus the loss interval. This guarantees there is at least one completed probe at all times. <br><br>- The alert interval must be greater than or equal to the probe interval. There is no point checking for alerts more often than probes are done.<br><br>- The loss interval must be greater than or equal to the high latency threshold.</span>
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Use non-local gateway</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		<label class="chkboxlbl"><input name="nonlocalgateway" id="nonlocalgateway" type="checkbox" value="yes"> Use non-local gateway through interface specific route.</label>
+
+		<span class="help-block">This will allow use of a gateway outside of this interface's subnet. This is usually indicative of a configuration error, but is required for some scenarios.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div><input class="form-control" name="friendlyiface" id="friendlyiface" type="hidden"><div class="col-sm-10 col-sm-offset-2"><button class="btn btn-primary" type="submit" value="Save" name="save" id="save"><i class="fa fa-save icon-embed-btn"> </i>Save</button></div>
+	</form>
+<script type="text/javascript">
+//<![CDATA[
+events.push(function() {
+
+	// Show advanced additional opts options ===========================================================================
+	var showadvopts = false;
+
+	function show_advopts(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvopts = false;
+		} else {
+			// It was a click, swap the state.
+			showadvopts = !showadvopts;
+		}
+
+		hideClass('adnlopts', !showadvopts);
+
+		if (showadvopts) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		$('#btnadvopts').html('<i class="fa fa-cog"></i> ' + text);
+	}
+
+	$('#btnadvopts').click(function(event) {
+		show_advopts();
+	});
+
+	// ---------- On initial page load ------------------------------------------------------------
+
+	show_advopts(true);
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="" href="#" title="Top of page"><i class="fa fa-caret-square-o-up pull-left"></i></a>
+				<a target="_blank" href="https://www.pfsense.org/?gui=bootstrap">pfSense</a> is ©
+				2004 - 2026 by <a href="https://pfsense.org/license" class="tblnk">Rubicon Communications, LLC (Netgate)</a>. All Rights Reserved.
+				[<a href="/license.php" class="tblnk">view license</a>]
+				<a id="tpr" style="" href="#" title="Top of page"><i class="fa fa-caret-square-o-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<script src="/vendor/jquery/jquery-1.12.0.min.js"></script>
+	<script src="/vendor/jquery/jquery-ui-1.11.4.min.js"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
+	<script src="/js/pfSense.js"></script>
+	<script src="/js/pfSenseHelpers.js"></script>
+	<script src="/js/polyfills.js"></script>
+	<script src="/vendor/sortable/sortable.js"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+</body></html>

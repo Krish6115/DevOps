@@ -1,0 +1,1739 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon-precomposed" href="/apple-touch/apple-touch-icon-iphone-60x60-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="60x60" href="/apple-touch/apple-touch-icon-ipad-76x76-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/apple-touch/apple-touch-icon-iphone-retina-120x120-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch/apple-touch-icon-ipad-retina-152x152-precomposed.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/all.min.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/jquery-treegrid/css/jquery.treegrid.css?v=1756397406">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1756397406">
+
+	<title>pfsense.localdomain - System: Package Manager: Available Packages</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:8417efc65d5e60636d336fa1eecc94b5a587b87a,1784014981";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg id="logo" role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2">
+	<title id="pfsense-logo-svg">pfSense Logo</title>
+	<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+	<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+	<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+	<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+	<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+	<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+	<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+	<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+	<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Certificates</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Availability</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_register.php" class="navlnk">Register</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+<li><a href="/system_usermanager_passwordmg.php" class="navlnk">User Password Manager</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout (admin)</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_acb_settings.php" class="navlnk">Auto Config Backup</a></li>
+<li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp_settings.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6_settings.php" class="navlnk">DHCPv6 Server</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_radvd.php" class="navlnk">Router Advertisement</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP IGD &amp; PCP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP IGD &amp; PCP</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=pkg_mgr.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://redirects.netgate.com/issues" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://redirects.netgate.com/docs" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://redirects.netgate.com/fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://redirects.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://redirects.netgate.com/book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://redirects.netgate.com/upgrade" target="_blank" class="navlnk">Upgrade to pfSense Plus</a></li>
+<li><a href="https://redirects.netgate.com/forum" target="_blank" class="navlnk">User Forum</a></li>
+<li><a href="https://redirects.netgate.com/survey_1" target="_blank" class="navlnk">User survey</a></li>
+</ul>
+				</li>
+
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout" usepost="">
+							<i class="fa-solid fa-right-from-bracket" title="Logout (admin@pfsense.localdomain)"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+
+<div class="alert alert-danger"><strong>WARNING:</strong><br> The password for this account is insecure. Password is currently set to the default value (pfsense).<br> <a href="/system_usermanager_passwordmg.php">Change the password as soon as possible.</a></div>
+	<header class="header">
+
+<ol class="breadcrumb"><li>System</li><li><a href="/pkg_mgr_installed.php">Package Manager</a></li><li><a href="/pkg_mgr.php">Available Packages</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+			<li>
+			<a href="/help.php?page=pkg_mgr.php" target="_blank" title="Help for items on this page">
+				<i class="fa-solid fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+<ul class="nav nav-pills"><li role="presentation"><a href="pkg_mgr_installed.php">Installed Packages</a></li><li role="presentation" class="active"><a href="pkg_mgr.php">Available Packages</a></li></ul><div class="panel panel-default" id="search-panel" style="">
+	<div class="panel-heading">
+		<h2 class="panel-title">
+			Search			<span class="widget-heading-icon pull-right">
+				<a data-toggle="collapse" href="#search-panel_panel-body">
+					<i class="fa-solid fa-minus-circle"></i>
+				</a>
+			</span>
+		</h2>
+	</div>
+	<div id="search-panel_panel-body" class="panel-body collapse in">
+		<div class="form-group">
+			<label class="col-sm-2 control-label">
+				Search term			</label>
+			<div class="col-sm-5"><input class="form-control" name="searchstr" id="searchstr" type="text"></div>
+			<div class="col-sm-2">
+				<select id="where" class="form-control">
+					<option value="0">Name</option>
+					<option value="1">Description</option>
+					<option value="2" selected="">Both</option>
+				</select>
+			</div>
+			<div class="col-sm-3">
+				<a id="btnsearch" title="Search" class="btn btn-primary btn-sm" type="button"><i class="fa-solid fa-search icon-embed-btn"></i>Search</a>
+				<a id="btnclear" title="Clear" class="btn btn-info btn-sm" type="button"><i class="fa-solid fa-undo icon-embed-btn"></i>Clear</a>
+			</div>
+			<div class="col-sm-10 col-sm-offset-2">
+				<span class="help-block">Enter a search string or *nix regular expression to search package names and descriptions.</span>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="panel panel-default">
+	<div class="panel-heading"><h2 class="panel-title">Packages</h2></div>
+	<div id="pkgtbl" class="panel-body table-responsive"><table id="pkgtable" class="table table-striped table-hover">
+<thead>
+<tr>
+<th>Name</th>
+<th>Version</th>
+<th>Description</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/acme/index.html">
+acme</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-acme">
+1.2</a>
+</td>
+<td>
+Automated Certificate Management Environment, for automated
+use of LetsEncrypt certificates.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/pecl-ssh2">&nbsp;<i class="fa-solid fa-paperclip"></i> pecl-ssh2-1.3.1</a> 
+<a target="_blank" href="https://freshports.org/net/socat">&nbsp;<i class="fa-solid fa-paperclip"></i> socat-1.8.0.2</a> 
+<a target="_blank" href="https://freshports.org/lang/php83">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-8.3.19</a> 
+<a target="_blank" href="https://freshports.org/ftp/php83-ftp">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-ftp-8.3.19</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-acme" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="http://www.apcupsd.com">
+apcupsd</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-apcupsd">
+0.3.92_9</a>
+</td>
+<td>
+"apcupsd" can be used for controlling all APC UPS models
+
+It can monitor and log the current power and battery status, perform
+automatic shutdown, and can run in network mode in order to power down
+other hosts on a LAN<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/apcupsd">&nbsp;<i class="fa-solid fa-paperclip"></i> apcupsd-3.14.14_5</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-apcupsd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/arping.html">
+arping</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-arping">
+1.2.2_6</a>
+</td>
+<td>
+Broadcasts a who-has ARP packet on the network and prints answers.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/arping">&nbsp;<i class="fa-solid fa-paperclip"></i> arping-2.24_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-arping" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+arpwatch</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-arpwatch">
+0.2.3</a>
+</td>
+<td>
+This package contains tools that monitors ethernet activity and
+maintains a database of ethernet/ip address pairings. It also reports
+certain changes via email.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/arpwatch">&nbsp;<i class="fa-solid fa-paperclip"></i> arpwatch-3.7</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-arpwatch" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://forum.netgate.com/topic/134339">
+Avahi</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-Avahi">
+2.2_7</a>
+</td>
+<td>
+Avahi is a system which facilitates host and service discovery in local
+networks via mDNS (Multicast DNS) and DNS-SD (DNS Service Discovery).
+This package allows mDNS/DNS-SD protocols to work across multiple LAN
+segments. mDNS/DNS-SD is known in Apple circles as "Bonjour" and is
+part of the Zeroconf suite of protocols.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/avahi-app">&nbsp;<i class="fa-solid fa-paperclip"></i> avahi-app-0.8_2</a> 
+<a target="_blank" href="https://freshports.org/dns/nss_mdns">&nbsp;<i class="fa-solid fa-paperclip"></i> nss_mdns-0.14.1.20200624_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Avahi" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Backup</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Backup">
+0.6.3</a>
+</td>
+<td>
+Tool to Backup and Restore files and directories.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Backup" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+bandwidthd</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-bandwidthd">
+0.7.7</a>
+</td>
+<td>
+BandwidthD tracks usage of TCP/IP network subnets and builds html files with
+graphs to display utilization.<br>
+
+Charts are built by individual IPs, and by default display utilization over 2
+day, 8 day, 40 day, and 400 day periods. Furthermore, each IP address's
+utilization can be logged out in CDF format, or to a backend database
+server.<br>
+
+HTTP, TCP, UDP, ICMP, VPN, and P2P traffic are color coded.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/bandwidthd">&nbsp;<i class="fa-solid fa-paperclip"></i> bandwidthd-2.0.1_12</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-bandwidthd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="http://www.isc.org/downloads/bind/">
+bind</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/dns/pfSense-pkg-bind">
+9.20_1</a>
+</td>
+<td>
+pfSense GUI for BIND DNS server<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/dns/bind920">&nbsp;<i class="fa-solid fa-paperclip"></i> bind920-9.20.6</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-bind" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+cellular</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-cellular">
+1.2.4</a>
+</td>
+<td>
+pfSense GUI for Cellular Cards
+
+Currently it supports certain Huawei models, Simcom and Quectel EC25.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/lang/python311">&nbsp;<i class="fa-solid fa-paperclip"></i> python311-3.11.11</a> 
+<a target="_blank" href="https://freshports.org/comms/py-pyserial">&nbsp;<i class="fa-solid fa-paperclip"></i> py-pyserial-3.5_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-cellular" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Cron</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Cron">
+0.3.8_6</a>
+</td>
+<td>
+The cron utility is used to manage commands on a schedule.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Cron" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+darkstat</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-darkstat">
+3.1.4</a>
+</td>
+<td>
+darkstat is a network statistics gatherer. It's a packet sniffer that runs as a
+background process on a cable/DSL router, gathers all sorts of statistics about
+network usage, and serves them over HTTP.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/darkstat">&nbsp;<i class="fa-solid fa-paperclip"></i> darkstat-3.0.721_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-darkstat" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Filer</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Filer">
+0.60.6_9</a>
+</td>
+<td>
+Allows you to create and overwrite files from the GUI.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Filer" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/freeradius.html">
+freeradius3</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-freeradius3">
+0.15.14</a>
+</td>
+<td>
+A free implementation of the RADIUS protocol.
+Supports MySQL, PostgreSQL, LDAP, Kerberos.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/shells/bash">&nbsp;<i class="fa-solid fa-paperclip"></i> bash-5.2.37</a> 
+<a target="_blank" href="https://freshports.org/net/freeradius3">&nbsp;<i class="fa-solid fa-paperclip"></i> freeradius3-3.2.7</a> 
+<a target="_blank" href="https://freshports.org/lang/python311">&nbsp;<i class="fa-solid fa-paperclip"></i> python311-3.11.11</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-freeradius3" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+frr</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-frr">
+2.0.2_6</a>
+</td>
+<td>
+FRR routing daemon for BGP, OSPF, and OSPF6
+
+Conflicts with Quagga OSPF and OpenBGPD.
+These packages cannot be installed at the same time.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/frr9-pythontools">&nbsp;<i class="fa-solid fa-paperclip"></i> frr9-pythontools-9.1.2_1</a> 
+<a target="_blank" href="https://freshports.org/net/frr9">&nbsp;<i class="fa-solid fa-paperclip"></i> frr9-9.1.2_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-frr" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://forum.netgate.com/topic/80717/ftp-client-proxy-package">
+FTP_Client_Proxy</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/ftp/pfSense-pkg-FTP_Client_Proxy">
+0.3_9</a>
+</td>
+<td>
+Basic FTP Client Proxy using ftp-proxy from FreeBSD.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-FTP_Client_Proxy" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://github.com/PiBa-NL/pfsense-haproxy-package-doc/wiki">
+haproxy</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-haproxy">
+0.63_11</a>
+</td>
+<td>
+The Reliable, High Performance TCP/HTTP(S) Load Balancer.<br>
+			This package implements the TCP, HTTP and HTTPS
+			balancing features from haproxy.<br> Supports ACLs for
+			smart backend switching.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/haproxy29">&nbsp;<i class="fa-solid fa-paperclip"></i> haproxy29-2.9.14</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-haproxy" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://github.com/PiBa-NL/pfsense-haproxy-package-doc/wiki">
+haproxy-devel</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-haproxy-devel">
+0.64_2</a>
+</td>
+<td>
+The Reliable, High Performance TCP/HTTP(S) Load Balancer.<br>
+			This package implements the TCP, HTTP and HTTPS
+			balancing features from haproxy.<br> Supports ACLs for
+			smart backend switching.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/haproxy-devel">&nbsp;<i class="fa-solid fa-paperclip"></i> haproxy-devel-3.0.d13</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-haproxy-devel" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/iperf.html">
+iperf</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/benchmarks/pfSense-pkg-iperf">
+3.0.5</a>
+</td>
+<td>
+Iperf is a tool for testing network throughput, loss, and jitter.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/benchmarks/iperf3">&nbsp;<i class="fa-solid fa-paperclip"></i> iperf3-3.18</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-iperf" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+LADVD</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-LADVD">
+1.2.2_5</a>
+</td>
+<td>
+Send and decode link layer advertisements. Support for LLDP (Link Layer
+Discovery Protocol), CDP (Cisco Discovery Protocol), EDP (Extreme Discovery
+Protocol) and NDP (Nortel Discovery Protocol).<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/ladvd">&nbsp;<i class="fa-solid fa-paperclip"></i> ladvd-1.1.2_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-LADVD" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+LCDproc</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-LCDproc">
+0.12_2</a>
+</td>
+<td>
+LCD display driver.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/lcdproc">&nbsp;<i class="fa-solid fa-paperclip"></i> lcdproc-0.5.9_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-LCDproc" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Lightsquid</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/www/pfSense-pkg-Lightsquid">
+3.0.7_5</a>
+</td>
+<td>
+LightSquid is a high performance web proxy reporting tool. Includes proxy
+realtime statistics (SQStat). Requires Squid package.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/www/lighttpd">&nbsp;<i class="fa-solid fa-paperclip"></i> lighttpd-1.4.76</a> 
+<a target="_blank" href="https://freshports.org/www/lightsquid">&nbsp;<i class="fa-solid fa-paperclip"></i> lightsquid-1.8_5</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Lightsquid" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/lldp.html">
+lldpd</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-lldpd">
+0.9.11_3</a>
+</td>
+<td>
+lldpd provies support for the 802.1ab Link Layer Discovery Protocol (LLDP),
+as well as support for several proprietary discovery protocols including
+Cisco Discovery Protocol (CDP), Extreme Discovery Protocol (EDP), Foundry
+Discovery Protocol (FDP), and Nortel Discovery Protocol (NDP / SONMP).<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/lldpd">&nbsp;<i class="fa-solid fa-paperclip"></i> lldpd-1.0.18</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-lldpd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+mailreport</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/mail/pfSense-pkg-mailreport">
+3.6.4_5</a>
+</td>
+<td>
+Allows you to setup periodic e-mail reports containing command output, and log
+file contents</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-mailreport" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://github.com/dennypage/mdns-bridge">
+mDNS-Bridge</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-mDNS-Bridge">
+1.0</a>
+</td>
+<td>
+mDNS Bridge is a daemon for sharing Multicast DNS (mDNS) information across
+multiple network interfaces. This allows local DNS Service Discovery (DNS-SD)
+across multiple network segments, which is commonly used for sharing network
+print services, audio/video streaming, home automation, etc.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/mdns-bridge">&nbsp;<i class="fa-solid fa-paperclip"></i> mdns-bridge-1.0.1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-mDNS-Bridge" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+mtr-nox11</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-mtr-nox11">
+0.85.6_5</a>
+</td>
+<td>
+Enhanced traceroute replacement. mtr combines the functionality of the
+traceroute and ping programs in a single network diagnostic tool.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/mtr">&nbsp;<i class="fa-solid fa-paperclip"></i> mtr-0.95_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-mtr-nox11" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+net-snmp</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-net-snmp">
+0.1.5_13</a>
+</td>
+<td>
+A GUI for the NET-SNMP Daemon.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/net-snmp">&nbsp;<i class="fa-solid fa-paperclip"></i> net-snmp-5.9.4_6,1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-net-snmp" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://github.com/pfSense-pkg-Netgate_Firmware_Upgrade/pfSense-pkg-Netgate_Firmware_Upgrade/">
+Netgate_Firmware_Upgrade</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Netgate_Firmware_Upgrade">
+0.47.1</a>
+</td>
+<td>
+Provide a mechanism to update firmware of Netgate hardware<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/flashrom">&nbsp;<i class="fa-solid fa-paperclip"></i> flashrom-1.3.0_3</a> 
+<a target="_blank" href="https://freshports.org/misc/e2fsprogs-libuuid">&nbsp;<i class="fa-solid fa-paperclip"></i> e2fsprogs-libuuid-1.47.1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Netgate_Firmware_Upgrade" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/nmap.html">
+nmap</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-nmap">
+1.4.4_9</a>
+</td>
+<td>
+Nmap is a utility for network exploration or security auditing.<br>
+			It supports ping scanning (determine which hosts are
+			up), many port scanning techniques (determine what
+			services the hosts are offering), version detection
+			(determine what application/service is running on a
+			port), and TCP/IP fingerprinting (remote host OS or
+			device identification).  It also offers flexible target
+			and port specification, decoy/stealth scanning, SunRPC
+			scanning, and more.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/nmap">&nbsp;<i class="fa-solid fa-paperclip"></i> nmap-7.94_3</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-nmap" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+node_exporter</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-node_exporter">
+0.18.1_5</a>
+</td>
+<td>
+Prometheus exporter for machine metrics<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/node_exporter">&nbsp;<i class="fa-solid fa-paperclip"></i> node_exporter-1.8.2</a> 
+<a target="_blank" href="https://freshports.org/lang/python311">&nbsp;<i class="fa-solid fa-paperclip"></i> python311-3.11.11</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-node_exporter" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Notes</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Notes">
+0.2.9_5</a>
+</td>
+<td>
+Track things you want to note for this system.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Notes" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="http://www.nagios.org/">
+nrpe</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-nrpe">
+4.2</a>
+</td>
+<td>
+pfSense software package GUI for Nagios NRPE
+
+nrpe is used to execute Nagios plugins on remote hosts and report the results
+to the main Nagios server. From the Nagios homepage:
+
+Allows you to execute "local" plugins (like check_disk, check_procs, etc.) on 
+remote hosts. The check_nrpe plugin is called from Nagios and actually makes 
+the plugin requests to the remote host. Requires that nrpe be running on the 
+remote host (either as a standalone daemon or as a service under inetd). <br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/nrpe">&nbsp;<i class="fa-solid fa-paperclip"></i> nrpe-4.1.1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-nrpe" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+ntopng</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-ntopng">
+6.2.0</a>
+</td>
+<td>
+ntopng (replaces ntop) is a network probe that shows network usage in a way
+similar to what top does for processes. In interactive mode, it displays the
+network status on the user's terminal. In Web mode it acts as a Web server,
+creating an HTML dump of the network status. It sports a NetFlow/sFlow
+emitter/collector, an HTTP-based client interface for creating ntop-centric
+monitoring applications, and RRD for persistently storing traffic statistics.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/x11-fonts/webfonts">&nbsp;<i class="fa-solid fa-paperclip"></i> webfonts-0.30_14</a> 
+<a target="_blank" href="https://freshports.org/net/ntopng">&nbsp;<i class="fa-solid fa-paperclip"></i> ntopng-6.2.d20240813,1</a> 
+<a target="_blank" href="https://freshports.org/net/libmaxminddb">&nbsp;<i class="fa-solid fa-paperclip"></i> libmaxminddb-1.12.2</a> 
+<a target="_blank" href="https://freshports.org/graphics/graphviz">&nbsp;<i class="fa-solid fa-paperclip"></i> graphviz-12.2.1</a> 
+<a target="_blank" href="https://freshports.org/databases/redis">&nbsp;<i class="fa-solid fa-paperclip"></i> redis-7.4.1</a> 
+<a target="_blank" href="https://freshports.org/databases/gdbm">&nbsp;<i class="fa-solid fa-paperclip"></i> gdbm-1.24</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-ntopng" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/nut.html">
+nut</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-nut">
+2.8.2_5</a>
+</td>
+<td>
+Network UPS Tools provides support for monitoring of Uninterruptible Power
+Supplies. It supports UPS units attached locally via USB or serial, and remote
+units via the SNMP protocol, the APCUPSD protocol or the NUT protocol.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/nut">&nbsp;<i class="fa-solid fa-paperclip"></i> nut-2.8.2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-nut" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/open-vm-tools.html">
+Open-VM-Tools</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/emulators/pfSense-pkg-Open-VM-Tools">
+10.1.0_5,1</a>
+</td>
+<td>
+VMware Tools is a suite of utilities that enhances the performance of the
+virtual machine's guest operating system and improves management of the virtual
+machine.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/emulators/open-vm-tools">&nbsp;<i class="fa-solid fa-paperclip"></i> open-vm-tools-12.5.0_1,2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Open-VM-Tools" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/openvpn-client-export.html">
+openvpn-client-export</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-openvpn-client-export">
+1.9.13</a>
+</td>
+<td>
+Exports pre-configured OpenVPN Client configurations directly from pfSense
+software.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/openvpn-client-export">&nbsp;<i class="fa-solid fa-paperclip"></i> openvpn-client-export-2.7.4</a> 
+<a target="_blank" href="https://freshports.org/security/openvpn">&nbsp;<i class="fa-solid fa-paperclip"></i> openvpn-2.6.20</a> 
+<a target="_blank" href="https://freshports.org/archivers/zip">&nbsp;<i class="fa-solid fa-paperclip"></i> zip-3.0_3</a> 
+<a target="_blank" href="https://freshports.org/archivers/7-zip">&nbsp;<i class="fa-solid fa-paperclip"></i> 7-zip-24.09</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-openvpn-client-export" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/pfblocker.html ">
+pfBlockerNG</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-pfBlockerNG">
+3.2.8_1</a>
+</td>
+<td>
+Manage IPv4/v6 List Sources into 'Deny, Permit or Match' formats.<br>
+GeoIP database by MaxMind Inc. (GeoLite2 Free version).<br>
+De-Duplication, Suppression, and Reputation enhancements.<br>
+Provision to download from diverse List formats.<br>
+Advanced Integration for Proofpoint ET IQRisk IP Reputation Threat Sources.<br>
+Domain Name (DNSBL) blocking via Unbound DNS Resolver.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/www/lighttpd">&nbsp;<i class="fa-solid fa-paperclip"></i> lighttpd-1.4.76</a> 
+<a target="_blank" href="https://freshports.org/textproc/jq">&nbsp;<i class="fa-solid fa-paperclip"></i> jq-1.7.1</a> 
+<a target="_blank" href="https://freshports.org/textproc/gnugrep">&nbsp;<i class="fa-solid fa-paperclip"></i> gnugrep-3.11</a> 
+<a target="_blank" href="https://freshports.org/net/rsync">&nbsp;<i class="fa-solid fa-paperclip"></i> rsync-3.4.0</a> 
+<a target="_blank" href="https://freshports.org/net/py-maxminddb">&nbsp;<i class="fa-solid fa-paperclip"></i> py-maxminddb-2.6.2</a> 
+<a target="_blank" href="https://freshports.org/net/libmaxminddb">&nbsp;<i class="fa-solid fa-paperclip"></i> libmaxminddb-1.12.2</a> 
+<a target="_blank" href="https://freshports.org/net-mgmt/iprange">&nbsp;<i class="fa-solid fa-paperclip"></i> iprange-1.0.4_2</a> 
+<a target="_blank" href="https://freshports.org/net-mgmt/grepcidr">&nbsp;<i class="fa-solid fa-paperclip"></i> grepcidr-2.0_1</a> 
+<a target="_blank" href="https://freshports.org/lang/python311">&nbsp;<i class="fa-solid fa-paperclip"></i> python311-3.11.11</a> 
+<a target="_blank" href="https://freshports.org/lang/php83">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-8.3.19</a> 
+<a target="_blank" href="https://freshports.org/devel/php83-intl">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-intl-8.3.19</a> 
+<a target="_blank" href="https://freshports.org/databases/py-sqlite3">&nbsp;<i class="fa-solid fa-paperclip"></i> py-sqlite3-3.11.11_8</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-pfBlockerNG" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/pfblocker.html ">
+pfBlockerNG-devel</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-pfBlockerNG-devel">
+3.2.14_2</a>
+</td>
+<td>
+pfBlockerNG-devel is the Next Generation of pfBlockerNG.<br>
+Manage IPv4/v6 List Sources into 'Deny, Permit or Match' formats.<br>
+GeoIP database by MaxMind Inc. (GeoLite2 Free version).<br>
+De-Duplication, Suppression, and Reputation enhancements.<br>
+Provision to download from diverse List formats.<br>
+Advanced Integration for Proofpoint ET IQRisk IP Reputation Threat Sources.<br>
+Domain Name (DNSBL) blocking via Unbound DNS Resolver.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/www/lighttpd">&nbsp;<i class="fa-solid fa-paperclip"></i> lighttpd-1.4.76</a> 
+<a target="_blank" href="https://freshports.org/textproc/jq">&nbsp;<i class="fa-solid fa-paperclip"></i> jq-1.7.1</a> 
+<a target="_blank" href="https://freshports.org/textproc/gnugrep">&nbsp;<i class="fa-solid fa-paperclip"></i> gnugrep-3.11</a> 
+<a target="_blank" href="https://freshports.org/net/rsync">&nbsp;<i class="fa-solid fa-paperclip"></i> rsync-3.4.0</a> 
+<a target="_blank" href="https://freshports.org/net/py-maxminddb">&nbsp;<i class="fa-solid fa-paperclip"></i> py-maxminddb-2.6.2</a> 
+<a target="_blank" href="https://freshports.org/net/libmaxminddb">&nbsp;<i class="fa-solid fa-paperclip"></i> libmaxminddb-1.12.2</a> 
+<a target="_blank" href="https://freshports.org/net-mgmt/iprange">&nbsp;<i class="fa-solid fa-paperclip"></i> iprange-1.0.4_2</a> 
+<a target="_blank" href="https://freshports.org/net-mgmt/grepcidr">&nbsp;<i class="fa-solid fa-paperclip"></i> grepcidr-2.0_1</a> 
+<a target="_blank" href="https://freshports.org/lang/python311">&nbsp;<i class="fa-solid fa-paperclip"></i> python311-3.11.11</a> 
+<a target="_blank" href="https://freshports.org/lang/php83">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-8.3.19</a> 
+<a target="_blank" href="https://freshports.org/devel/php83-intl">&nbsp;<i class="fa-solid fa-paperclip"></i> php83-intl-8.3.19</a> 
+<a target="_blank" href="https://freshports.org/databases/py-sqlite3">&nbsp;<i class="fa-solid fa-paperclip"></i> py-sqlite3-3.11.11_8</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-pfBlockerNG-devel" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+pimd</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-pimd">
+0.0.3_7</a>
+</td>
+<td>
+PIMD Multicast Routing. Lightweight, stand-alone implementation of Protocol
+Independent Multicast-Sparse Mode.
+
+Conflicts with Quagga OSPF.
+These packages cannot be installed at the same time.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/pimd">&nbsp;<i class="fa-solid fa-paperclip"></i> pimd-2.3.2_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-pimd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+RRD_Summary</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-RRD_Summary">
+2.2</a>
+</td>
+<td>
+RRD Summary Page, which will give estimated month-over-month traffic passed
+In/Out during the specified period.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-RRD_Summary" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Service_Watchdog</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Service_Watchdog">
+1.8.7_4</a>
+</td>
+<td>
+Monitors for stopped services and restarts them.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Service_Watchdog" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Shellcmd</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-Shellcmd">
+1.0.5_4</a>
+</td>
+<td>
+The shellcmd utility is used to manage commands on system startup.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Shellcmd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/siproxd.html">
+siproxd</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-siproxd">
+1.1.4_3</a>
+</td>
+<td>
+Proxy for handling NAT of multiple SIP devices to a single public IP.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/siproxd">&nbsp;<i class="fa-solid fa-paperclip"></i> siproxd-0.8.2_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-siproxd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="http://www.snmptt.org/">
+snmptt</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-snmptt">
+1.0.0_2</a>
+</td>
+<td>
+SNMPTT (SNMP Trap Translator) is an SNMP trap handler written in Perl
+for use with the Net-SNMP. Easy to setup and use.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/snmptt">&nbsp;<i class="fa-solid fa-paperclip"></i> snmptt-1.5_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-snmptt" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/snort/index.html">
+snort</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-snort">
+4.1.6_28</a>
+</td>
+<td>
+Snort is an open source network intrusion prevention and detection system
+(IDS/IPS). Combining the benefits of signature, protocol, and anomaly-based
+inspection.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/snort">&nbsp;<i class="fa-solid fa-paperclip"></i> snort-2.9.20_8</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-snort" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+softflowd</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-softflowd">
+1.2.6_2</a>
+</td>
+<td>
+Softflowd is flow-based network traffic analyser capable of Cisco NetFlow data
+export.<br>
+Softflowd semi-statefully tracks traffic flows recorded
+by listening on a network interface or by reading a
+packet capture file. These flows may be reported via
+NetFlow to a collecting host or summarised within
+softflowd itself.<br> Softflowd supports Netflow
+versions 1, 5, 9 and 10 (IPFIX) and is fully IPv6-capable - it can
+track IPv6 flows and send export datagrams via IPv6. It
+also supports export to multicast groups, allowing for
+redundant flow collectors.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/softflowd">&nbsp;<i class="fa-solid fa-paperclip"></i> softflowd-1.0.0_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-softflowd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://forum.netgate.com/category/52/cache-proxy">
+squid</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/www/pfSense-pkg-squid">
+0.5.3</a>
+</td>
+<td>
+High performance web proxy cache (3.5 branch). It combines Squid as a proxy
+server with its capabilities of acting as a HTTP / HTTPS reverse proxy.
+It includes an Exchange-Web-Access (OWA) Assistant, SSL filtering and 
+antivirus integration via C-ICAP.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/www/squidclamav">&nbsp;<i class="fa-solid fa-paperclip"></i> squidclamav-7.3_2</a> 
+<a target="_blank" href="https://freshports.org/www/squid_radius_auth">&nbsp;<i class="fa-solid fa-paperclip"></i> squid_radius_auth-1.10</a> 
+<a target="_blank" href="https://freshports.org/www/squid">&nbsp;<i class="fa-solid fa-paperclip"></i> squid-6.12_1</a> 
+<a target="_blank" href="https://freshports.org/www/c-icap-modules">&nbsp;<i class="fa-solid fa-paperclip"></i> c-icap-modules-0.5.7_1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-squid" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+squidGuard</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/www/pfSense-pkg-squidGuard">
+1.16.23</a>
+</td>
+<td>
+High performance web proxy URL filter.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/www/squidguard">&nbsp;<i class="fa-solid fa-paperclip"></i> squidguard-1.4_15</a> 
+<a target="_blank" href="https://freshports.org/www/pfSense-pkg-squid">&nbsp;<i class="fa-solid fa-paperclip"></i> pfSense-pkg-squid-0.5.3</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-squidGuard" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Status_Traffic_Totals</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-Status_Traffic_Totals">
+2.3.3</a>
+</td>
+<td>
+Traffic Totals page under the Status menu, which will give a total amount of 
+traffic passed In/Out over the period of hours, days, and months. 
+Uses vnStat for data collection.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/vnstat">&nbsp;<i class="fa-solid fa-paperclip"></i> vnstat-2.12</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Status_Traffic_Totals" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/stunnel.html">
+stunnel</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-stunnel">
+5.50_13</a>
+</td>
+<td>
+SSL encryption wrapper between remote client and local or remote servers.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/stunnel">&nbsp;<i class="fa-solid fa-paperclip"></i> stunnel-5.73,1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-stunnel" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://docs.netgate.com/pfsense/en/latest/packages/sudo.html">
+sudo</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-sudo">
+0.3_10</a>
+</td>
+<td>
+sudo allows delegation of privileges to users in the shell so commands can be
+run as other users, such as root.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/sudo">&nbsp;<i class="fa-solid fa-paperclip"></i> sudo-1.9.16p2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-sudo" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+suricata</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-suricata">
+7.0.8_5</a>
+</td>
+<td>
+High Performance Network IDS, IPS and Security Monitoring engine by OISF.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/suricata">&nbsp;<i class="fa-solid fa-paperclip"></i> suricata-7.0.11</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-suricata" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+syslog-ng</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-syslog-ng">
+1.16.2</a>
+</td>
+<td>
+Syslog-ng syslog server. This service is not intended to replace the default
+pfSense syslog server but rather acts as an independent syslog server.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/syslog-ng">&nbsp;<i class="fa-solid fa-paperclip"></i> syslog-ng-4.8.1_3</a> 
+<a target="_blank" href="https://freshports.org/sysutils/logrotate">&nbsp;<i class="fa-solid fa-paperclip"></i> logrotate-3.13.0_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-syslog-ng" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+System_Patches</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/sysutils/pfSense-pkg-System_Patches">
+2.2.29</a>
+</td>
+<td>
+A package to apply and maintain custom and recommended system patches.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-System_Patches" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://tailscale.com/">
+Tailscale</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-Tailscale">
+0.1.8</a>
+</td>
+<td>
+Tailscale is a mesh VPN alternative, based on WireGuard, that connects your
+computers, databases, and services together securely without any proxies.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/tailscale">&nbsp;<i class="fa-solid fa-paperclip"></i> tailscale-1.80.0</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Tailscale" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+Telegraf</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-Telegraf">
+0.9_8</a>
+</td>
+<td>
+Telegraf is an agent written in Go for collecting, processing, aggregating, and
+writing metrics.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/sysutils/lsof">&nbsp;<i class="fa-solid fa-paperclip"></i> lsof-4.99.4,8</a> 
+<a target="_blank" href="https://freshports.org/net-mgmt/telegraf">&nbsp;<i class="fa-solid fa-paperclip"></i> telegraf-1.33.0</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-Telegraf" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+tftpd</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/ftp/pfSense-pkg-tftpd">
+0.1.3_6</a>
+</td>
+<td>
+tftpd installs and runs a TFTP server. We use the versatile tftp-hpa server.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/ftp/tftp-hpa">&nbsp;<i class="fa-solid fa-paperclip"></i> tftp-hpa-5.2_3</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-tftpd" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="http://www.tinc-vpn.org/">
+tinc</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-tinc">
+1.0.35_7</a>
+</td>
+<td>
+tinc is a Virtual Private Network (VPN) daemon that uses tunnelling and
+encryption to create a secure private network between hosts on the Internet.
+
+Because the tunnel appears to the IP level network code as a normal network
+device, there is no need to adapt any existing software.  This tunnelling
+allows VPN sites to share information with each other over the Internet
+without exposing any information to others.
+
+A single tinc daemon can accept more than one connection at a time, thus
+making it possible to create larger virtual networks, because some
+limitations are circumvented.
+
+Instead of most other VPN implementations, tinc encapsulates each network
+packet in its own UDP packet, instead of encapsulating all into one TCP or
+even PPP over TCP stream. This results in lower latencies, less overhead,
+and in general better responsiveness and throughput.
+
+LICENSE: GPL3 or later with execption to link with OpenSSL<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/tinc">&nbsp;<i class="fa-solid fa-paperclip"></i> tinc-1.0.36_2</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-tinc" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.freshports.org/net/udpbroadcastrelay/">
+udpbroadcastrelay</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-udpbroadcastrelay">
+1.2.4</a>
+</td>
+<td>
+A GUI for UDP Broadcast Relay. This program listens for UDP broadcast packets and retransmits on additional interfaces.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net/udpbroadcastrelay">&nbsp;<i class="fa-solid fa-paperclip"></i> udpbroadcastrelay-1.1</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-udpbroadcastrelay" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.wireguard.com/">
+WireGuard</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-WireGuard">
+0.2.9_6</a>
+</td>
+<td>
+WireGuard(R) is an extremely simple yet fast and modern VPN
+that utilizes state-of-the-art cryptography. It aims to be
+faster, simpler, leaner, and more useful than IPSec, while
+avoiding the massive headache. It intends to be considerably
+more performant than OpenVPN. WireGuard is designed as a
+general purpose VPN for running on embedded interfaces and
+super computers alike, fit for many different circumstances.
+Initially released for the Linux kernel, it is now
+cross-platform and widely deployable. It is currently under
+heavy development, but already it might be regarded as the
+most secure, easiest to use, and simplest VPN solution in
+the industry.</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-WireGuard" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/zabbix_agent">
+zabbix-agent5</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-agent5">
+1.0.9</a>
+</td>
+<td>
+Zabbix agent is deployed on a monitoring target to actively monitor local
+resources and applications (hard drives, memory, processor statistics etc).
+
+The agent gathers operational information locally and reports data to Zabbix
+server for further processing. In case of failures (such as a hard disk running
+full or a crashed service process), Zabbix server can actively alert the
+administrators of the particular machine that reported the failure.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix5-agent">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix5-agent-5.0.45</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-agent5" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/zabbix_agent">
+zabbix-agent6</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-agent6">
+1.0.9</a>
+</td>
+<td>
+Zabbix agent is deployed on a monitoring target to actively monitor local
+resources and applications (hard drives, memory, processor statistics etc).
+
+The agent gathers operational information locally and reports data to Zabbix
+server for further processing. In case of failures (such as a hard disk running
+full or a crashed service process), Zabbix server can actively alert the
+administrators of the particular machine that reported the failure.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix6-agent">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix6-agent-6.0.36</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-agent6" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/zabbix_agent">
+zabbix-agent7</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-agent7">
+1.0.9_1</a>
+</td>
+<td>
+Zabbix agent is deployed on a monitoring target to actively monitor local
+resources and applications (hard drives, memory, processor statistics etc).
+
+The agent gathers operational information locally and reports data to Zabbix
+server for further processing. In case of failures (such as a hard disk running
+full or a crashed service process), Zabbix server can actively alert the
+administrators of the particular machine that reported the failure.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix7-agent">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix7-agent-7.0.6</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-agent7" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/">
+zabbix-proxy5</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-proxy5">
+1.0.9</a>
+</td>
+<td>
+A Zabbix proxy can collect performance and availability data on behalf of the
+Zabbix server. This way, a proxy can take on itself some of the load of
+collecting data and offload the Zabbix server.
+
+Also, using a proxy is the easiest way of implementing centralized and
+distributed monitoring, when all agents and proxies report to one Zabbix server
+and all data is collected centrally.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix5-proxy">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix5-proxy-5.0.45</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-proxy5" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/">
+zabbix-proxy6</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-proxy6">
+1.0.9</a>
+</td>
+<td>
+A Zabbix proxy can collect performance and availability data on behalf of the
+Zabbix server. This way, a proxy can take on itself some of the load of
+collecting data and offload the Zabbix server.
+
+Also, using a proxy is the easiest way of implementing centralized and
+distributed monitoring, when all agents and proxies report to one Zabbix server
+and all data is collected centrally.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix6-proxy">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix6-proxy-6.0.36</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-proxy6" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://www.zabbix.com/">
+zabbix-proxy7</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/net-mgmt/pfSense-pkg-zabbix-proxy7">
+1.0.9_1</a>
+</td>
+<td>
+A Zabbix proxy can collect performance and availability data on behalf of the
+Zabbix server. This way, a proxy can take on itself some of the load of
+collecting data and offload the Zabbix server.
+
+Also, using a proxy is the easiest way of implementing centralized and
+distributed monitoring, when all agents and proxies report to one Zabbix server
+and all data is collected centrally.
+
+Zabbix is an enterprise-class open source distributed monitoring solution.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/net-mgmt/zabbix7-proxy">&nbsp;<i class="fa-solid fa-paperclip"></i> zabbix7-proxy-7.0.6</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zabbix-proxy7" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+<tr>
+<td>
+<a title="Visit official website" target="_blank" href="https://zeek.org/">
+zeek</a>
+</td>
+<td>
+<a target="_blank" title="View changelog" href="https://github.com/pfsense/FreeBSD-ports/commits/devel/security/pfSense-pkg-zeek">
+3.0.6_6</a>
+</td>
+<td>
+Zeek (formerly Bro) is a passive, open-source network traffic analyzer.
+It detects specific attacks, including those defined by signatures or events,
+as well as unusual activity.<br><br>Package Dependencies:<br>
+<a target="_blank" href="https://freshports.org/security/zeek">&nbsp;<i class="fa-solid fa-paperclip"></i> zeek-7.0.5</a> 
+
+</td>
+<td>
+<a title="Click to install" href="pkg_mgr_install.php?pkg=pfSense-pkg-zeek" class="btn btn-success btn-sm"><i class="fa-solid fa-plus icon-embed-btn"></i>Install</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+
+events.push(function() {
+
+	// Initial state & toggle icons of collapsed panel
+	$('.panel-heading a[data-toggle="collapse"]').each(function (idx, el) {
+		var body = $(el).parents('.panel').children('.panel-body')
+		var isOpen = body.hasClass('in');
+
+		$(el).children('i').toggleClass('fa-plus-circle', !isOpen);
+		$(el).children('i').toggleClass('fa-minus-circle', isOpen);
+
+		body.on('shown.bs.collapse', function() {
+			$(el).children('i').toggleClass('fa-minus-circle', true);
+			$(el).children('i').toggleClass('fa-plus-circle', false);
+		});
+	});
+
+	// Make these controls plain buttons
+	$("#btnsearch").prop('type', 'button');
+	$("#btnclear").prop('type', 'button');
+
+	// Search for a term in the package name and/or description
+	$("#btnsearch").click(function() {
+		var searchstr = $('#searchstr').val().toLowerCase();
+		var table = $("table tbody");
+		var where = $('#where').val();
+
+		table.find('tr').each(function (i) {
+			var $tds = $(this).find('td'),
+				shortname = $tds.eq(0).text().trim().toLowerCase(),
+				descr = $tds.eq(2).text().trim().toLowerCase();
+
+			regexp = new RegExp(searchstr);
+			if (searchstr.length > 0) {
+				if (!(regexp.test(shortname) && (where != 1)) && !(regexp.test(descr) && (where != 0))) {
+					$(this).hide();
+				} else {
+					$(this).show();
+				}
+			} else {
+				$(this).show();	// A blank search string shows all
+			}
+		});
+	});
+
+	// Clear the search term and unhide all rows (that were hidden during a previous search)
+	$("#btnclear").click(function() {
+		var table = $("table tbody");
+
+		$('#searchstr').val("");
+
+		table.find('tr').each(function (i) {
+			$(this).show();
+		});
+	});
+
+	// Hitting the enter key will do the same as clicking the search button
+	$("#searchstr").on("keyup", function (event) {
+	    if (event.keyCode == 13) {
+	        $("#btnsearch").get(0).click();
+	    }
+	});
+
+	// Retrieve the table formatted package information and display it in the "Packages" panel
+	// (Or display an appropriate error message)
+	var ajaxRequest;
+
+	$.ajax({
+		url: "/pkg_mgr.php",
+		type: "post",
+		data: { ajax: "ajax"},
+		success: function(data) {
+			if (data == "error") {
+				$('#waitmsg').hide();
+				$('#errmsg').show();
+			} else {
+				$('#pkgtbl').html(data);
+				$('#search-panel').show();
+			}
+		},
+		error: function() {
+			$('#waitmsg').hide();
+			$('#errmsg').show();
+		}
+	});
+
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="display: none;" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-left"></i></a>
+				<a target="_blank" href="https://pfsense.org">pfSense</a> is developed and maintained by <a target="_blank" href="https://netgate.com">Netgate. </a> © ESF 2004 - 2026<a target="_blank" href="https://pfsense.org/license"> View license.</a>				<a id="tpr" style="display: none;" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<!-- This use of filemtime() is intended to fool the browser into reloading the file (not using the cached version) if the file is changed -->
+
+	<script src="/vendor/jquery/jquery-3.7.1.min.js?v=1756397406"></script>
+ 	<script src="/vendor/jquery-ui/jquery-ui-1.13.2.min.js?v=1756397406"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js?v=1756397406"></script>
+	<script src="/js/pfSense.js?v=1756397406"></script>
+	<script src="/js/pfSenseHelpers.js?v=1756397406"></script>
+	<script src="/js/polyfills.js?v=1756397406"></script>
+	<script src="/vendor/sortable/sortable.js?v=1756397406"></script>
+
+	<script type="text/javascript" src="/vendor/jquery-treegrid/js/jquery.treegrid.min.js?v=1756397406"></script>
+	<script type="text/javascript" src="/vendor/js-cookie/js.cookie.js?v=1756397406"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+</body></html>

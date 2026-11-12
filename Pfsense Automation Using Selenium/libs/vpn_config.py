@@ -189,7 +189,7 @@ def validate_vpn_configuration(configuration: VpnConfiguration) -> None:
     networks: list[tuple[str, ipaddress._BaseNetwork]] = []
     supported_types = {"openvpn"}
     supported_modes = {"p2p_shared_key"}
-    supported_protocols = {"UDP4", "UDP6", "TCP4", "TCP6", "UDP", "TCP"}
+    supported_protocols = {"UDP4", "UDP6", "TCP4", "TCP6", "UDP", "TCP", "udp4", "udp6", "tcp4", "tcp6", "udp", "tcp"}
 
     for vpn in configuration.vpns:
         if not vpn.enabled:

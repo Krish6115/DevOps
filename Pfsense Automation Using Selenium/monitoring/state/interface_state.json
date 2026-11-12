@@ -1,0 +1,6 @@
+{
+  "WAN": {
+    "interface_name": "WAN",
+    "last_status": "UNKNOWN"
+  }
+}

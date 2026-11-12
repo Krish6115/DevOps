@@ -1,0 +1,1143 @@
+<html lang="en"><head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="apple-touch-icon-precomposed" href="/apple-touch/apple-touch-icon-iphone-60x60-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="60x60" href="/apple-touch/apple-touch-icon-ipad-76x76-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/apple-touch/apple-touch-icon-iphone-retina-120x120-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch/apple-touch-icon-ipad-retina-152x152-precomposed.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/vendor/font-awesome/css/all.min.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/sortable/sortable-theme-bootstrap.css?v=1756397406">
+	<link rel="stylesheet" href="/vendor/jquery-treegrid/css/jquery.treegrid.css?v=1756397406">
+	<link rel="stylesheet" href="/css/pfSense.css?v=1756397406">
+
+	<title>pfsense.localdomain - Services: DHCP Server: LAN: Static Mapping: Edit</title>
+	<script type="text/javascript">
+	//<![CDATA[
+	var events = events || [];
+	//]]>
+	</script>
+<script type="text/javascript">if (top != self) {top.location.href = self.location.href;}</script><script type="text/javascript">var csrfMagicToken = "sid:dae6bdda7855f8becd80760ea3ef4ff8918ace4c,1784014995";var csrfMagicName = "__csrf_magic";</script><script src="/csrf/csrf-magic.js" type="text/javascript"></script></head>
+
+<body id="2">
+<nav id="topmenu" class="navbar navbar-static-top navbar-inverse">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#pf-navbar">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">
+				<svg id="logo" role="img" aria-labelledby="pfsense-logo" x="0px" y="0px" viewBox="0 0 282.8 84.2">
+	<title id="pfsense-logo-svg">pfSense Logo</title>
+	<path class="logo-st0" d="M27.8,57.7c2.9,0,5.4-0.9,7.5-2.6c2.1-1.7,3.6-4,4.4-6.8c0.8-2.8,0.6-5.1-0.5-6.8c-1.1-1.7-3.2-2.6-6.1-2.6 c-2.9,0-5.4,0.9-7.5,2.6c-2.1,1.7-3.5,4-4.3,6.8c-0.8,2.8-0.7,5.1,0.5,6.8C22.8,56.9,24.8,57.7,27.8,57.7"></path>
+	<path class="logo-st0" d="M115.1,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C117.7,48.6,116.5,47.4,115.1,46.6"></path>
+	<path class="logo-st0" d="M156.3,34.1c-1.5-1.7-3.3-3-5.5-3.9c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9 c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9 c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3 c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H161v-3.6c0-3-0.4-5.6-1.2-8C159,37.9,157.8,35.8,156.3,34.1 M134.3,44.1 c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6c2.1,0,3.8,0.7,5.1,2.1 c1.3,1.4,2,3,1.9,5H134.3z"></path>
+	<path class="logo-st0" d="M198.3,33.8c-1-1.6-2.4-2.8-4.2-3.7c-1.8-0.9-4.1-1.3-7-1.3c-1.4,0-2.7,0.2-3.8,0.5c-1.2,0.4-2.2,0.8-3.1,1.4 c-0.9,0.6-1.7,1.2-2.4,1.9c-0.7,0.7-1.2,1.4-1.5,2.1H176v-5.1h-11v37.2h11.5V48.4c0-1.2,0.1-2.4,0.2-3.5c0.2-1.1,0.5-2.1,1-3 c0.5-0.9,1.2-1.6,2.1-2.1c0.9-0.5,2.1-0.8,3.6-0.8c1.5,0,2.6,0.3,3.4,0.9c0.8,0.6,1.4,1.4,1.8,2.4c0.4,1,0.6,2,0.7,3.2 c0.1,1.1,0.1,2.3,0.1,3.3v18.2h11.5V46.4c0-2.5-0.2-4.8-0.5-7C199.9,37.3,199.3,35.4,198.3,33.8"></path>
+	<path class="logo-st0" d="M231.5,46.6c-1.5-0.8-3-1.4-4.7-1.8c-1.7-0.4-3.2-0.7-4.7-1.1c-1.5-0.3-2.7-0.7-3.6-1.1c-0.9-0.4-1.4-1.1-1.4-2 c0-1.1,0.5-1.9,1.4-2.4c0.9-0.5,1.9-0.7,2.8-0.7c2.8,0,5,1,6.7,3.1l7-7c-1.7-1.8-3.9-3.1-6.4-3.8c-2.5-0.7-5-1.1-7.4-1.1 c-1.9,0-3.9,0.2-5.7,0.7c-1.9,0.5-3.6,1.2-5,2.3c-1.5,1-2.6,2.3-3.5,3.9c-0.9,1.6-1.3,3.5-1.3,5.7c0,2.3,0.5,4.2,1.4,5.6 c0.9,1.4,2.1,2.5,3.6,3.3c1.5,0.8,3,1.3,4.7,1.7c1.7,0.4,3.2,0.7,4.7,1.1c1.5,0.3,2.7,0.7,3.6,1.2c0.9,0.5,1.4,1.2,1.4,2.2 c0,1-0.5,1.7-1.6,2.1c-1.1,0.4-2.3,0.6-3.6,0.6c-1.7,0-3.3-0.3-4.6-1c-1.3-0.7-2.5-1.7-3.6-3l-7,7.7c1.8,1.9,4.1,3.2,6.7,3.9 c2.7,0.7,5.3,1.1,7.9,1.1c2,0,4-0.2,6.1-0.6c2-0.4,3.9-1,5.5-2c1.6-0.9,3-2.2,4-3.8c1-1.6,1.6-3.5,1.6-5.9c0-2.3-0.5-4.2-1.4-5.6 C234.1,48.6,232.9,47.4,231.5,46.6"></path>
+	<path class="logo-st0" d="M277.4,51.9v-4.2c-0.1-2.7-0.5-5.2-1.2-7.4c-0.8-2.4-2-4.5-3.5-6.2c-1.5-1.7-3.3-3-5.5-3.9 c-2.2-0.9-4.6-1.4-7.2-1.4c-2.9,0-5.6,0.5-8.1,1.4c-2.5,0.9-4.7,2.2-6.6,3.9c-1.9,1.7-3.3,3.8-4.4,6.2c-1.1,2.4-1.6,5.1-1.6,8 c0,3,0.5,5.6,1.6,8c1.1,2.4,2.5,4.5,4.4,6.2c1.9,1.7,4.1,3,6.6,3.9c2.5,0.9,5.2,1.4,8.1,1.4c3,0,5.9-0.6,8.7-1.9 c2.8-1.3,5.1-3.1,7-5.4l-8-5.9c-1,1.3-2.1,2.4-3.4,3.3c-1.3,0.8-2.9,1.3-4.8,1.3c-2.2,0-4.1-0.7-5.7-2c-1.5-1.3-2.5-3.1-3-5.2H277.4 z M250.7,44.1c0.1-0.9,0.3-1.8,0.7-2.6c0.4-0.8,0.9-1.6,1.6-2.2c0.7-0.6,1.5-1.2,2.5-1.6c1-0.4,2.1-0.6,3.4-0.6 c2.1,0,3.8,0.7,5.1,2.1c1.3,1.4,2,3,1.9,5H250.7z"></path>
+	<path class="logo-st1" d="M52.6,38.9l2.6-9.2h4.6l1.8-6.6c0.6-2,1.3-4,2.2-5.8c0.8-1.8,2-3.4,3.4-4.8c1.4-1.4,3.2-2.5,5.3-3.3 c2.1-0.8,4.8-1.2,7.9-1.2c0.8,0,1.5,0,2.3,0.1c-0.7-2.9-3.3-5-6.3-5.1H11.9c-3.6,0-6.5,3-6.5,6.6V67l10.5-37.3h10.6l-1.4,4.9h0.2 c0.6-0.7,1.4-1.3,2.4-2c1-0.7,2-1.3,3.1-1.9c1.1-0.6,2.3-1,3.6-1.4c1.3-0.4,2.6-0.5,3.9-0.5c2.8,0,5.1,0.5,7.1,1.4 c2,0.9,3.5,2.3,4.7,4c1,1.5,1.6,3.3,1.9,5.4l0.8-0.6H52.6z"></path>
+	<path class="logo-st2" d="M82.1,17.9c-0.5-0.1-1.1-0.2-1.8-0.2c-1.8,0-3.3,0.4-4.5,1.2c-1.1,0.8-2.1,2.4-2.8,4.9l-1.7,5.9h6.5l1.6,5.1 l-4.2,4.1h-6.5l-7.9,28H49.4l7.9-28h-4.4L52,39.5c0,0.2,0.1,0.5,0.1,0.7c0.2,2.3-0.1,4.9-0.9,7.7c-0.7,2.6-1.8,5.1-3.3,7.5 c-1.5,2.4-3.2,4.5-5.1,6.3c-2,1.8-4.2,3.3-6.6,4.4c-2.4,1.1-4.9,1.6-7.6,1.6c-2.4,0-4.5-0.4-6.4-1.1c-1.9-0.7-3.2-2-4-3.8h-0.2 l-5,17.7h63.3c3.6,0,6.6-2.9,6.6-6.6V18.2C82.6,18.1,82.3,18,82.1,17.9"></path>
+	<path class="logo-st0" d="M277.6,68.5h0.8c0.4,0,0.6-0.1,0.7-0.2c0.1-0.1,0.2-0.2,0.2-0.4c0-0.1,0-0.2-0.1-0.3c-0.1-0.1-0.1-0.2-0.3-0.2 c-0.1,0-0.3-0.1-0.6-0.1h-0.7V68.5z M277,70.6v-3.8h1.3c0.5,0,0.8,0,1,0.1c0.2,0.1,0.4,0.2,0.5,0.4c0.1,0.2,0.2,0.4,0.2,0.6 c0,0.3-0.1,0.5-0.3,0.7c-0.2,0.2-0.5,0.3-0.8,0.3c0.1,0.1,0.2,0.1,0.3,0.2c0.2,0.2,0.3,0.4,0.6,0.8l0.5,0.7h-0.8l-0.3-0.6 c-0.3-0.5-0.5-0.8-0.6-0.9c-0.1-0.1-0.3-0.1-0.5-0.1h-0.4v1.6H277z M278.6,65.7c-0.5,0-1,0.1-1.5,0.4c-0.5,0.3-0.8,0.6-1.1,1.1 c-0.3,0.5-0.4,1-0.4,1.5c0,0.5,0.1,1,0.4,1.5c0.3,0.5,0.6,0.8,1.1,1.1c0.5,0.3,1,0.4,1.5,0.4c0.5,0,1-0.1,1.5-0.4 c0.5-0.3,0.8-0.6,1.1-1.1c0.3-0.5,0.4-1,0.4-1.5c0-0.5-0.1-1-0.4-1.5c-0.3-0.5-0.6-0.8-1.1-1.1C279.6,65.8,279.1,65.7,278.6,65.7z M278.6,65.1c0.6,0,1.2,0.2,1.8,0.5c0.6,0.3,1,0.7,1.3,1.3c0.3,0.6,0.5,1.2,0.5,1.8c0,0.6-0.2,1.2-0.5,1.8c-0.3,0.6-0.8,1-1.3,1.3 c-0.6,0.3-1.2,0.5-1.8,0.5c-0.6,0-1.2-0.2-1.8-0.5c-0.6-0.3-1-0.8-1.3-1.3c-0.3-0.6-0.5-1.2-0.5-1.8c0-0.6,0.2-1.2,0.5-1.8 c0.3-0.6,0.8-1,1.3-1.3C277.4,65.2,278,65.1,278.6,65.1z"></path>
+</svg>
+				<span style="color:white;font-size:.5em;text-transform:uppercase;letter-spacing:1px;">Community Edition</span>
+			</a>
+		</div>
+		<div class="collapse navbar-collapse" id="pf-navbar">
+			<ul class="nav navbar-nav">
+							<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						System						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/system_advanced_admin.php" class="navlnk">Advanced</a></li>
+<li><a href="/system_camanager.php" class="navlnk">Certificates</a></li>
+<li><a href="/system.php" class="navlnk">General Setup</a></li>
+<li><a href="/system_hasync.php" class="navlnk">High Availability</a></li>
+<li><a href="/pkg_mgr_installed.php" class="navlnk">Package Manager</a></li>
+<li><a href="/system_register.php" class="navlnk">Register</a></li>
+<li><a href="/system_gateways.php" class="navlnk">Routing</a></li>
+<li><a href="/wizard.php?xml=setup_wizard.xml" class="navlnk">Setup Wizard</a></li>
+<li><a href="/pkg_mgr_install.php?id=firmware" class="navlnk">Update</a></li>
+<li><a href="/system_usermanager.php" class="navlnk">User Manager</a></li>
+<li><a href="/system_usermanager_passwordmg.php" class="navlnk">User Password Manager</a></li>
+<li><a href="/index.php?logout" class="navlnk" usepost="">Logout (admin)</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Interfaces						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/interfaces_assign.php" class="navlnk">Assignments</a></li>
+ <li class="divider"></li><li><a href="/interfaces.php?if=wan" class="navlnk">WAN</a></li>
+<li><a href="/interfaces.php?if=lan" class="navlnk">LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Firewall						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/firewall_aliases.php" class="navlnk">Aliases</a></li>
+<li><a href="/firewall_nat.php" class="navlnk">NAT</a></li>
+<li><a href="/firewall_rules.php" class="navlnk">Rules</a></li>
+<li><a href="/firewall_schedule.php" class="navlnk">Schedules</a></li>
+<li><a href="/firewall_shaper.php" class="navlnk">Traffic Shaper</a></li>
+<li><a href="/firewall_virtual_ip.php" class="navlnk">Virtual IPs</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Services						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/services_acb_settings.php" class="navlnk">Auto Config Backup</a></li>
+<li><a href="/services_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/services_dhcp_relay.php" class="navlnk">DHCP Relay</a></li>
+<li><a href="/services_dhcp_settings.php" class="navlnk">DHCP Server</a></li>
+<li><a href="/services_dhcpv6_relay.php" class="navlnk">DHCPv6 Relay</a></li>
+<li><a href="/services_dhcpv6_settings.php" class="navlnk">DHCPv6 Server</a></li>
+<li><a href="/services_dnsmasq.php" class="navlnk">DNS Forwarder</a></li>
+<li><a href="/services_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/services_dyndns.php" class="navlnk">Dynamic DNS</a></li>
+<li><a href="/services_igmpproxy.php" class="navlnk">IGMP Proxy</a></li>
+<li><a href="/services_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/services_pppoe.php" class="navlnk">PPPoE Server</a></li>
+<li><a href="/services_radvd.php" class="navlnk">Router Advertisement</a></li>
+<li><a href="/services_snmp.php" class="navlnk">SNMP</a></li>
+<li><a href="/pkg_edit.php?xml=miniupnpd.xml" class="navlnk">UPnP IGD &amp; PCP</a></li>
+<li><a href="/services_wol.php" class="navlnk">Wake-on-LAN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						VPN						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/vpn_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/vpn_l2tp.php" class="navlnk">L2TP</a></li>
+<li><a href="/vpn_openvpn_server.php" class="navlnk">OpenVPN</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Status						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/status_captiveportal.php" class="navlnk">Captive Portal</a></li>
+<li><a href="/status_carp.php" class="navlnk">CARP (failover)</a></li>
+<li><a href="/index.php" class="navlnk">Dashboard</a></li>
+<li><a href="/status_dhcp_leases.php" class="navlnk">DHCP Leases</a></li>
+<li><a href="/status_dhcpv6_leases.php" class="navlnk">DHCPv6 Leases</a></li>
+<li><a href="/status_unbound.php" class="navlnk">DNS Resolver</a></li>
+<li><a href="/status_filter_reload.php?user=true" class="navlnk">Filter Reload</a></li>
+<li><a href="/status_gateways.php" class="navlnk">Gateways</a></li>
+<li><a href="/status_interfaces.php" class="navlnk">Interfaces</a></li>
+<li><a href="/status_ipsec.php" class="navlnk">IPsec</a></li>
+<li><a href="/status_monitoring.php" class="navlnk">Monitoring</a></li>
+<li><a href="/status_ntpd.php" class="navlnk">NTP</a></li>
+<li><a href="/status_openvpn.php" class="navlnk">OpenVPN</a></li>
+<li><a href="/status_queues.php" class="navlnk">Queues</a></li>
+<li><a href="/status_services.php" class="navlnk">Services</a></li>
+<li><a href="/status_logs.php" class="navlnk">System Logs</a></li>
+<li><a href="/status_graph.php" class="navlnk">Traffic Graph</a></li>
+<li><a href="/status_upnp.php" class="navlnk">UPnP IGD &amp; PCP</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Diagnostics						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/diag_arp.php" class="navlnk">ARP Table</a></li>
+<li><a href="/diag_authentication.php" class="navlnk">Authentication</a></li>
+<li><a href="/diag_backup.php" class="navlnk">Backup &amp; Restore</a></li>
+<li><a href="/diag_command.php" class="navlnk">Command Prompt</a></li>
+<li><a href="/diag_dns.php" class="navlnk">DNS Lookup</a></li>
+<li><a href="/diag_edit.php" class="navlnk">Edit File</a></li>
+<li><a href="/diag_defaults.php" class="navlnk">Factory Defaults</a></li>
+<li><a href="/diag_halt.php" class="navlnk">Halt System</a></li>
+<li><a href="/diag_limiter_info.php" class="navlnk">Limiter Info</a></li>
+<li><a href="/diag_ndp.php" class="navlnk">NDP Table</a></li>
+<li><a href="/diag_packet_capture.php" class="navlnk">Packet Capture</a></li>
+<li><a href="/diag_pf_info.php" class="navlnk">pfInfo</a></li>
+<li><a href="/diag_pftop.php" class="navlnk">pfTop</a></li>
+<li><a href="/diag_ping.php" class="navlnk">Ping</a></li>
+<li><a href="/diag_reboot.php" class="navlnk">Reboot</a></li>
+<li><a href="/diag_routes.php" class="navlnk">Routes</a></li>
+<li><a href="/diag_smart.php" class="navlnk">S.M.A.R.T. Status</a></li>
+<li><a href="/diag_sockets.php" class="navlnk">Sockets</a></li>
+<li><a href="/diag_dump_states.php" class="navlnk">States</a></li>
+<li><a href="/diag_states_summary.php" class="navlnk">States Summary</a></li>
+<li><a href="/diag_system_activity.php" class="navlnk">System Activity</a></li>
+<li><a href="/diag_tables.php" class="navlnk">Tables</a></li>
+<li><a href="/diag_testport.php" class="navlnk">Test Port</a></li>
+<li><a href="/diag_traceroute.php" class="navlnk">Traceroute</a></li>
+</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+						Help						<span class="caret"></span>
+					</a>
+					<ul class="dropdown-menu" role="menu"><li><a href="/help.php?page=services_dhcp_edit.php" target="_blank" class="navlnk">About this Page</a></li>
+<li><a href="https://redirects.netgate.com/issues" target="_blank" class="navlnk">Bug Database</a></li>
+<li><a href="https://redirects.netgate.com/docs" target="_blank" class="navlnk">Documentation</a></li>
+<li><a href="https://redirects.netgate.com/fbsdhandbook" target="_blank" class="navlnk">FreeBSD Handbook</a></li>
+<li><a href="https://redirects.netgate.com/support" target="_blank" class="navlnk">Paid Support</a></li>
+<li><a href="https://redirects.netgate.com/book" target="_blank" class="navlnk">pfSense Book</a></li>
+<li><a href="https://redirects.netgate.com/upgrade" target="_blank" class="navlnk">Upgrade to pfSense Plus</a></li>
+<li><a href="https://redirects.netgate.com/forum" target="_blank" class="navlnk">User Forum</a></li>
+<li><a href="https://redirects.netgate.com/survey_1" target="_blank" class="navlnk">User survey</a></li>
+</ul>
+				</li>
+
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+									<li class="dropdown">
+						<a href="/index.php?logout" usepost="">
+							<i class="fa-solid fa-right-from-bracket" title="Logout (admin@pfsense.localdomain)"></i>
+						</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container static">
+
+<div class="alert alert-danger"><strong>WARNING:</strong><br> The password for this account is insecure. Password is currently set to the default value (pfsense).<br> <a href="/system_usermanager_passwordmg.php">Change the password as soon as possible.</a></div>
+	<header class="header">
+
+<ol class="breadcrumb"><li>Services</li><li><a href="/services_dhcp.php">DHCP Server</a></li><li><a href="/services_dhcp.php?if=lan">LAN</a></li><li><a href="/services_dhcp_edit.php?if=lan">Static Mapping</a></li><li><a href="/services_dhcp_edit.php?if=lan">Edit</a></li></ol>		<ul class="context-links">
+
+	
+	
+	
+	
+	
+	
+<li><a href="#" id="restartservice-dhcpd"><i class="fa-solid fa-arrow-rotate-right" title="Restart Service"></i></a>
+<a href="#" id="stopservice-dhcpd"><i class="fa-regular fa-circle-stop" title="Stop Service"></i></a></li><li><a href="services_dhcp.php" title="Related settings"><i class="fa-solid fa-sliders"></i></a></li><li><a href="status_dhcp_leases.php" title="Related status"><i class="fa-regular fa-chart-bar"></i></a></li><li><a href="status_logs.php?logfile=dhcpd" title="Related log entries"><i class="fa-regular fa-rectangle-list"></i></a></li>			<li>
+			<a href="/help.php?page=services_dhcp_edit.php" target="_blank" title="Help for items on this page">
+				<i class="fa-solid fa-question-circle"></i>
+			</a>
+		</li>
+			</ul>
+	</header>
+<div class="alert alert-warning clearfix" role="alert"><div class="pull-left">ISC DHCP has reached end-of-life and will be removed in a future version of pfSense. Visit <a href="system_advanced_network.php">System &gt; Advanced &gt; Networking</a> to switch DHCP backend.</div></div>	<form class="form-horizontal" method="post" action="/services_dhcp_edit.php?if=lan"><input type="hidden" name="__csrf_magic" value="sid:dae6bdda7855f8becd80760ea3ef4ff8918ace4c,1784014995">
+			<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Static DHCP Mapping</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>DHCP Backend</span>
+		</label>
+			<div class="col-sm-10">
+		
+		ISC DHCP
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>MAC Address</span>
+		</label>
+			<div class="col-sm-5">
+		
+		<input class="form-control autotrim" name="mac" id="mac" type="text" placeholder="xx:xx:xx:xx:xx:xx">
+		
+
+		
+	</div>	<div class="col-sm-5">
+		
+		<button class="btn btn-success btn-sm" type="button" value="Copy My MAC" name="btnmymac" id="btnmymac"><i class="fa-regular fa-clone icon-embed-btn"> </i>Copy My MAC</button>
+		
+
+		
+	</div>
+			<div class="col-sm-10 col-sm-offset-2">
+		<span class="help-block">
+			MAC address of the client to match (6 hex octets separated by colons).
+		</span>
+	</div>
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Client Identifier</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="cid" id="cid" type="text">
+		
+
+		<span class="help-block">An optional identifier to match based on the value sent by the client (RFC 2132).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>IP Address</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="ipaddr" id="ipaddr" title="An IPv4 address like 1.2.3.4" type="text">
+		
+
+		<span class="help-block">IPv4 address to assign this client.<br><br>Address must be outside of any defined pools. If no IPv4 address is given, one will be dynamically allocated from a pool.<br>The same IP address may be assigned to multiple mappings.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Static ARP Entry</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="arp_table_static_entry" id="arp_table_static_entry" type="checkbox" value="yes"> Create a static ARP table entry for this MAC &amp; IP Address pair.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Hostname</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="hostname" id="hostname" type="text">
+		
+
+		<span class="help-block">Name of the client host without the domain part.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Description</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="descr" id="descr" type="text">
+		
+
+		<span class="help-block">A description for administrative reference (not parsed).</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Early DNS Registration</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="earlydnsregpolicy" id="earlydnsregpolicy">
+		<option value="default">Track subnet</option><option value="enable">Enable</option><option value="disable">Disable</option>
+	</select>
+		
+
+		<span class="help-block">Optionally overides the subnet early DNS registration policy to force a specific policy.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Server Options</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>WINS Servers</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="wins1" id="wins1" title="An IPv4 address like 1.2.3.4" type="text" placeholder="WINS Server 1">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="wins2" id="wins2" title="An IPv4 address like 1.2.3.4" type="text" placeholder="WINS Server 2">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>DNS Servers</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="dns1" id="dns1" title="An IPv4 address like 1.2.3.4" type="text" placeholder="192.168.1.1">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="dns2" id="dns2" title="An IPv4 address like 1.2.3.4" type="text" placeholder="DNS Server 2">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="dns3" id="dns3" title="An IPv4 address like 1.2.3.4" type="text" placeholder="DNS Server 3">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="dns4" id="dns4" title="An IPv4 address like 1.2.3.4" type="text" placeholder="DNS Server 4">
+		
+
+		<span class="help-block">Leave blank to use the system default DNS servers: The IP address of this firewall interface if DNS Resolver or Forwarder is enabled, otherwise the servers configured in General settings or those obtained dynamically.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h2 class="panel-title">Other DHCP Options</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Gateway</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="gateway" id="gateway" type="text" placeholder="192.168.1.1">
+		
+
+		<span class="help-block">The default is to use the IP address of this firewall interface as the gateway. Specify an alternate gateway here if this is not the correct gateway for the network.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Domain Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="domain" id="domain" type="text" placeholder="localdomain">
+		
+
+		<span class="help-block">The default is to use the domain name of this firewall as the default domain name provided by DHCP. An alternate domain name may be specified here.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Domain Search List</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="domainsearchlist" id="domainsearchlist" type="text" placeholder="example.com;sub.example.com">
+		
+
+		<span class="help-block">The DHCP server can optionally provide a domain search list. Use the semicolon character as separator.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Default Lease Time</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="deftime" id="deftime" type="text">
+		
+
+		<span class="help-block">Used for clients that do not ask for a specific expiration time. The default is 7200 seconds.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Maximum Lease Time</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="maxtime" id="maxtime" type="text">
+		
+
+		<span class="help-block">This is the maximum lease time for clients that ask for a specific expiration time. The default is 86400 seconds.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Dynamic DNS</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvdns" id="btnadvdns"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>DHCP Registration</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="ddnsupdate" id="ddnsupdate" type="checkbox" value="yes"> Enable registration of DHCP client names in DNS.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>DDNS Hostname</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="ddnsforcehostname" id="ddnsforcehostname" type="checkbox" value="yes"> Make dynamic DNS registered hostname the same as Hostname above.</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>DDNS Domain</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ddnsdomain" id="ddnsdomain" type="text">
+		
+
+		<span class="help-block">Leave blank to disable dynamic DNS registration. Enter the dynamic DNS domain which will be used to register client names in the DNS server. Only the first defined set of option for each domain will be honored if it is used for multiple interfaces/entries.</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Primary DDNS Address</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ddnsdomainprimary" id="ddnsdomainprimary" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1" type="text">
+		
+
+		<span class="help-block">Primary domain name server IP address for the dynamic domain name.</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Secondary DDNS Address</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ddnsdomainsecondary" id="ddnsdomainsecondary" title="An IPv4 address like 1.2.3.4 or an IPv6 address like 1:2a:3b:ffff::1" type="text">
+		
+
+		<span class="help-block">Secondary domain name server IP address for the dynamic domain name.</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>DDNS Domain Key Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ddnsdomainkeyname" id="ddnsdomainkeyname" type="text">
+		
+
+		<span class="help-block">Enter the dynamic DNS domain key name which will be used to register client names in the DNS server.</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Key Algorithm</span>
+		</label>
+			<div class="col-sm-10">
+		
+			<select class="form-control" name="ddnsdomainkeyalgorithm" id="ddnsdomainkeyalgorithm">
+		<option value="hmac-md5">HMAC-MD5 (legacy default)</option><option value="hmac-sha1">HMAC-SHA1</option><option value="hmac-sha224">HMAC-SHA224</option><option value="hmac-sha256">HMAC-SHA256 (current bind9 default)</option><option value="hmac-sha384">HMAC-SHA384</option><option value="hmac-sha512">HMAC-SHA512 (most secure)</option>
+	</select>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>DDNS Domain Key Secret</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ddnsdomainkey" id="ddnsdomainkey" type="text">
+		
+
+		<span class="help-block">Enter the dynamic DNS domain key secret which will be used to register client names in the DNS server.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>NTP</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvntp" id="btnadvntp"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>NTP Server 1</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="ntp1" id="ntp1" title="An IPv4 address like 1.2.3.4 or a host name like myhost.example.com" type="text" placeholder="NTP Server 1">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>NTP Server 2</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="ntp2" id="ntp2" title="An IPv4 address like 1.2.3.4 or a host name like myhost.example.com" type="text" placeholder="NTP Server 2">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>NTP Server 3</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="ntp3" id="ntp3" title="An IPv4 address like 1.2.3.4 or a host name like myhost.example.com" type="text" placeholder="NTP Server 3">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>NTP Server 4</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="ntp4" id="ntp4" title="An IPv4 address like 1.2.3.4 or a host name like myhost.example.com" type="text" placeholder="NTP Server 4">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>TFTP</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvtftp" id="btnadvtftp"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>TFTP Server</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control autotrim" name="tftp" id="tftp" type="text" placeholder="TFTP Server">
+		
+
+		<span class="help-block">Leave blank to disable. Enter a full hostname or IP for the TFTP server.</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>LDAP</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvldap" id="btnadvldap"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>LDAP Server URI</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="ldap" id="ldap" type="text" placeholder="LDAP Server URI (e.g. ldap://ldap.example.com/dc=example,dc=com)">
+		
+
+		<span class="help-block">Leave blank to disable. Enter a full URI for the LDAP server in the form ldap://ldap.example.com/dc=example,dc=com</span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Network Booting</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvnwkboot" id="btnadvnwkboot"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Enable</span>
+		</label>
+			<div class="checkbox col-sm-10">
+		
+		<label class="chkboxlbl"><input name="netboot" id="netboot" type="checkbox" value="yes"> Enable Network Booting</label>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Next Server</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="nextserver" id="nextserver" title="An IPv4 address like 1.2.3.4" type="text">
+		
+
+		<span class="help-block">Enter the IP address of the next server</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Default BIOS File Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filename" id="filename" type="text">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>UEFI 32 bit File Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filename32" id="filename32" type="text">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>UEFI 64 bit File Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filename64" id="filename64" type="text">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>ARM 32 bit File Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filename32arm" id="filename32arm" type="text">
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>ARM 64 bit File Name</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="filename64arm" id="filename64arm" type="text">
+		
+
+		<span class="help-block">Both a filename and a boot server must be configured for this to work! All five filenames and a configured boot server are necessary for UEFI &amp; ARM to work!</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>UEFI HTTPBoot URL</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="uefihttpboot" id="uefihttpboot" type="text">
+		
+
+		<span class="help-block">string-format: http://(servername)/(firmwarepath)</span>
+	</div>
+		
+	</div>	<div class="form-group hidden">
+		<label class="col-sm-2 control-label">
+			<span>Root Path</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<input class="form-control" name="rootpath" id="rootpath" type="text">
+		
+
+		<span class="help-block">string-format: iscsi:(servername):(protocol):(port):(LUN):targetname </span>
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			<span>Custom DHCP Options</span>
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-info btn-sm" type="button" value="Display Advanced" name="btnadvopts" id="btnadvopts"><i class="fa-solid fa-cog icon-embed-btn"> </i>Display Advanced</button>
+		
+
+		
+	</div>
+		
+	</div>
+		</div>
+	</div>	<div class="panel panel-default adnlopts" style="display: none;">
+		<div class="panel-heading">
+			<h2 class="panel-title">Custom DHCP Options</h2>
+		</div>
+		<div class="panel-body">
+				<div class="form-group repeatable">
+		<label class="col-sm-2 control-label">
+			<span>Custom Option</span>
+		</label>
+			<div class="col-sm-2">
+		
+		<input class="form-control" name="number0" id="number0" type="number" value="" min="1" max="254" step="1">
+		
+
+		<span class="help-block">Number</span>
+	</div>	<div class="col-sm-3">
+		
+			<select class="form-control" name="itemtype0" id="itemtype0">
+		<option value="text" selected="">Text</option><option value="string">String</option><option value="boolean">Boolean</option><option value="unsigned integer 8">Unsigned 8-bit integer</option><option value="unsigned integer 16">Unsigned 16-bit integer</option><option value="unsigned integer 32">Unsigned 32-bit integer</option><option value="signed integer 8">Signed 8-bit integer</option><option value="signed integer 16">Signed 16-bit integer</option><option value="signed integer 32">Signed 32-bit integer</option><option value="ip-address">IP address or host</option>
+	</select>
+		
+
+		<span class="help-block">Type</span>
+	</div>	<div class="col-sm-2">
+		
+		<input class="form-control" name="value0" id="value0" type="text" value="">
+		
+
+		<span class="help-block">Value</span>
+	</div>	<div class="col-sm-2">
+		
+		<button class="btn btn-sm btn-warning" type="button" value="Delete" name="deleterow0" id="deleterow0" style="display: none;"><i class="fa-solid fa-trash-can icon-embed-btn"> </i>Delete</button>
+		
+
+		
+	</div>
+		
+	</div>	<div class="form-group">
+		<label class="col-sm-2 control-label">
+			
+		</label>
+			<div class="col-sm-10">
+		
+		<button class="btn btn-success" type="button" value="Add Custom Option" name="addrow" id="addrow"><i class="fa-solid fa-plus icon-embed-btn"> </i>Add Custom Option</button>
+		
+
+		<span class="help-block">Enter the DHCP option number, type and the value for each item to include in the DHCP lease information.</span>
+	</div>
+		
+	</div>
+		</div>
+	</div><div class="col-sm-10 col-sm-offset-2"><button class="btn btn-primary" type="submit" value="Save" name="save" id="save"><i class="fa-solid fa-save icon-embed-btn"> </i>Save</button></div>
+	</form>
+<script type="text/javascript">
+//<![CDATA[
+events.push(function() {
+
+	// Show advanced DNS options ======================================================================================
+	var showadvdns = false;
+
+	function show_advdns(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvdns = false;
+		} else {
+			// It was a click, swap the state.
+			showadvdns = !showadvdns;
+		}
+
+		hideCheckbox('ddnsupdate', !showadvdns);
+		hideCheckbox('ddnsforcehostname', !showadvdns);
+		hideInput('ddnsdomain', !showadvdns);
+		hideInput('ddnsdomainprimary', !showadvdns);
+		hideInput('ddnsdomainsecondary', !showadvdns);
+		hideInput('ddnsdomainkeyname', !showadvdns);
+		hideInput('ddnsdomainkey', !showadvdns);
+		hideInput('ddnsdomainkeyalgorithm', !showadvdns);
+
+		if (showadvdns) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvdns').children();
+		$('#btnadvdns').text(text).prepend(children);
+	}
+
+	$('#btnadvdns').click(function(event) {
+		show_advdns();
+	});
+
+	// Show advanced NTP options ======================================================================================
+	var showadvntp = false;
+
+	function show_advntp(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvntp = false;
+		} else {
+			// It was a click, swap the state.
+			showadvntp = !showadvntp;
+		}
+
+		hideInput('ntp1', !showadvntp);
+		hideInput('ntp2', !showadvntp);
+		hideInput('ntp3', !showadvntp);
+		hideInput('ntp4', !showadvntp);
+
+		if (showadvntp) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvntp').children();
+		$('#btnadvntp').text(text).prepend(children);
+	}
+
+	$('#btnadvntp').click(function(event) {
+		show_advntp();
+	});
+
+	// Show advanced TFTP options ======================================================================================
+	var showadvtftp = false;
+
+	function show_advtftp(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvtftp = false;
+		} else {
+			// It was a click, swap the state.
+			showadvtftp = !showadvtftp;
+		}
+
+		hideInput('tftp', !showadvtftp);
+
+		if (showadvtftp) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvtftp').children();
+		$('#btnadvtftp').text(text).prepend(children);
+	}
+
+	$('#btnadvtftp').click(function(event) {
+		show_advtftp();
+	});
+
+	// Show advanced LDAP options ======================================================================================
+	var showadvldap = false;
+
+	function show_advldap(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvldap = false;
+		} else {
+			// It was a click, swap the state.
+			showadvldap = !showadvldap;
+		}
+
+		hideInput('ldap', !showadvldap);
+
+		if (showadvldap) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvldap').children();
+		$('#btnadvldap').text(text).prepend(children);
+	}
+
+	$('#btnadvldap').click(function(event) {
+		show_advldap();
+	});
+
+	// Show advanced additional opts options ===========================================================================
+	var showadvopts = false;
+
+	function show_advopts(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvopts = false;
+		} else {
+			// It was a click, swap the state.
+			showadvopts = !showadvopts;
+		}
+
+		hideClass('adnlopts', !showadvopts);
+
+		if (showadvopts) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvopts').children();
+		$('#btnadvopts').text(text).prepend(children);
+	}
+
+	$('#btnadvopts').click(function(event) {
+		show_advopts();
+	});
+
+	// Show advanced Network Booting options ===========================================================================
+	var showadvnwkboot = false;
+
+	function show_advnwkboot(ispageload) {
+		var text;
+		// On page load decide the initial state based on the data.
+		if (ispageload) {
+			showadvnwkboot = false;
+		} else {
+			// It was a click, swap the state.
+			showadvnwkboot = !showadvnwkboot;
+		}
+
+		hideCheckbox('netboot', !showadvnwkboot);
+		hideInput('nextserver', !showadvnwkboot);
+		hideInput('filename', !showadvnwkboot);
+		hideInput('filename32', !showadvnwkboot);
+		hideInput('filename64', !showadvnwkboot);
+		hideInput('filename32arm', !showadvnwkboot);
+		hideInput('filename64arm', !showadvnwkboot);
+		hideInput('uefihttpboot', !showadvnwkboot);
+		hideInput('rootpath', !showadvnwkboot);
+
+		if (showadvnwkboot) {
+			text = "Hide Advanced";
+		} else {
+			text = "Display Advanced";
+		}
+		var children = $('#btnadvnwkboot').children();
+		$('#btnadvnwkboot').text(text).prepend(children);	
+	}
+
+	$('#btnadvnwkboot').click(function(event) {
+		show_advnwkboot();
+	});
+
+	// On click, copy the hidden 'mymac' text to the 'mac' input
+	$("#btnmymac").click(function() {
+		$('#mac').val('bc:24:11:d8:68:b3');
+	});
+
+	// On initial load
+	show_advdns(true);
+	show_advntp(true);
+	show_advtftp(true);
+	show_advldap(true);
+	show_advopts(true);
+	show_advnwkboot(true);
+
+	// Suppress "Delete row" button if there are fewer than two rows
+	checkLastRow();
+
+});
+//]]>
+</script>
+
+	</div>
+	<footer class="footer">
+		<div class="container">
+			<p class="text-muted">
+				<a id="tpl" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-left"></i></a>
+				<a target="_blank" href="https://pfsense.org">pfSense</a> is developed and maintained by <a target="_blank" href="https://netgate.com">Netgate. </a> © ESF 2004 - 2026<a target="_blank" href="https://pfsense.org/license"> View license.</a>				<a id="tpr" style="" href="#" title="Top of page"><i class="fa-regular fa-square-caret-up pull-right"></i></a>
+			</p>
+		</div>
+	</footer>
+
+	<!-- This use of filemtime() is intended to fool the browser into reloading the file (not using the cached version) if the file is changed -->
+
+	<script src="/vendor/jquery/jquery-3.7.1.min.js?v=1756397406"></script>
+ 	<script src="/vendor/jquery-ui/jquery-ui-1.13.2.min.js?v=1756397406"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.min.js?v=1756397406"></script>
+	<script src="/js/pfSense.js?v=1756397406"></script>
+	<script src="/js/pfSenseHelpers.js?v=1756397406"></script>
+	<script src="/js/polyfills.js?v=1756397406"></script>
+	<script src="/vendor/sortable/sortable.js?v=1756397406"></script>
+
+	<script type="text/javascript" src="/vendor/jquery-treegrid/js/jquery.treegrid.min.js?v=1756397406"></script>
+	<script type="text/javascript" src="/vendor/js-cookie/js.cookie.js?v=1756397406"></script>
+
+	<script type="text/javascript">
+	//<![CDATA[
+		// Un-hide the "Top of page" icons if the page is larger than the window
+		if ($(document).height() > $(window).height()) {
+		    $('[id^=tp]').show();
+		}
+	//]]>
+	</script>
+<script type="text/javascript">CsrfMagic.end();</script>
+
+</body></html>
