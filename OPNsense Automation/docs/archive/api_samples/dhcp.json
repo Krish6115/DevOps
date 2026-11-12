@@ -1,0 +1,364 @@
+{
+  "dhcp_kea": {
+    "data": {
+      "dhcpv4": {
+        "general": {
+          "compatibility": {
+            "exclude-first-last-24": {
+              "selected": 0,
+              "value": "exclude-first-last-24"
+            },
+            "ignore-dhcp-server-identifier": {
+              "selected": 0,
+              "value": "ignore-dhcp-server-identifier"
+            },
+            "ignore-rai-link-selection": {
+              "selected": 0,
+              "value": "ignore-rai-link-selection"
+            },
+            "lenient-option-parsing": {
+              "selected": 0,
+              "value": "lenient-option-parsing"
+            }
+          },
+          "decline_probation_period": "",
+          "dhcp_socket_type": {
+            "raw": {
+              "selected": 1,
+              "value": "raw"
+            },
+            "udp": {
+              "selected": 0,
+              "value": "udp"
+            }
+          },
+          "enabled": "0",
+          "fwrules": "1",
+          "interfaces": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "manual_config": "0",
+          "service_sockets_max_retries": "",
+          "service_sockets_retry_wait_time": "",
+          "valid_lifetime": "4000"
+        },
+        "ha": {
+          "%this_server_name": "OPNsense",
+          "enabled": "0",
+          "max_unacked_clients": "2",
+          "this_server_name": ""
+        },
+        "lexpire": {
+          "flush_reclaimed_timer_wait_time": "",
+          "hold_reclaimed_time": "",
+          "max_reclaim_leases": "",
+          "max_reclaim_time": "",
+          "reclaim_timer_wait_time": "",
+          "unwarned_reclaim_cycles": ""
+        }
+      }
+    },
+    "endpoint": "/api/kea/dhcpv4/get"
+  },
+  "dnsmasq": {
+    "data": {
+      "dnsmasq": {
+        "add_mac": {
+          "": {
+            "selected": 1,
+            "value": "None"
+          },
+          "base64": {
+            "selected": 0,
+            "value": "base64"
+          },
+          "standard": {
+            "selected": 0,
+            "value": "standard"
+          },
+          "text": {
+            "selected": 0,
+            "value": "text"
+          }
+        },
+        "add_subnet": "0",
+        "cache_size": "",
+        "dhcp": {
+          "%domain": "internal",
+          "authoritative": "0",
+          "default_fw_rules": "1",
+          "domain": "",
+          "enable_ra": "1",
+          "fqdn": "1",
+          "host_ping": "1",
+          "lease_max": "",
+          "local": "1",
+          "log_dhcp": "0",
+          "log_quiet": "0",
+          "no_interface": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "nosync": "0",
+          "reply_delay": ""
+        },
+        "dhcp_boot": [],
+        "dhcp_options": [],
+        "dhcp_ranges": {
+          "2ef8dfc9-a1a1-43c1-a754-b217335906d6": {
+            "constructor": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              },
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "description": "",
+            "domain": "",
+            "domain_type": {
+              "interface": {
+                "selected": 0,
+                "value": "Interface"
+              },
+              "range": {
+                "selected": 1,
+                "value": "Range"
+              }
+            },
+            "end_addr": "::2000",
+            "interface": {
+              "": {
+                "selected": 0,
+                "value": "Any"
+              },
+              "lan": {
+                "selected": 1,
+                "value": "LAN"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "lease_time": "",
+            "mode": {
+              "static": {
+                "selected": 0,
+                "value": "static"
+              }
+            },
+            "nosync": "0",
+            "prefix_len": "",
+            "ra_interval": "",
+            "ra_mode": {
+              "off-link": {
+                "selected": 0,
+                "value": "off-link"
+              },
+              "ra-advrouter": {
+                "selected": 0,
+                "value": "ra-advrouter"
+              },
+              "ra-names": {
+                "selected": 0,
+                "value": "ra-names"
+              },
+              "ra-only": {
+                "selected": 0,
+                "value": "ra-only"
+              },
+              "ra-stateless": {
+                "selected": 0,
+                "value": "ra-stateless"
+              },
+              "slaac": {
+                "selected": 1,
+                "value": "slaac"
+              }
+            },
+            "ra_mtu": "",
+            "ra_priority": {
+              "": {
+                "selected": 1,
+                "value": "Normal"
+              },
+              "high": {
+                "selected": 0,
+                "value": "High"
+              },
+              "low": {
+                "selected": 0,
+                "value": "Low"
+              }
+            },
+            "ra_router_lifetime": "",
+            "set_tag": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              }
+            },
+            "start_addr": "::1000",
+            "subnet_mask": ""
+          },
+          "d5b717aa-6f8b-403f-b434-31b0213bf7a5": {
+            "constructor": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              },
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "description": "",
+            "domain": "",
+            "domain_type": {
+              "interface": {
+                "selected": 0,
+                "value": "Interface"
+              },
+              "range": {
+                "selected": 1,
+                "value": "Range"
+              }
+            },
+            "end_addr": "192.168.1.245",
+            "interface": {
+              "": {
+                "selected": 0,
+                "value": "Any"
+              },
+              "lan": {
+                "selected": 1,
+                "value": "LAN"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "lease_time": "",
+            "mode": {
+              "static": {
+                "selected": 0,
+                "value": "static"
+              }
+            },
+            "nosync": "0",
+            "prefix_len": "",
+            "ra_interval": "",
+            "ra_mode": {
+              "off-link": {
+                "selected": 0,
+                "value": "off-link"
+              },
+              "ra-advrouter": {
+                "selected": 0,
+                "value": "ra-advrouter"
+              },
+              "ra-names": {
+                "selected": 0,
+                "value": "ra-names"
+              },
+              "ra-only": {
+                "selected": 0,
+                "value": "ra-only"
+              },
+              "ra-stateless": {
+                "selected": 0,
+                "value": "ra-stateless"
+              },
+              "slaac": {
+                "selected": 0,
+                "value": "slaac"
+              }
+            },
+            "ra_mtu": "",
+            "ra_priority": {
+              "": {
+                "selected": 1,
+                "value": "Normal"
+              },
+              "high": {
+                "selected": 0,
+                "value": "High"
+              },
+              "low": {
+                "selected": 0,
+                "value": "Low"
+              }
+            },
+            "ra_router_lifetime": "",
+            "set_tag": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              }
+            },
+            "start_addr": "192.168.1.41",
+            "subnet_mask": ""
+          }
+        },
+        "dhcp_tags": [],
+        "dhcpfirst": "0",
+        "dns_forward_max": "",
+        "dns_port": "53053",
+        "dnssec": "0",
+        "domain_needed": "0",
+        "domainoverrides": [],
+        "enable": "1",
+        "hosts": [],
+        "interface": {
+          "lan": {
+            "selected": 1,
+            "value": "LAN"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "local_ttl": "",
+        "log_queries": "0",
+        "no_hosts": "0",
+        "no_ident": "1",
+        "no_private_reverse": "0",
+        "no_resolv": "0",
+        "port": "53053",
+        "regdhcp": "0",
+        "regdhcpdomain": "",
+        "regdhcpstatic": "0",
+        "strict_order": "0",
+        "strictbind": "0",
+        "strip_subnet": "0"
+      }
+    },
+    "endpoint": "/api/dnsmasq/settings/get"
+  }
+}

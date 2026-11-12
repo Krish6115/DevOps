@@ -1,0 +1,19 @@
+{
+  "current": 1,
+  "rowCount": 1,
+  "rows": [
+    {
+      "%member": "root",
+      "%priv": "All pages",
+      "description": "System Administrators",
+      "gid": "1999",
+      "member": "0",
+      "name": "admins",
+      "priv": "page-all",
+      "scope": "system",
+      "source_networks": "",
+      "uuid": "b59f87f0-486f-43fd-a374-55b4b7f344d1"
+    }
+  ],
+  "total": 1
+}

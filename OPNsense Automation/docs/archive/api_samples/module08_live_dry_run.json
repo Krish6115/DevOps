@@ -1,0 +1,89 @@
+{
+  "changed": false,
+  "details": {
+    "plan": {
+      "api_paths": {
+        "add": "/api/unbound/settings/addHostOverride",
+        "delete": "/api/unbound/settings/delHostOverride/{uuid}",
+        "get_template": "/api/unbound/settings/getHostOverride",
+        "reconfigure": "/api/unbound/service/reconfigure",
+        "search": "/api/unbound/settings/searchHostOverride",
+        "set": "/api/unbound/settings/setHostOverride/{uuid}"
+      },
+      "conflicts": [],
+      "current_count": 0,
+      "desired_count": 3,
+      "diff": [
+        {
+          "decision": "CREATE",
+          "desired_server": "192.168.200.25",
+          "identity": "office.example.com",
+          "payload": {
+            "host": {
+              "addptr": "1",
+              "aliases": "",
+              "description": "",
+              "domain": "example.com",
+              "enabled": "1",
+              "hostname": "officejpr",
+              "mx": "",
+              "mxprio": "",
+              "rr": "A",
+              "server": "192.168.200.25",
+              "ttl": ""
+            }
+          }
+        },
+        {
+          "decision": "CREATE",
+          "desired_server": "192.168.200.215",
+          "identity": "monitor.office.example.com",
+          "payload": {
+            "host": {
+              "addptr": "1",
+              "aliases": "",
+              "description": "",
+              "domain": "office.example.com",
+              "enabled": "1",
+              "hostname": "monitor",
+              "mx": "",
+              "mxprio": "",
+              "rr": "A",
+              "server": "192.168.200.215",
+              "ttl": ""
+            }
+          }
+        },
+        {
+          "decision": "CREATE",
+          "desired_server": "192.168.200.30",
+          "identity": "test.office.example.com",
+          "payload": {
+            "host": {
+              "addptr": "1",
+              "aliases": "",
+              "description": "",
+              "domain": "office.example.com",
+              "enabled": "1",
+              "hostname": "test",
+              "mx": "",
+              "mxprio": "",
+              "rr": "A",
+              "server": "192.168.200.30",
+              "ttl": ""
+            }
+          }
+        }
+      ],
+      "rollback_plan": "delete only newly-created host overrides by verified UUID/identity; restore captured pre-write payload for updates after approval",
+      "status": "DRY_RUN_READY"
+    },
+    "verified_endpoints": [
+      "Documented OPNsense endpoint used: /api/unbound/settings/searchHostOverride",
+      "Documented OPNsense endpoint used: /api/unbound/settings/getHostOverride"
+    ]
+  },
+  "message": "DNS override plan generated; no writes performed.",
+  "module": "08_dns_overrides",
+  "status": "DRY_RUN"
+}

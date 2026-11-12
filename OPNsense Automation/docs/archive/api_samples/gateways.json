@@ -1,0 +1,61 @@
+{
+  "gateways": {
+    "data": {
+      "current": 1,
+      "rowCount": 2,
+      "rows": [
+        {
+          "defaultgw": true,
+          "delay": "~",
+          "descr": "Interface WAN_DHCP6 Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "interface": "wan",
+          "interface_descr": "WAN",
+          "ipprotocol": "inet6",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "WAN_DHCP6",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "WAN_DHCP6",
+          "virtual": true,
+          "weight": "1"
+        },
+        {
+          "defaultgw": true,
+          "delay": "~",
+          "descr": "Interface WAN_DHCP Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "interface": "wan",
+          "interface_descr": "WAN",
+          "ipprotocol": "inet",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "WAN_DHCP",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "WAN_DHCP",
+          "virtual": true,
+          "weight": "1"
+        }
+      ],
+      "total": 2
+    },
+    "endpoint": "/api/routing/settings/search_gateway"
+  }
+}

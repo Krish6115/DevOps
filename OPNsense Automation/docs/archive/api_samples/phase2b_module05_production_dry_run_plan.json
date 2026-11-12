@@ -1,0 +1,279 @@
+{
+  "api_paths": {
+    "gateway_group_create": "/api/routing/group_settings/add",
+    "gateway_group_delete": "/api/routing/group_settings/del/{uuid}",
+    "gateway_group_get_template": "/api/routing/group_settings/get",
+    "gateway_group_search": "/api/routing/group_settings/search",
+    "gateway_group_update": "/api/routing/group_settings/set/{uuid}",
+    "gateway_search": "/api/routing/settings/search_gateway",
+    "routing_get": "/api/routing/settings/get",
+    "routing_reconfigure": "/api/routing/group_settings/reconfigure"
+  },
+  "approval_gate": {
+    "allowed": false,
+    "reasons": [
+      "dry_run is enabled",
+      "api.read_only is enabled",
+      "gateway_group_approved is false"
+    ]
+  },
+  "conflicts": [],
+  "current_group_count": 0,
+  "current_groups": [],
+  "desired_groups": [
+    {
+      "business_group_identity": "100MTATA_Th_40MAIRTEL",
+      "expected_tier_fields": {
+        "item": "WAN_DHCP",
+        "item2": "OPT1_DHCP"
+      },
+      "members": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "runtime_name": "WAN_DHCP",
+          "tier": "1",
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "runtime_name": "OPT1_DHCP",
+          "tier": "2",
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "name": "100MTATA_Th_40MAIRTEL",
+      "payload": {
+        "gateway_group": {
+          "descr": "Managed by OPNsense automation Module 05",
+          "item": "WAN_DHCP",
+          "item2": "OPT1_DHCP",
+          "item3": "",
+          "item4": "",
+          "item5": "",
+          "name": "100MTATA_Th_40MAIRTEL",
+          "poolopts": "",
+          "trigger": "down"
+        }
+      },
+      "poolopts": "",
+      "trigger": "down"
+    },
+    {
+      "business_group_identity": "40MAIRTEL_Th_100MTATA",
+      "expected_tier_fields": {
+        "item": "OPT1_DHCP",
+        "item2": "WAN_DHCP"
+      },
+      "members": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "runtime_name": "WAN_DHCP",
+          "tier": "2",
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "runtime_name": "OPT1_DHCP",
+          "tier": "1",
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "name": "40MAIRTEL_Th_100MTATA",
+      "payload": {
+        "gateway_group": {
+          "descr": "Managed by OPNsense automation Module 05",
+          "item": "OPT1_DHCP",
+          "item2": "WAN_DHCP",
+          "item3": "",
+          "item4": "",
+          "item5": "",
+          "name": "40MAIRTEL_Th_100MTATA",
+          "poolopts": "",
+          "trigger": "down"
+        }
+      },
+      "poolopts": "",
+      "trigger": "down"
+    }
+  ],
+  "diff": [
+    {
+      "business_group_identity": "100MTATA_Th_40MAIRTEL",
+      "decision": "CREATE",
+      "group": "100MTATA_Th_40MAIRTEL",
+      "payload": {
+        "gateway_group": {
+          "descr": "Managed by OPNsense automation Module 05",
+          "item": "WAN_DHCP",
+          "item2": "OPT1_DHCP",
+          "item3": "",
+          "item4": "",
+          "item5": "",
+          "name": "100MTATA_Th_40MAIRTEL",
+          "poolopts": "",
+          "trigger": "down"
+        }
+      },
+      "resolved_members": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "runtime_name": "WAN_DHCP",
+          "tier": "1",
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "runtime_name": "OPT1_DHCP",
+          "tier": "2",
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "runtime_uuid": null
+    },
+    {
+      "business_group_identity": "40MAIRTEL_Th_100MTATA",
+      "decision": "CREATE",
+      "group": "40MAIRTEL_Th_100MTATA",
+      "payload": {
+        "gateway_group": {
+          "descr": "Managed by OPNsense automation Module 05",
+          "item": "OPT1_DHCP",
+          "item2": "WAN_DHCP",
+          "item3": "",
+          "item4": "",
+          "item5": "",
+          "name": "40MAIRTEL_Th_100MTATA",
+          "poolopts": "",
+          "trigger": "down"
+        }
+      },
+      "resolved_members": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "runtime_name": "WAN_DHCP",
+          "tier": "2",
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "runtime_name": "OPT1_DHCP",
+          "tier": "1",
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "runtime_uuid": null
+    }
+  ],
+  "gateway_resolution": {
+    "errors": {},
+    "resolved": {
+      "primary_wan_ipv4": {
+        "business_identity": "primary_wan_ipv4",
+        "configured_name": "WAN_DHCP",
+        "dynamic": true,
+        "expected_runtime_name": "WAN_DHCP",
+        "gateway": "192.168.0.1",
+        "if": "vtnet0",
+        "interface": "wan",
+        "ipprotocol": "inet",
+        "logical_gateway": "WAN_PRIMARY_GW",
+        "row": {
+          "defaultgw": false,
+          "delay": "~",
+          "descr": "Interface WAN_DHCP Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "interface": "wan",
+          "interface_descr": "WAN",
+          "ipprotocol": "inet",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "WAN_DHCP",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "WAN_DHCP",
+          "virtual": true,
+          "weight": "1"
+        },
+        "runtime_name": "WAN_DHCP",
+        "status": "Online",
+        "status_code": "FOUND",
+        "uuid": "WAN_DHCP"
+      },
+      "secondary_wan_airtel_ipv4": {
+        "business_identity": "secondary_wan_airtel_ipv4",
+        "configured_name": "FIBER_40MBPS_AIRTEL_DHCP",
+        "dynamic": true,
+        "expected_runtime_name": "OPT1_DHCP",
+        "gateway": "192.168.0.1",
+        "if": "vtnet2",
+        "interface": "opt1",
+        "ipprotocol": "inet",
+        "logical_gateway": "OPT1_SECONDARY_GW",
+        "row": {
+          "defaultgw": true,
+          "delay": "~",
+          "descr": "Interface OPT1_DHCP Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "gateway_interface": false,
+          "if": "vtnet2",
+          "interface": "opt1",
+          "interface_descr": "OPT1",
+          "ipprotocol": "inet",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "OPT1_DHCP",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "OPT1_DHCP",
+          "virtual": true,
+          "weight": "1"
+        },
+        "runtime_name": "OPT1_DHCP",
+        "status": "Online",
+        "status_code": "FOUND",
+        "uuid": "OPT1_DHCP"
+      }
+    }
+  },
+  "pfSense_intent": {
+    "gateway_group_names": [
+      "100MTATA_Th_40MAIRTEL",
+      "40MAIRTEL_Th_100MTATA"
+    ],
+    "gateway_group_sequences": [
+      "12",
+      "21"
+    ],
+    "source": "pfSense Module 05 config.ini + a_05_createGatewayGroups.py",
+    "trigger": "down"
+  },
+  "rollback_plan": {
+    "create_failure": "delete newly-created group only when UUID/name match desired production identity; otherwise stop for manual review",
+    "readback_failure": "classify as PARTIAL_SUCCESS and require manual review before dependent modules",
+    "reconfigure_failure": "do not continue; capture state and require manual routing review",
+    "update_failure": "restore captured pre-update payload for the same UUID/name only when routing impact is acceptable; otherwise stop for manual review"
+  },
+  "status": "PLANNED",
+  "warnings": [],
+  "write_sequence": [
+    "snapshot",
+    "write",
+    "reconfigure",
+    "read_back",
+    "verify"
+  ]
+}

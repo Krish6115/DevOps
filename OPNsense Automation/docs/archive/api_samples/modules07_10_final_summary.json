@@ -1,0 +1,30 @@
+{
+  "07_dns_resolver": {
+    "changed": false,
+    "conflicts": 0,
+    "module_status": "DRY_RUN",
+    "plan_status": "DRY_RUN_READY",
+    "warnings": 1
+  },
+  "08_dns_overrides": {
+    "changed": false,
+    "conflicts": 0,
+    "module_status": "DRY_RUN",
+    "plan_status": "DRY_RUN_READY",
+    "warnings": 0
+  },
+  "09_dhcp_server": {
+    "changed": false,
+    "conflicts": 0,
+    "module_status": "DRY_RUN",
+    "plan_status": "DRY_RUN_READY",
+    "warnings": 2
+  },
+  "10_dhcp_static_mappings": {
+    "changed": false,
+    "conflicts": 72,
+    "module_status": "BLOCKED_DEPENDENCY",
+    "plan_status": "BLOCKED_DEPENDENCY",
+    "warnings": 0
+  }
+}

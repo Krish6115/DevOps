@@ -1,0 +1,19 @@
+{
+  "system": {
+    "data": {
+      "metadata": {
+        "subsystems": [],
+        "system": {
+          "message": "No pending messages",
+          "status": 2,
+          "title": "System"
+        },
+        "translations": {
+          "dialogCloseButton": "Close",
+          "dialogTitle": "System Status"
+        }
+      }
+    },
+    "endpoint": "/api/core/system/status"
+  }
+}

@@ -1,0 +1,680 @@
+OPNsense SETTINGS AND OPTIONS
+
+PFSENSE-SIMILAR SETTINGS
+
+1. Initial Wizard Setup
+
+Hostname [option: user-defined]
+Domain [option: user-defined]
+Language [option: installed locale]
+Primary DNS Server [option: IPv4 address/IPv6 address/blank]
+Secondary DNS Server [option: IPv4 address/IPv6 address/blank]
+Allow DNS Server List to Be Overridden by DHCP/PPP on WAN [option: enable/disable]
+Unbound DNS Resolver [option: enable/disable]
+DNSSEC Support [option: enable/disable]
+Harden DNSSEC Data [option: enable/disable]
+Time Zone [option: available time zone]
+WAN IPv4 Type [option: DHCP/Static IPv4/PPPoE]
+WAN MAC Address [option: user-defined/blank]
+WAN MTU [option: 576-65535/blank]
+WAN MSS [option: 576-65535/blank]
+WAN IPv4 Address and Prefix [option: user-defined]
+WAN Upstream Gateway [option: IPv4 address/blank]
+WAN DHCP Hostname [option: user-defined/blank]
+WAN PPPoE Username [option: user-defined]
+WAN PPPoE Password [option: user-defined]
+WAN PPPoE Service Name [option: user-defined/blank]
+Block Private Networks [option: enable/disable]
+Block Bogon Networks [option: enable/disable]
+LAN IPv4 Address and Prefix [option: user-defined]
+LAN DHCP Server [option: enable/disable]
+Multi-WAN Deployment [option: enable/disable]
+DHCP DNS Registration [option: enable/disable]
+Maximum Web GUI Processes [option: automatic/increased]
+Root Password [option: user-defined]
+
+2. Basic Settings
+
+DHCP Service [option: Kea DHCPv4/Kea DHCPv6/Dnsmasq DNS & DHCP/none]
+DHCP Service Enabled [option: enable/disable]
+DHCP Interface [option: assigned interface/multiple assigned interfaces]
+DHCP Pool [option: address range/subnet/blank]
+Web GUI Protocol [option: HTTPS/HTTP]
+Web GUI TCP Port [option: 1-65535/blank]
+Web GUI Listen Interfaces [option: all/selected interfaces]
+Web GUI SSL Certificate [option: available certificate]
+Web GUI Session Timeout [option: user-defined]
+Web GUI Inactivity Timeout [option: user-defined]
+Web GUI HTTP Redirect [option: enable/disable]
+Web GUI HTTP Compression [option: enable/disable]
+Web GUI Access Log [option: enable/disable]
+Web GUI Server Log [option: enable/disable]
+DNS Rebind Check [option: enable/disable]
+Alternate Hostnames [option: user-defined/blank]
+HTTP_REFERER Enforcement [option: enable/disable]
+Login Autocomplete [option: enable/disable]
+SSH Server [option: enable/disable]
+SSH Port [option: 1-65535]
+SSH Root Login [option: enable/disable]
+SSH Password Login [option: enable/disable]
+SSH Listen Interfaces [option: all/selected interfaces]
+Firewall Maximum States [option: automatic/user-defined]
+Firewall Maximum Table Entries [option: automatic/user-defined]
+IPv6 Support [option: enable/disable]
+Hardware CRC Offloading [option: enable/disable]
+Hardware TSO [option: enable/disable]
+Hardware LRO [option: enable/disable]
+VLAN Hardware Filtering [option: leave default/disable hardware VLAN filtering/enable hardware VLAN filtering/enable hardware VLAN filtering and TSO]
+Thermal Sensor [option: none/ACPI/coretemp/amdtemp]
+Gateway Switching [option: enable/disable]
+Gateway Failover States [option: enable/disable]
+Gateway Failover States Higher Priority [option: enable/disable]
+Hard Disk Standby [option: always on/1 minute/2 minutes/5 minutes/10 minutes/20 minutes/30 minutes/60 minutes]
+Reverse Log Order [option: enable/disable]
+Local Log File Size [option: user-defined]
+Default IPv4 Gateway [option: automatic/available IPv4 gateway]
+Default IPv6 Gateway [option: automatic/available IPv6 gateway]
+WAN Interface [option: enable/disable]
+WAN IPv4 Configuration Type [option: none/static IPv4/DHCP/PPPoE/PPTP/L2TP]
+WAN IPv6 Configuration Type [option: none/static IPv6/DHCPv6/SLAAC/6rd/6to4/identity association/track interface]
+WAN Block Private Networks [option: enable/disable]
+WAN Block Bogon Networks [option: enable/disable]
+DNS Server Gateway [option: none/available gateway]
+
+3. Install Packages
+
+Firmware Type [option: community/business]
+Release Type [option: production/development]
+Repository [option: available repository]
+Mirror [option: available mirror]
+Subscription [option: user-defined/blank]
+Plugins [option: available plugin]
+Packages [option: available package]
+Check for Updates [option: run]
+Update Firmware [option: run]
+Reinstall Package [option: run]
+Remove Package [option: run]
+Reboot After Update [option: enable/disable]
+
+4. Groups and User Manager
+
+Group Name [option: user-defined]
+Group Description [option: user-defined/blank]
+Group Scope [option: local/system]
+Group Privileges [option: available GUI/API privilege]
+Username [option: user-defined]
+Password [option: user-defined]
+Full Name [option: user-defined/blank]
+Expiration Date [option: date/blank]
+User Group Assignment [option: available group/multiple groups]
+User Privileges [option: available GUI/API privilege]
+Certificate [option: create/import/none]
+Authorized SSH Keys [option: user-defined/blank]
+OTP Seed [option: generated/blank]
+Login Shell [option: nologin/opnsense-shell/sh/csh/tcsh/available shell]
+
+5. Gateway Groups
+
+Gateway Group Name [option: user-defined]
+Gateway Members [option: available gateway/multiple gateways]
+Gateway Tier [option: Tier 1/Tier 2/Tier 3/Tier 4/Tier 5/never]
+Trigger Level [option: Member Down/Packet Loss/High Latency/Packet Loss and High Latency]
+Pool Option [option: Default/Round Robin/Round Robin with Sticky Address]
+Description [option: user-defined/blank]
+
+6. Gateway Monitor IP
+
+Gateway Enabled [option: enable/disable]
+Gateway Name [option: user-defined]
+Gateway Interface [option: assigned interface]
+Address Family [option: IPv4/IPv6]
+Gateway IP Address [option: static/dynamic]
+Upstream Gateway [option: enable/disable]
+Far Gateway [option: enable/disable]
+Gateway Monitoring [option: enable/disable]
+Monitor Host Route [option: enable/disable]
+Monitor IP [option: IPv4 address/IPv6 address/blank]
+Force Gateway Down [option: enable/disable]
+Priority [option: 0-255]
+Weight [option: 1-10]
+Latency Thresholds [option: user-defined/blank]
+Packet Loss Thresholds [option: user-defined/blank]
+Probe Interval [option: user-defined/blank]
+Time Period [option: user-defined/blank]
+Loss Interval [option: user-defined/blank]
+Data Length [option: 0 or greater/blank]
+
+7. DNS Resolver
+
+Unbound DNS [option: enable/disable]
+Listen Port [option: 1-65535]
+Network Interfaces [option: all/selected interfaces]
+Outgoing Network Interfaces [option: all/selected interfaces]
+DNSSEC [option: enable/disable]
+DNS64 [option: enable/disable]
+AAAA-only Mode [option: enable/disable]
+Register ISC DHCPv4 Leases [option: enable/disable]
+Register DHCP Static Mappings [option: enable/disable]
+Register Dnsmasq Leases [option: enable/disable]
+DHCP Domain Override [option: user-defined/blank]
+No IPv6 Link-local Addresses [option: enable/disable]
+System A/AAAA Records [option: enable/disable]
+TXT Comment Support [option: enable/disable]
+Force SafeSearch [option: enable/disable]
+Local Zone Type [option: transparent/always_nxdomain/always_refuse/always_transparent/deny/inform/inform_deny/nodefault/refuse/static/typetransparent]
+DNS Query Forwarding via System Nameservers [option: enable/disable]
+Query Forwarding Server [option: IPv4 address/IPv6 address]
+Query Forwarding Port [option: 1-65535/blank]
+Query Forwarding Domain [option: user-defined/blank]
+DNS-over-TLS [option: enable/disable]
+
+8. DNS Overrides
+
+Host [option: hostname/wildcard]
+Domain [option: user-defined]
+Record Type [option: A/AAAA/MX/TXT/SRV]
+IP Address [option: IPv4 address/IPv6 address]
+MX Priority [option: user-defined/blank]
+Description [option: user-defined/blank]
+Host Aliases [option: none/one/multiple]
+Query Forwarding Domain [option: user-defined/blank]
+Query Forwarding Server [option: IPv4 address/IPv6 address]
+Query Forwarding Port [option: 1-65535/blank]
+Query Forwarding DNS-over-TLS [option: enable/disable]
+
+9. DHCP Server
+
+DHCP Backend [option: Kea DHCPv4/Kea DHCPv6/Dnsmasq DNS & DHCP]
+Service Enabled [option: enable/disable]
+Manual Configuration [option: enable/disable]
+Interfaces [option: selected interface/multiple interfaces]
+Valid Lifetime [option: seconds]
+Firewall Rules [option: enable/disable]
+Socket Type [option: udp/raw]
+Compatibility Options [option: exclude-first-last-24/ignore-dhcp-server-identifier/ignore-rai-link-selection/lenient-option-parsing]
+Socket Retries [option: user-defined]
+Subnet [option: IPv4 subnet/IPv6 subnet]
+Subnet Description [option: user-defined/blank]
+Pools [option: range/subnet/multiple ranges or subnets/blank]
+Subnet Valid Lifetime [option: seconds/inherit]
+Match Client ID [option: enable/disable]
+Auto Collect Option Data [option: enable/disable]
+Routers [option: IPv4 address/multiple IPv4 addresses/blank]
+DNS Servers [option: IPv4 address/IPv6 address/multiple addresses/blank]
+NTP Servers [option: IPv4 address/IPv6 address/multiple addresses/blank]
+Static Routes [option: destination and router pairs/blank]
+Domain Name [option: user-defined/blank]
+Domain Search [option: user-defined/multiple domains/blank]
+
+10. DHCP Mappings
+
+Reservation Enabled [option: enable/disable]
+Subnet [option: configured subnet]
+IP Address [option: IPv4 address/IPv6 address]
+MAC Address [option: MAC address/blank]
+Client Identifier [option: user-defined/blank]
+DUID [option: user-defined/blank]
+Hostname [option: user-defined/blank]
+Description [option: user-defined/blank]
+Next Server [option: IP address/blank]
+Server Hostname [option: user-defined/blank]
+Boot File Name [option: user-defined/blank]
+
+11. FreeRADIUS
+
+Plugin [option: os-freeradius installed/not installed]
+FreeRADIUS Service [option: enable/disable]
+VLAN Assignment [option: enable/disable]
+EAP Certificates [option: available CA/server certificate]
+Client Enabled [option: enable/disable]
+Client Name [option: user-defined]
+Client IP Address or Network [option: IPv4/IPv6/CIDR]
+Client Secret [option: user-defined]
+Client Protocol [option: UDP/TCP]
+
+12. FreeRADIUS MAC
+
+MAC Authentication Entry [option: enable/disable]
+Username [option: MAC address]
+Password [option: MAC address/user-defined]
+Description [option: user-defined/blank]
+Assigned IP Address [option: IPv4 address/blank]
+Assigned Subnet Mask [option: user-defined/blank]
+VLAN ID [option: 1-4094/blank]
+
+13. FreeRADIUS Users
+
+User Enabled [option: enable/disable]
+Username [option: user-defined]
+Password [option: user-defined]
+Description [option: user-defined/blank]
+Assigned IP Address [option: IPv4 address/blank]
+Assigned Subnet Mask [option: user-defined/blank]
+VLAN ID [option: 1-4094/blank]
+
+14. Watchdog
+
+Plugin [option: os-service-watchdog installed/not installed]
+Monitored Service [option: available service]
+Watchdog Entry [option: enable/disable]
+Notification [option: enable/disable]
+
+15. Dynamic DNS
+
+Plugin [option: os-ddclient installed/not installed]
+Dynamic DNS Service [option: enable/disable]
+Verbose Logging [option: enable/disable]
+Allow IPv6 [option: enable/disable]
+Check Interval [option: seconds]
+Backend [option: native/ddclient]
+Account Enabled [option: enable/disable]
+Description [option: user-defined/blank]
+Provider [option: provider supported by selected backend/custom]
+Resource ID [option: user-defined/blank]
+Username [option: user-defined/blank]
+Password/API Key/Token [option: user-defined]
+Zone [option: user-defined/blank]
+Hostnames [option: one FQDN/multiple FQDNs]
+Check IP Method [option: interface/IPv4 web service/IPv6 web service/custom]
+Interface to Monitor [option: available interface]
+Dynamic IPv6 Host [option: IPv6 interface identifier/blank]
+Check IP Timeout [option: seconds]
+Force SSL [option: enable/disable]
+
+16. Wake on LAN
+
+Interface [option: available broadcast-capable interface]
+MAC Address [option: MAC address]
+Description [option: user-defined/blank]
+
+17. DNS/IP Blocking
+
+Unbound Blocklist [option: enable/disable]
+DNSBL Type [option: available predefined source/multiple predefined sources/none]
+Blocklist URLs [option: one URL/multiple URLs/blank]
+Allowlist Domains [option: one domain/multiple domains/blank]
+Blocklist Domains [option: one domain/multiple domains/blank]
+Wildcard Domains [option: one wildcard domain/multiple wildcard domains/blank]
+Source Networks [option: all/one network/multiple equal-sized networks]
+Cache TTL [option: user-defined]
+Destination Address [option: 0.0.0.0/custom IPv4 address/custom IPv6 address]
+Return NXDOMAIN [option: enable/disable]
+Blocklist Download [option: run]
+Blocklist Reload [option: run]
+Firewall Alias Type for IP Lists [option: URL IPs/URL Tables IPs/URL Table JSON IPs/GeoIP/BGP ASN/external]
+Alias Refresh Frequency [option: once/configured interval/external]
+Alias Rule Action [option: pass/block/reject]
+
+18. Limiters / Traffic Shaper
+
+Pipe Enabled [option: enable/disable]
+Pipe Number [option: 1-65535]
+Pipe Bandwidth [option: 1 or greater]
+Bandwidth Metric [option: bit/s/kbit/s/Mbit/s/Gbit/s]
+Pipe Queue Size [option: 2-100/blank]
+Pipe Mask [option: (none)/source/destination/source (ip6)/destination (ip6)]
+Pipe Bucket Size [option: 1-65535/blank]
+Pipe Scheduler [option: Weighted Fair Queueing/FIFO/Deficit Round Robin/QFQ/FlowQueue-CoDel/FlowQueue-PIE]
+CoDel [option: enable/disable]
+CoDel Target [option: 1-10000/blank]
+CoDel Interval [option: 1-10000/blank]
+CoDel ECN [option: enable/disable]
+PIE [option: enable/disable]
+FQ-CoDel Quantum [option: 1-65535/blank]
+FQ-CoDel Limit [option: 1-65535/blank]
+FQ-CoDel Flows [option: 1-65535/blank]
+Pipe Delay [option: 1-3000 ms/blank]
+Pipe Description [option: user-defined]
+Queue Enabled [option: enable/disable]
+Queue Number [option: 1-65535]
+Queue Pipe [option: available pipe]
+Queue Weight [option: 1-100]
+Queue Mask [option: (none)/source/destination/source (ip6)/destination (ip6)]
+Queue Bucket Size [option: 1-65535/blank]
+Queue CoDel [option: enable/disable]
+Queue PIE [option: enable/disable]
+Queue Description [option: user-defined]
+Shaper Rule Enabled [option: enable/disable]
+Shaper Rule Sequence [option: 1-1000000]
+Shaper Rule Interface [option: available interface]
+Shaper Rule Second Interface [option: available interface/blank]
+Shaper Rule Protocol [option: ip/ip4/ip6/udp/tcp/tcp (ACK packets only)/tcp (non-ACK packets)/icmp/ipv6-icmp/igmp/esp/ah/gre]
+IP Packet Length [option: 2-65535/blank]
+Source [option: any/host/network/alias/list]
+Source Invert [option: enable/disable]
+Source Port [option: any/single port/port range/port alias]
+Destination [option: any/host/network/alias/list]
+Destination Invert [option: enable/disable]
+Destination Port [option: any/single port/port range/port alias]
+DSCP [option: Best Effort/Expedited Forwarding/AF11/AF12/AF13/AF21/AF22/AF23/AF31/AF32/AF33/AF41/AF42/AF43/CS1/CS2/CS3/CS4/CS5/CS6/CS7]
+Direction [option: Both/In/Out]
+Target [option: available pipe/available queue]
+Rule Description [option: user-defined/blank]
+
+19. Aliases, NAT, Firewall Rules
+
+Alias Enabled [option: enable/disable]
+Alias Name [option: user-defined]
+Alias Type [option: Host(s)/Network(s)/Port(s)/URL (IPs)/URL Table (IPs)/URL Table in JSON format (IPs)/GeoIP/Network group/MAC address/BGP ASN/Dynamic IPv6 Host/OpenVPN group/Internal (automatic)/External (advanced)]
+Alias Protocol [option: IPv4/IPv6]
+Alias Interface [option: None/LAN/WAN]
+Alias Authentication Type [option: None/Basic/Bearer/Header]
+Alias Content [option: value/list of values]
+Alias Description [option: user-defined/blank]
+Alias Categories [option: none/one/multiple]
+Firewall Rule Enabled [option: enable/disable]
+Rule Action [option: pass/block/reject]
+Quick [option: enable/disable]
+Interface [option: one interface/multiple interfaces/interface group]
+Direction [option: in/out]
+TCP/IP Version [option: IPv4/IPv6/IPv4+IPv6]
+Protocol [option: any/TCP/UDP/TCP+UDP/ICMP/ICMPv6/ESP/AH/GRE/IGMP/OSPF/PIM/CARP/other]
+Source [option: any/single host or network/alias/this firewall/interface network/interface address/virtual IP]
+Source Invert [option: enable/disable]
+Source Port [option: any/single port/port range/port alias]
+Destination [option: any/single host or network/alias/this firewall/interface network/interface address/virtual IP]
+Destination Invert [option: enable/disable]
+Destination Port [option: any/single port/port range/port alias]
+Log [option: enable/disable]
+Gateway [option: default/available gateway/available gateway group]
+Reply-To [option: default/disable/available gateway]
+Traffic Shaper Forward Direction [option: none/available pipe/available queue]
+Traffic Shaper Reverse Direction [option: none/available pipe/available queue]
+Schedule [option: none/available schedule]
+State Type [option: keep state/sloppy state/synproxy state/none]
+No State Synchronization [option: enable/disable]
+No XMLRPC Synchronization [option: enable/disable]
+Rule Description [option: user-defined/blank]
+Destination NAT Rule Enabled [option: enable/disable]
+NAT Sequence [option: user-defined]
+NAT Categories [option: none/one/multiple]
+NAT Interface [option: one interface/multiple interfaces]
+NAT Version [option: IPv4/IPv6/IPv4+IPv6]
+NAT Protocol [option: any/TCP/UDP/TCP+UDP/ICMP/ICMPv6/ESP/AH/GRE/other]
+NAT Source [option: any/single host or network/alias]
+NAT Source Invert [option: enable/disable]
+NAT Source Port [option: any/single port/port range/port alias]
+NAT Destination [option: any/single host or network/alias/interface address]
+NAT Destination Invert [option: enable/disable]
+NAT Destination Port [option: any/single port/port range/port alias]
+Redirect Target IP [option: single host/alias]
+Redirect Target Port [option: single port/port alias]
+Pool Option [option: Default/Round Robin/Round Robin with Sticky Address]
+NAT Reflection [option: Default/Enable/Disable]
+Set Tag [option: user-defined/blank]
+Match Tag [option: user-defined/blank]
+Firewall Rule Association [option: None/Add associated filter rule/Add unassociated filter rule/Pass]
+NAT Description [option: user-defined/blank]
+
+20. Captive Portal Zone
+
+Zone Enabled [option: enable/disable]
+Zone Number [option: 0-19/automatic]
+Interfaces [option: one assigned interface/multiple assigned interfaces]
+Description [option: user-defined]
+
+21. Captive Portal MAC
+
+Allowed MAC Addresses [option: one MAC address/multiple MAC addresses/blank]
+Client Roaming [option: enable/disable]
+
+22. Captive Portal IP
+
+Allowed Addresses [option: one IPv4 address/one IPv6 address/network/multiple addresses or networks/blank]
+
+23. Captive Portal Settings
+
+Zone Enabled [option: enable/disable]
+Interfaces [option: one assigned interface/multiple assigned interfaces]
+Client Roaming [option: enable/disable]
+Automatic Firewall Rules [option: enable/disable]
+Authenticate Using [option: Local Database/available authentication server/multiple authentication servers]
+Always Send RADIUS Accounting Requests [option: enable/disable]
+Enforce Local Group [option: None/admins/available local group]
+Idle Timeout [option: 0-10080 minutes]
+Hard Timeout [option: 0-10080 minutes]
+Concurrent User Logins [option: enable/disable]
+SSL Certificate [option: None/Web GUI TLS certificate/available certificate]
+Server Name [option: hostname/IP address/blank]
+Allowed Addresses [option: address/network/list/blank]
+Allowed MAC Addresses [option: MAC address/list/blank]
+Extended Pre-Authentication Data [option: enable/disable]
+Portal Template [option: None/available uploaded template]
+Voucher Authentication Server [option: enable/disable]
+Voucher Validity [option: minutes]
+Voucher Count [option: user-defined]
+Voucher Group [option: user-defined/blank]
+
+24. Dashboard Settings
+
+Dashboard Edit Mode [option: enable/disable]
+Widget [option: add/remove]
+Widget Position [option: user-defined]
+Widget Size [option: user-defined]
+Widget Configuration [option: widget-specific]
+Default Widget [option: system information/memory/disk/CPU/announcements/gateways/interface statistics/firewall/traffic graph/services]
+Dashboard Layout [option: save/restore default]
+Dashboard Scope [option: per user]
+
+25. Power Restore Settings
+
+AC Power Restore [option: hardware BIOS/UEFI setting]
+Cron Job Enabled [option: enable/disable]
+Cron Command [option: available command]
+Cron Minutes [option: user-defined]
+Cron Hours [option: user-defined]
+Cron Day of Month [option: user-defined]
+Cron Month [option: user-defined]
+Cron Day of Week [option: user-defined]
+Cron Parameters [option: user-defined/blank]
+Custom Startup Script [option: os-shellcmd plugin/rc.syshook script/none]
+
+OPNSENSE-ONLY OR ADDITIONAL SETTINGS
+
+26. Intrusion Detection and Prevention
+
+Intrusion Detection [option: enable/disable]
+IPS Mode [option: enable/disable]
+Promiscuous Mode [option: enable/disable]
+Interfaces [option: one interface/multiple interfaces]
+Pattern Matcher [option: default/hyperscan]
+Rulesets [option: available ruleset/multiple rulesets]
+Rule Policy [option: alert/drop/disable]
+Home Networks [option: automatic/user-defined networks]
+Schedule Updates [option: enable/disable]
+
+27. High Availability
+
+CARP [option: enable/disable]
+Synchronize States [option: enable/disable]
+PFSYNC Interface [option: available interface]
+PFSYNC Peer IP [option: IP address/blank]
+Synchronize Configuration [option: enable/disable]
+XMLRPC Peer [option: IP address/hostname]
+XMLRPC Username [option: user-defined]
+XMLRPC Password [option: user-defined]
+Synchronization Areas [option: selected area/multiple areas/all]
+
+28. Virtual IPs
+
+Virtual IP Mode [option: IP alias/CARP/proxy ARP/other]
+Interface [option: available interface]
+Address [option: IPv4 address and prefix/IPv6 address and prefix]
+Gateway [option: none/available gateway]
+VHID Group [option: 1-255]
+Advertising Frequency [option: base/skew]
+Password [option: user-defined]
+Description [option: user-defined/blank]
+
+29. Interface Devices
+
+Device Type [option: VLAN/LAGG/bridge/GRE/GIF/VXLAN/PPP/PPPoE/loopback]
+Parent Interface [option: available interface]
+VLAN Tag [option: 1-4094]
+VLAN Priority [option: 0-7]
+LAGG Protocol [option: LACP/failover/load balance/round robin/none]
+Bridge Members [option: two or more interfaces]
+MTU [option: user-defined/blank]
+Description [option: user-defined/blank]
+
+30. VPN
+
+VPN Type [option: IPsec/OpenVPN/WireGuard]
+VPN Instance [option: enable/disable]
+VPN Role [option: server/client/site-to-site]
+Authentication [option: pre-shared key/certificate/local database/LDAP/RADIUS]
+Protocol [option: VPN-specific available protocol]
+Tunnel Addresses [option: IPv4/IPv6/both]
+Local Networks [option: one network/multiple networks/blank]
+Remote Networks [option: one network/multiple networks/blank]
+Cryptography [option: VPN-specific available cipher/digest/key exchange]
+Keepalive [option: enable/disable]
+
+31. Router Advertisements
+
+Router Advertisements [option: disable/router only/unmanaged/managed/assisted/stateless]
+Interface [option: available IPv6 interface]
+Router Priority [option: low/normal/high]
+Minimum Interval [option: seconds]
+Maximum Interval [option: seconds]
+DNS Configuration [option: automatic/manual]
+DNS Servers [option: IPv6 address/multiple IPv6 addresses/blank]
+DNS Search List [option: domain/multiple domains/blank]
+
+32. Network Time
+
+NTP Service [option: enable/disable]
+NTP Servers [option: one server/multiple servers]
+Interfaces [option: all/selected interfaces]
+Orphan Mode [option: enable/disable]
+NTP Authentication [option: enable/disable]
+GPS/PPS Clock [option: enable/disable]
+
+33. Monit Service Monitoring
+
+Plugin [option: os-monit installed/not installed]
+Monit Service [option: enable/disable]
+Polling Interval [option: seconds]
+Start Delay [option: seconds]
+Mail Server [option: user-defined/blank]
+Alert Recipient [option: user-defined/blank]
+Service Test [option: process/file/filesystem/host/system/program]
+Test Action [option: alert/start/stop/restart/exec/unmonitor]
+
+34. API and Automation
+
+API Key [option: create/revoke]
+API Secret [option: generated]
+API User Privileges [option: available API privilege]
+Configuration Backup [option: download/restore]
+Configuration History [option: view/revert]
+Cron Automation [option: enable/disable]
+
+35. Dnsmasq DNS and DHCP
+
+Dnsmasq DNS and DHCP [option: enable/disable]
+Interface [option: all/selected interfaces]
+Port [option: 1-65535]
+DNSSEC Validation [option: enable/disable]
+Strict Order [option: enable/disable]
+Domain Needed [option: enable/disable]
+Bogus Private Reverse Lookups [option: enable/disable]
+DNS Rebind Protection [option: enable/disable]
+DHCP Registration [option: enable/disable]
+Static DHCP Registration [option: enable/disable]
+Domain Override [option: domain/server]
+Host Override [option: host/domain/address]
+DHCP Range [option: interface/start address/end address]
+DHCP Option [option: tag/code/value]
+DHCP Boot [option: filename/server/next-server]
+DHCP Tag [option: user-defined]
+
+36. DHCP Relay
+
+DHCP Relay [option: enable/disable]
+Relay Interface [option: selected interface/multiple interfaces]
+Append Circuit ID and Agent ID [option: enable/disable]
+Relay Destination [option: IPv4 address/IPv6 address]
+Relay Destination Port [option: 1-65535/blank]
+Relay Description [option: user-defined/blank]
+
+37. Routes
+
+Static Route Enabled [option: enable/disable]
+Network Address [option: IPv4 network/IPv6 network]
+Gateway [option: available gateway]
+Route Description [option: user-defined/blank]
+
+38. Trust
+
+Certificate Authority [option: create/import]
+Certificate [option: create/import]
+Certificate Revocation List [option: create/import]
+OCSP Stapling [option: enable/disable]
+Certificate Store [option: enable/disable]
+
+39. System Logging
+
+Circular Logs [option: enable/disable]
+Preserve Logs [option: enable/disable]
+Remote Logging [option: enable/disable]
+Remote Log Destination [option: hostname/IP address]
+Remote Log Transport [option: UDP/TCP/TLS]
+Remote Log Port [option: 1-65535]
+Remote Log Facility [option: available facility]
+Log Level [option: debug/info/notice/warning/error/critical/alert/emergency]
+
+40. Firewall Settings
+
+Firewall Optimization [option: normal/high-latency/conservative/aggressive]
+Bogon Updates [option: enable/disable]
+Reflection for Port Forwards [option: enable/disable]
+Reflection for One-to-One NAT [option: enable/disable]
+Automatic Outbound NAT for Reflection [option: enable/disable]
+Firewall Schedule [option: enable/disable]
+Schedule Time Range [option: one range/multiple ranges]
+Normalization Rule Enabled [option: enable/disable]
+Scrub Interface [option: available interface]
+Scrub Direction [option: in/out/any]
+Scrub Action [option: scrub/no scrub]
+
+41. Interface Assignment and Overview
+
+Interface Assignment [option: available network port]
+Interface Description [option: user-defined]
+Interface Enabled [option: enable/disable]
+IPv4 Configuration Type [option: none/static IPv4/DHCP/PPPoE/PPTP/L2TP]
+IPv6 Configuration Type [option: none/static IPv6/DHCPv6/SLAAC/6rd/6to4/track interface]
+MAC Address Override [option: MAC address/blank]
+MTU [option: user-defined/blank]
+MSS [option: user-defined/blank]
+Speed and Duplex [option: default/available media option]
+Prevent Interface Removal [option: enable/disable]
+
+42. Reporting
+
+NetFlow [option: enable/disable]
+NetFlow Interfaces [option: selected interface/multiple interfaces]
+Flow Export Destination [option: hostname/IP address/blank]
+Flow Export Port [option: 1-65535/blank]
+Insight [option: enable/disable]
+Traffic Graph [option: selected interface]
+System Health [option: selected metric]
+
+43. OpenDNS
+
+OpenDNS [option: enable/disable]
+Username [option: user-defined]
+Password [option: user-defined]
+Network Label [option: user-defined]
+
+44. Firmware, Backups, and Snapshots
+
+Configuration Backup [option: download/restore]
+Configuration Defaults [option: restore]
+Configuration History [option: view/revert]
+Snapshot [option: create/delete/activate]
+Firmware Status [option: check]
+Firmware Update [option: run]
+Firmware Plugin [option: install/remove]
+Firmware Package [option: install/reinstall/remove]

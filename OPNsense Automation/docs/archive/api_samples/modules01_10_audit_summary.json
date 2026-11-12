@@ -1,0 +1,146 @@
+{
+  "config_safety": {
+    "api_read_only": true,
+    "approvals": {
+      "gateway_group_approved": false,
+      "gateway_group_schema_verification_approved": false,
+      "gateway_monitor_approved": false,
+      "gateway_monitor_schema_verification_approved": false,
+      "user_manager_approved": false,
+      "user_manager_schema_verification_approved": false
+    },
+    "dry_run": true
+  },
+  "live": {
+    "gateway_details": {
+      "OPT1_DHCP": {
+        "interface_selected": [
+          "opt1"
+        ],
+        "monitor": "",
+        "monitor_disable": "1",
+        "name": "OPT1_DHCP"
+      },
+      "WAN_DHCP": {
+        "interface_selected": [
+          "wan"
+        ],
+        "monitor": "",
+        "monitor_disable": "1",
+        "name": "WAN_DHCP"
+      }
+    },
+    "gateway_groups": [
+      {
+        "item": "WAN_DHCP",
+        "item2": "OPT1_DHCP",
+        "name": "100MTATA_Th_40MAIRTEL",
+        "poolopts": "",
+        "trigger": "down",
+        "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+      },
+      {
+        "item": "OPT1_DHCP",
+        "item2": "WAN_DHCP",
+        "name": "40MAIRTEL_Th_100MTATA",
+        "poolopts": "",
+        "trigger": "down",
+        "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+      }
+    ],
+    "interfaces": [
+      {
+        "description": "WAN",
+        "device": "vtnet0",
+        "identifier": "wan",
+        "status": "up"
+      },
+      {
+        "description": "LAN",
+        "device": "vtnet1",
+        "identifier": "lan",
+        "status": "up"
+      },
+      {
+        "description": "OPT1",
+        "device": "vtnet2",
+        "identifier": "opt1",
+        "status": "up"
+      },
+      {
+        "description": "Loopback",
+        "device": "lo0",
+        "identifier": "lo0",
+        "status": "up"
+      },
+      {
+        "description": "Unassigned Interface",
+        "device": "enc0",
+        "identifier": "",
+        "status": "down"
+      },
+      {
+        "description": "Unassigned Interface",
+        "device": "pflog0",
+        "identifier": "",
+        "status": "down"
+      }
+    ],
+    "kea_reservations_total": 0,
+    "kea_service": "disabled",
+    "kea_subnets_total": 0
+  },
+  "module_results": {
+    "05_gateway_groups": {
+      "changed": false,
+      "conflict_count": 0,
+      "plan_status": "NO_OP",
+      "status": "PASS",
+      "warning_count": 0
+    },
+    "06_gateway_monitor_ips": {
+      "changed": false,
+      "conflict_count": 0,
+      "plan_status": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+      "status": "DRY_RUN",
+      "warning_count": 2
+    },
+    "07_dns_resolver": {
+      "changed": false,
+      "conflict_count": 0,
+      "plan_status": "DRY_RUN_READY",
+      "status": "DRY_RUN",
+      "warning_count": 1
+    },
+    "08_dns_overrides": {
+      "changed": false,
+      "conflict_count": 0,
+      "plan_status": "DRY_RUN_READY",
+      "status": "DRY_RUN",
+      "warning_count": 0
+    },
+    "09_dhcp_server": {
+      "changed": false,
+      "conflict_count": 0,
+      "plan_status": "DRY_RUN_READY",
+      "status": "DRY_RUN",
+      "warning_count": 2
+    },
+    "10_dhcp_static_mappings": {
+      "changed": false,
+      "conflict_count": 72,
+      "plan_status": "BLOCKED_DEPENDENCY",
+      "status": "BLOCKED_DEPENDENCY",
+      "warning_count": 0
+    }
+  },
+  "workbook": {
+    "dhcp_desired_count": 71,
+    "dhcp_rows_raw": 219,
+    "dns_overrides_rows": 3,
+    "module10_conflict_breakdown": {
+      "mapping_outside_lan_subnet": 71,
+      "missing_kea_subnet": 1
+    }
+  }
+}

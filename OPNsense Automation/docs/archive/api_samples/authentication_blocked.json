@@ -1,0 +1,9 @@
+{
+    "dry_run":  true,
+    "secrets_logged":  false,
+    "api_read_only":  true,
+    "api_enabled":  true,
+    "firewall_writes_performed":  false,
+    "reason":  "OPNSENSE_API_KEY and OPNSENSE_API_SECRET are not visible to the active validation process",
+    "status":  "BLOCKED"
+}

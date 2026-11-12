@@ -1,0 +1,28 @@
+{
+  "error": "Create response did not expose a UUID and read-back lookup did not find exactly one object",
+  "final_status": "FAIL",
+  "live_write_performed": true,
+  "module": "05_gateway_group_schema_verification",
+  "rollback_required": true,
+  "rollback_result": "not_required",
+  "steps": [
+    {
+      "endpoint": "/api/routing/group_settings/add",
+      "response": {
+        "result": "failed",
+        "validations": {
+          "gateway_group.name": "A valid group name must be specified. The name may only consist of the characters \"a-zA-Z0-9_\" and must be less than 32 characters long."
+        }
+      },
+      "step": "create"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/reconfigure",
+      "response": {
+        "status": "ok"
+      },
+      "step": "apply_create"
+    }
+  ],
+  "test_object_name": "__OPNSENSE_AUTOMATION_TEST_GATEWAY_GROUP__"
+}

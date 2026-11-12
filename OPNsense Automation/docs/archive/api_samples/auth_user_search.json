@@ -1,0 +1,35 @@
+{
+  "current": 1,
+  "rowCount": 1,
+  "rows": [
+    {
+      "%apikeys": "<redacted>",
+      "%group_memberships": "admins",
+      "%password": "<redacted>",
+      "apikeys": "<redacted>",
+      "authorizedkeys": "<redacted>",
+      "comment": "",
+      "dashboard": "",
+      "descr": "System Administrator",
+      "disabled": "0",
+      "email": "",
+      "expires": "",
+      "group_memberships": "1999",
+      "is_admin": "1",
+      "landing_page": "",
+      "language": "",
+      "name": "root",
+      "otp_seed": "",
+      "password": "<redacted>",
+      "priv": "",
+      "pwd_changed_at": "1787543951.339",
+      "scope": "system",
+      "scrambled_password": "<redacted>",
+      "shell": "",
+      "shell_warning": "0",
+      "uid": "0",
+      "uuid": "4ab16329-0bcf-444f-a3d8-c5036aca9d52"
+    }
+  ],
+  "total": 1
+}

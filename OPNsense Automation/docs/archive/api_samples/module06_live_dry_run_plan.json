@@ -1,0 +1,420 @@
+{
+  "changed": false,
+  "details": {
+    "plan": {
+      "acceptance_blocker": "Persistence and semantic correctness for DHCP/dynamic gateways cannot be proven without an approved controlled write plus DHCP/gateway refresh test.",
+      "api_paths": {
+        "gateway_get_by_uuid_or_name": "/api/routing/settings/get_gateway/{uuid_or_name}",
+        "gateway_search": "/api/routing/settings/search_gateway",
+        "gateway_set": "/api/routing/settings/set_gateway/{uuid}",
+        "gateway_template": "/api/routing/settings/get_gateway",
+        "routing_reconfigure": "/api/routing/settings/reconfigure"
+      },
+      "approval_gate": {
+        "allowed": false,
+        "reasons": [
+          "dry_run is enabled",
+          "api.read_only is enabled",
+          "gateway_monitor_approved is false",
+          "dynamic DHCP gateway monitor persistence is unverified",
+          "gateway monitor production write not implemented in this checkpoint"
+        ]
+      },
+      "conflicts": [],
+      "desired_monitors": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "current_monitor_ip": "",
+          "desired_monitor_disable": "0",
+          "desired_monitor_ip": "59.95.160.1",
+          "detail_available": true,
+          "detail_gateway_item": {
+            "data_length": "",
+            "defaultgw": "0",
+            "descr": "Interface WAN_DHCP Gateway",
+            "disabled": "0",
+            "fargw": "0",
+            "force_down": "0",
+            "gateway": "",
+            "interface": {
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 0,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 1,
+                "value": "WAN"
+              }
+            },
+            "interval": "",
+            "ipprotocol": {
+              "inet": {
+                "selected": 1,
+                "value": "IPv4"
+              },
+              "inet6": {
+                "selected": 0,
+                "value": "IPv6"
+              }
+            },
+            "latencyhigh": "",
+            "latencylow": "",
+            "loss_interval": "",
+            "losshigh": "",
+            "losslow": "",
+            "monitor": "",
+            "monitor_disable": "1",
+            "monitor_killstates": "0",
+            "monitor_killstates_priority": "0",
+            "monitor_noroute": "0",
+            "name": "WAN_DHCP",
+            "nosync": "0",
+            "priority": "254",
+            "time_period": "",
+            "weight": "1"
+          },
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "interface": "wan",
+          "ipprotocol": "inet",
+          "monitor_disabled": "1",
+          "runtime_name": "WAN_DHCP",
+          "selected_interface": "wan",
+          "selected_ipprotocol": "inet",
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "current_monitor_ip": "",
+          "desired_monitor_disable": "0",
+          "desired_monitor_ip": "8.8.4.4",
+          "detail_available": true,
+          "detail_gateway_item": {
+            "data_length": "",
+            "defaultgw": "0",
+            "descr": "Interface OPT1_DHCP Gateway",
+            "disabled": "0",
+            "fargw": "0",
+            "force_down": "0",
+            "gateway": "",
+            "interface": {
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 1,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "interval": "",
+            "ipprotocol": {
+              "inet": {
+                "selected": 1,
+                "value": "IPv4"
+              },
+              "inet6": {
+                "selected": 0,
+                "value": "IPv6"
+              }
+            },
+            "latencyhigh": "",
+            "latencylow": "",
+            "loss_interval": "",
+            "losshigh": "",
+            "losslow": "",
+            "monitor": "",
+            "monitor_disable": "1",
+            "monitor_killstates": "0",
+            "monitor_killstates_priority": "0",
+            "monitor_noroute": "0",
+            "name": "OPT1_DHCP",
+            "nosync": "0",
+            "priority": "254",
+            "time_period": "",
+            "weight": "1"
+          },
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "interface": "opt1",
+          "ipprotocol": "inet",
+          "monitor_disabled": "1",
+          "runtime_name": "OPT1_DHCP",
+          "selected_interface": "opt1",
+          "selected_ipprotocol": "inet",
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "diff": [
+        {
+          "business_identity": "primary_wan_ipv4",
+          "current_state": {
+            "monitor": "",
+            "monitor_disable": "1"
+          },
+          "decision": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+          "desired_state": {
+            "monitor": "59.95.160.1",
+            "monitor_disable": "0"
+          },
+          "dynamic": true,
+          "gateway": "WAN_DHCP",
+          "payload": {
+            "gateway_item": {
+              "data_length": "",
+              "defaultgw": "0",
+              "descr": "Interface WAN_DHCP Gateway",
+              "disabled": "0",
+              "fargw": "0",
+              "force_down": "0",
+              "gateway": "",
+              "interface": {
+                "lan": {
+                  "selected": 0,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 0,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 1,
+                  "value": "WAN"
+                }
+              },
+              "interval": "",
+              "ipprotocol": {
+                "inet": {
+                  "selected": 1,
+                  "value": "IPv4"
+                },
+                "inet6": {
+                  "selected": 0,
+                  "value": "IPv6"
+                }
+              },
+              "latencyhigh": "",
+              "latencylow": "",
+              "loss_interval": "",
+              "losshigh": "",
+              "losslow": "",
+              "monitor": "59.95.160.1",
+              "monitor_disable": "0",
+              "monitor_killstates": "0",
+              "monitor_killstates_priority": "0",
+              "monitor_noroute": "0",
+              "name": "WAN_DHCP",
+              "nosync": "0",
+              "priority": "254",
+              "time_period": "",
+              "weight": "1"
+            }
+          },
+          "rollback": {
+            "endpoint": "/api/routing/settings/set_gateway/WAN_DHCP",
+            "gateway": "WAN_DHCP",
+            "requires_name_uuid_match": true,
+            "restore_monitor": "",
+            "restore_monitor_disable": "1"
+          },
+          "uuid": "WAN_DHCP"
+        },
+        {
+          "business_identity": "secondary_wan_airtel_ipv4",
+          "current_state": {
+            "monitor": "",
+            "monitor_disable": "1"
+          },
+          "decision": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+          "desired_state": {
+            "monitor": "8.8.4.4",
+            "monitor_disable": "0"
+          },
+          "dynamic": true,
+          "gateway": "OPT1_DHCP",
+          "payload": {
+            "gateway_item": {
+              "data_length": "",
+              "defaultgw": "0",
+              "descr": "Interface OPT1_DHCP Gateway",
+              "disabled": "0",
+              "fargw": "0",
+              "force_down": "0",
+              "gateway": "",
+              "interface": {
+                "lan": {
+                  "selected": 0,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 1,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 0,
+                  "value": "WAN"
+                }
+              },
+              "interval": "",
+              "ipprotocol": {
+                "inet": {
+                  "selected": 1,
+                  "value": "IPv4"
+                },
+                "inet6": {
+                  "selected": 0,
+                  "value": "IPv6"
+                }
+              },
+              "latencyhigh": "",
+              "latencylow": "",
+              "loss_interval": "",
+              "losshigh": "",
+              "losslow": "",
+              "monitor": "8.8.4.4",
+              "monitor_disable": "0",
+              "monitor_killstates": "0",
+              "monitor_killstates_priority": "0",
+              "monitor_noroute": "0",
+              "name": "OPT1_DHCP",
+              "nosync": "0",
+              "priority": "254",
+              "time_period": "",
+              "weight": "1"
+            }
+          },
+          "rollback": {
+            "endpoint": "/api/routing/settings/set_gateway/OPT1_DHCP",
+            "gateway": "OPT1_DHCP",
+            "requires_name_uuid_match": true,
+            "restore_monitor": "",
+            "restore_monitor_disable": "1"
+          },
+          "uuid": "OPT1_DHCP"
+        }
+      ],
+      "gateway_resolution": {
+        "errors": {},
+        "resolved": {
+          "primary_wan_ipv4": {
+            "business_identity": "primary_wan_ipv4",
+            "configured_name": "WAN_DHCP",
+            "dynamic": true,
+            "expected_runtime_name": "WAN_DHCP",
+            "gateway": "192.168.0.1",
+            "if": "vtnet0",
+            "interface": "wan",
+            "ipprotocol": "inet",
+            "logical_gateway": "WAN_PRIMARY_GW",
+            "row": {
+              "defaultgw": false,
+              "delay": "~",
+              "descr": "Interface WAN_DHCP Gateway",
+              "disabled": false,
+              "dynamic": true,
+              "gateway": "192.168.0.1",
+              "gateway_interface": false,
+              "if": "vtnet0",
+              "interface": "wan",
+              "interface_descr": "WAN",
+              "ipprotocol": "inet",
+              "label_class": "fa fa-plug text-success",
+              "loss": "~",
+              "monitor_disable": "1",
+              "monitor_noroute": "0",
+              "name": "WAN_DHCP",
+              "priority": 254,
+              "status": "Online",
+              "stddev": "~",
+              "upstream": false,
+              "uuid": "WAN_DHCP",
+              "virtual": true,
+              "weight": "1"
+            },
+            "runtime_name": "WAN_DHCP",
+            "status": "Online",
+            "status_code": "FOUND",
+            "uuid": "WAN_DHCP"
+          },
+          "secondary_wan_airtel_ipv4": {
+            "business_identity": "secondary_wan_airtel_ipv4",
+            "configured_name": "FIBER_40MBPS_AIRTEL_DHCP",
+            "dynamic": true,
+            "expected_runtime_name": "OPT1_DHCP",
+            "gateway": "192.168.0.1",
+            "if": "vtnet2",
+            "interface": "opt1",
+            "ipprotocol": "inet",
+            "logical_gateway": "OPT1_SECONDARY_GW",
+            "row": {
+              "defaultgw": true,
+              "delay": "~",
+              "descr": "Interface OPT1_DHCP Gateway",
+              "disabled": false,
+              "dynamic": true,
+              "gateway": "192.168.0.1",
+              "gateway_interface": false,
+              "if": "vtnet2",
+              "interface": "opt1",
+              "interface_descr": "OPT1",
+              "ipprotocol": "inet",
+              "label_class": "fa fa-plug text-success",
+              "loss": "~",
+              "monitor_disable": "1",
+              "monitor_noroute": "0",
+              "name": "OPT1_DHCP",
+              "priority": 254,
+              "status": "Online",
+              "stddev": "~",
+              "upstream": false,
+              "uuid": "OPT1_DHCP",
+              "virtual": true,
+              "weight": "1"
+            },
+            "runtime_name": "OPT1_DHCP",
+            "status": "Online",
+            "status_code": "FOUND",
+            "uuid": "OPT1_DHCP"
+          }
+        }
+      },
+      "status": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+      "warnings": [
+        {
+          "gateway": "WAN_DHCP",
+          "message": "Gateway is DHCP/dynamic. API schema exposes monitor fields, but persistence after DHCP/gateway refresh is not verified by read-only checks.",
+          "type": "unverified_dynamic_persistence"
+        },
+        {
+          "gateway": "OPT1_DHCP",
+          "message": "Gateway is DHCP/dynamic. API schema exposes monitor fields, but persistence after DHCP/gateway refresh is not verified by read-only checks.",
+          "type": "unverified_dynamic_persistence"
+        }
+      ],
+      "write_sequence_design": [
+        "snapshot",
+        "set_gateway",
+        "reconfigure",
+        "read_back",
+        "verify",
+        "rollback_if_safe"
+      ]
+    },
+    "verified_endpoints": [
+      "Documented OPNsense endpoint used: /api/routing/settings/search_gateway",
+      "Documented OPNsense endpoint used: /api/routing/settings/get_gateway",
+      "Documented OPNsense endpoint used: /api/routing/settings/get_gateway/{uuid_or_name}"
+    ]
+  },
+  "message": "Gateway monitor IP plan generated; no writes performed.",
+  "module": "06_gateway_monitor_ips",
+  "status": "DRY_RUN"
+}

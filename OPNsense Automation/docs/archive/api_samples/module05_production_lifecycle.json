@@ -1,0 +1,44 @@
+{
+  "approved_groups": [
+    "100MTATA_Th_40MAIRTEL",
+    "40MAIRTEL_Th_100MTATA"
+  ],
+  "created": {
+    "100MTATA_Th_40MAIRTEL": "b49d9ff2-e97a-4f85-a779-c84801381f14",
+    "40MAIRTEL_Th_100MTATA": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+  },
+  "module": "05_gateway_group_production_write",
+  "pre_write_safety": {
+    "api.read_only": "true",
+    "dry_run": "true",
+    "gateway_group_approved": "false"
+  },
+  "production_write_executed": true,
+  "reconfigure_result": {
+    "status": "ok"
+  },
+  "rollback_status": "not_required",
+  "verification_result": "PASS",
+  "write_operations": [
+    {
+      "endpoint": "/api/routing/group_settings/add",
+      "name": "100MTATA_Th_40MAIRTEL",
+      "operation": "create",
+      "response": {
+        "result": "saved",
+        "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+      },
+      "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/add",
+      "name": "40MAIRTEL_Th_100MTATA",
+      "operation": "create",
+      "response": {
+        "result": "saved",
+        "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+      },
+      "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+    }
+  ]
+}

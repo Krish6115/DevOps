@@ -1,0 +1,2965 @@
+{
+  "/api/auth/group/search": {
+    "rows": [
+      {
+        "uuid": "b59f87f0-486f-43fd-a374-55b4b7f344d1",
+        "gid": "1999",
+        "name": "admins",
+        "scope": "system",
+        "description": "System Administrators",
+        "priv": "page-all",
+        "%priv": "All pages",
+        "member": "0",
+        "%member": "root",
+        "source_networks": ""
+      }
+    ],
+    "rowCount": 1,
+    "total": 1,
+    "current": 1
+  },
+  "/api/auth/group/get": {
+    "group": {
+      "gid": "2000",
+      "name": "",
+      "scope": "user",
+      "description": "",
+      "priv": {
+        "page-all": {
+          "value": "All pages",
+          "selected": 0
+        },
+        "page-diagnostics-arptable": {
+          "value": "Diagnostics: ARP Table",
+          "selected": 0
+        },
+        "page-diagnostics-authentication": {
+          "value": "Diagnostics: Authentication",
+          "selected": 0
+        },
+        "page-diagnostics-configurationhistory": {
+          "value": "Diagnostics: Configuration History",
+          "selected": 0
+        },
+        "page-diagnostics-factorydefaults": {
+          "value": "Diagnostics: Factory defaults",
+          "selected": 0
+        },
+        "page-diagnostics-system-pftop": {
+          "value": "Diagnostics: Firewall sessions",
+          "selected": 0
+        },
+        "page-diagnostics-pf-info": {
+          "value": "Diagnostics: Firewall statistics",
+          "selected": 0
+        },
+        "page-diagnostics-haltsystem": {
+          "value": "Diagnostics: Halt system",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-general": {
+          "value": "Diagnostics: Log: Firewall: General",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-dynamic": {
+          "value": "Diagnostics: Logs: Firewall: Live View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-plain": {
+          "value": "Diagnostics: Logs: Firewall: Plain View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-summary": {
+          "value": "Diagnostics: Logs: Firewall: Summary View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-gateways": {
+          "value": "Diagnostics: Logs: Gateways",
+          "selected": 0
+        },
+        "page-diagnostics-logs-system": {
+          "value": "Diagnostics: Logs: System",
+          "selected": 0
+        },
+        "page-diagnostics-ndptable": {
+          "value": "Diagnostics: NDP Table",
+          "selected": 0
+        },
+        "page-diagnostics-netflow": {
+          "value": "Diagnostics: Netflow configuration",
+          "selected": 0
+        },
+        "page-diagnostics-netstat": {
+          "value": "Diagnostics: Netstat",
+          "selected": 0
+        },
+        "page-diagnostics-networkinsight": {
+          "value": "Diagnostics: Network Insight",
+          "selected": 0
+        },
+        "page-diagnostics-packetcapture": {
+          "value": "Diagnostics: Packet Capture",
+          "selected": 0
+        },
+        "page-diagnostics-tables": {
+          "value": "Diagnostics: PF Table IP addresses",
+          "selected": 0
+        },
+        "page-diagnostics-ping": {
+          "value": "Diagnostics: Ping",
+          "selected": 0
+        },
+        "page-diagnostics-rebootsystem": {
+          "value": "Diagnostics: Reboot System",
+          "selected": 0
+        },
+        "page-diagnostics-routingtables": {
+          "value": "Diagnostics: Routing tables",
+          "selected": 0
+        },
+        "page-diagnostics-limiter-info": {
+          "value": "Diagnostics: Shaper status",
+          "selected": 0
+        },
+        "page-diagnostics-showstates": {
+          "value": "Diagnostics: Show States",
+          "selected": 0
+        },
+        "page-diagnostics-system-activity": {
+          "value": "Diagnostics: System Activity",
+          "selected": 0
+        },
+        "page-diagnostics-health": {
+          "value": "Diagnostics: System Health",
+          "selected": 0
+        },
+        "page-diagnostics-testport": {
+          "value": "Diagnostics: Test Port",
+          "selected": 0
+        },
+        "page-diagnostics-traceroute": {
+          "value": "Diagnostics: Traceroute",
+          "selected": 0
+        },
+        "page-firewall-alias-edit": {
+          "value": "Firewall: Alias: Edit",
+          "selected": 0
+        },
+        "page-firewall-aliases": {
+          "value": "Firewall: Aliases",
+          "selected": 0
+        },
+        "page-firewall-categories": {
+          "value": "Firewall: Categories",
+          "selected": 0
+        },
+        "page-interfaces-groups-edit": {
+          "value": "Firewall: Groups",
+          "selected": 0
+        },
+        "page-firewall-nat-1-1-edit": {
+          "value": "Firewall: NAT: 1:1",
+          "selected": 0
+        },
+        "page-firewall-nat-portforward-edit": {
+          "value": "Firewall: NAT: Destination NAT",
+          "selected": 0
+        },
+        "page-firewall-nat-npt": {
+          "value": "Firewall: NAT: NPTv6",
+          "selected": 0
+        },
+        "page-firewall-nat-outbound": {
+          "value": "Firewall: NAT: Outbound",
+          "selected": 0
+        },
+        "page-firewall-nat-outbound-edit": {
+          "value": "Firewall: NAT: Outbound: Edit",
+          "selected": 0
+        },
+        "page-filter-snat-api": {
+          "value": "Firewall: NAT: Source NAT",
+          "selected": 0
+        },
+        "page-firewall-scrub": {
+          "value": "Firewall: Normalization",
+          "selected": 0
+        },
+        "page-firewall-rules": {
+          "value": "Firewall: Rules",
+          "selected": 0
+        },
+        "page-filter-api": {
+          "value": "Firewall: Rules [new]",
+          "selected": 0
+        },
+        "page-firewall-rules-edit": {
+          "value": "Firewall: Rules: Edit",
+          "selected": 0
+        },
+        "page-firewall-schedules": {
+          "value": "Firewall: Schedules",
+          "selected": 0
+        },
+        "page-firewall-schedules-edit": {
+          "value": "Firewall: Schedules: Edit",
+          "selected": 0
+        },
+        "page-firewall-trafficshaper": {
+          "value": "Firewall: Shaper",
+          "selected": 0
+        },
+        "page-interfaces-assignnetworkports": {
+          "value": "Interfaces: Assign network ports",
+          "selected": 0
+        },
+        "page-interfaces-bridge-edit": {
+          "value": "Interfaces: Bridge",
+          "selected": 0
+        },
+        "page-diagnostics-dns_diagnostics": {
+          "value": "Interfaces: Diagnostics: DNS Lookup",
+          "selected": 0
+        },
+        "page-interfaces-gif-edit": {
+          "value": "Interfaces: GIF",
+          "selected": 0
+        },
+        "page-interfaces-gre-edit": {
+          "value": "Interfaces: GRE",
+          "selected": 0
+        },
+        "page-interfaces-lagg-edit": {
+          "value": "Interfaces: LAGG: Edit",
+          "selected": 0
+        },
+        "page-interfaces-loopback": {
+          "value": "Interfaces: Loopback",
+          "selected": 0
+        },
+        "page-interfaces-neighbor": {
+          "value": "Interfaces: Neighbors",
+          "selected": 0
+        },
+        "page-hostdiscovery": {
+          "value": "Interfaces: Neighbors: Automatic discovery",
+          "selected": 0
+        },
+        "page-diagnostics-logs-hostdiscovery": {
+          "value": "Interfaces: Neighbors: Discovery Log",
+          "selected": 0
+        },
+        "page-interfaces-ppps": {
+          "value": "Interfaces: PPPs",
+          "selected": 0
+        },
+        "page-interfaces-ppps-edit": {
+          "value": "Interfaces: PPPs: Edit",
+          "selected": 0
+        },
+        "page-system-advanced-network": {
+          "value": "Interfaces: Settings",
+          "selected": 0
+        },
+        "page-firewall-virtualipaddress-edit": {
+          "value": "Interfaces: Virtual IPs: Settings",
+          "selected": 0
+        },
+        "page-status-carp": {
+          "value": "Interfaces: Virtual IPs: Status",
+          "selected": 0
+        },
+        "page-interfaces-vlan-edit": {
+          "value": "Interfaces: VLAN",
+          "selected": 0
+        },
+        "page-interfaces-vxlan": {
+          "value": "Interfaces: VXLAN",
+          "selected": 0
+        },
+        "page-interfaces": {
+          "value": "Interfaces: WAN",
+          "selected": 0
+        },
+        "page-interfaces-wireless": {
+          "value": "Interfaces: Wireless",
+          "selected": 0
+        },
+        "page-interfaces-wireless-edit": {
+          "value": "Interfaces: Wireless edit",
+          "selected": 0
+        },
+        "page-system-login-logout": {
+          "value": "Lobby: Dashboard",
+          "selected": 0
+        },
+        "page-system-license": {
+          "value": "Lobby: License",
+          "selected": 0
+        },
+        "page-system-usermanager-passwordmg": {
+          "value": "Lobby: Password",
+          "selected": 0
+        },
+        "page-status-trafficgraph": {
+          "value": "Reporting: Traffic",
+          "selected": 0
+        },
+        "page-services-captiveportal": {
+          "value": "Services: Captive Portal",
+          "selected": 0
+        },
+        "page-dhcp-kea-ctrl-agent": {
+          "value": "Services: DHCP: Kea Ctrl Agent",
+          "selected": 0
+        },
+        "page-dhcp-kea-ddns": {
+          "value": "Services: DHCP: Kea DDNS Agent",
+          "selected": 0
+        },
+        "page-diagnostics-logs-kea": {
+          "value": "Services: DHCP: Kea Log File",
+          "selected": 0
+        },
+        "page-dhcp-kea-v4": {
+          "value": "Services: DHCP: Kea(v4)",
+          "selected": 0
+        },
+        "page-dhcp-kea-v6": {
+          "value": "Services: DHCP: Kea(v6)",
+          "selected": 0
+        },
+        "page-services-dhcprelay": {
+          "value": "Services: DHCRelay",
+          "selected": 0
+        },
+        "page-services-opendns": {
+          "value": "Services: DNS Filter",
+          "selected": 0
+        },
+        "page-diagnostics-logs-dnsmasq": {
+          "value": "Services: Dnsmasq DNS/DHCP: Log File",
+          "selected": 0
+        },
+        "page-services-dnsforwarder": {
+          "value": "Services: Dnsmasq DNS/DHCP: Settings",
+          "selected": 0
+        },
+        "page-services-ids": {
+          "value": "Services: Intrusion Detection",
+          "selected": 0
+        },
+        "page-services-ntpd": {
+          "value": "Services: NTP",
+          "selected": 0
+        },
+        "page-services-ntp-gps": {
+          "value": "Services: NTP GPS",
+          "selected": 0
+        },
+        "page-services-ntp-pps": {
+          "value": "Services: NTP PPS",
+          "selected": 0
+        },
+        "page-services-router-advertisements": {
+          "value": "Services: Router Advertisements: Settings",
+          "selected": 0
+        },
+        "page-services-unbound": {
+          "value": "Services: Unbound",
+          "selected": 0
+        },
+        "page-services-dnsresolver-acls": {
+          "value": "Services: Unbound DNS: Access Lists",
+          "selected": 0
+        },
+        "page-services-dnsresolver-advanced": {
+          "value": "Services: Unbound DNS: Advanced",
+          "selected": 0
+        },
+        "page-services-dnsresolver-overrides": {
+          "value": "Services: Unbound DNS: Edit Host and Domain Override",
+          "selected": 0
+        },
+        "page-services-dnsresolver": {
+          "value": "Services: Unbound DNS: General",
+          "selected": 0
+        },
+        "page-diagnostics-logs-resolver": {
+          "value": "Services: Unbound DNS: Log File",
+          "selected": 0
+        },
+        "page-status-dnsoverview": {
+          "value": "Status: DNS Overview",
+          "selected": 0
+        },
+        "page-status-habackup": {
+          "value": "Status: HA backup",
+          "selected": 0
+        },
+        "page-status-interfaces": {
+          "value": "Status: Interfaces",
+          "selected": 0
+        },
+        "page-status-ipsec": {
+          "value": "Status: IPsec",
+          "selected": 0
+        },
+        "page-status-ipsec-leases": {
+          "value": "Status: IPsec: Leasespage",
+          "selected": 0
+        },
+        "page-status-ipsec-sad": {
+          "value": "Status: IPsec: SAD",
+          "selected": 0
+        },
+        "page-status-ipsec-spd": {
+          "value": "Status: IPsec: SPD",
+          "selected": 0
+        },
+        "page-status-ntp": {
+          "value": "Status: NTP",
+          "selected": 0
+        },
+        "page-status-openvpn": {
+          "value": "Status: OpenVPN",
+          "selected": 0
+        },
+        "page-status-services": {
+          "value": "Status: Services",
+          "selected": 0
+        },
+        "page-status-systemlogs-portalauth": {
+          "value": "Status: System logs: Captive portal",
+          "selected": 0
+        },
+        "page-status-systemlogs-ipsecvpn": {
+          "value": "Status: System logs: IPsec VPN",
+          "selected": 0
+        },
+        "page-status-systemlogs-ntpd": {
+          "value": "Status: System logs: NTP",
+          "selected": 0
+        },
+        "page-status-systemlogs-openvpn": {
+          "value": "Status: System logs: OpenVPN",
+          "selected": 0
+        },
+        "page-status-systemlogs-ppp": {
+          "value": "Status: System logs: PPP",
+          "selected": 0
+        },
+        "page-status-systemlogs-routing": {
+          "value": "Status: System logs: Routing",
+          "selected": 0
+        },
+        "page-status-systemlogs-wireless": {
+          "value": "Status: System logs: Wireless",
+          "selected": 0
+        },
+        "page-diagnostics-wirelessstatus": {
+          "value": "Status: Wireless",
+          "selected": 0
+        },
+        "page-system-usermanager": {
+          "value": "System: Access: Management",
+          "selected": 0
+        },
+        "page-system-advanced-admin": {
+          "value": "System: Advanced: Admin Access Page",
+          "selected": 0
+        },
+        "page-system-advanced-firewall": {
+          "value": "System: Advanced: Firewall and NAT",
+          "selected": 0
+        },
+        "page-system-advanced-misc": {
+          "value": "System: Advanced: Miscellaneous",
+          "selected": 0
+        },
+        "page-system-advanced-sysctl": {
+          "value": "System: Advanced: Tunables",
+          "selected": 0
+        },
+        "page-system-authservers": {
+          "value": "System: Authentication Servers",
+          "selected": 0
+        },
+        "page-system-camanager": {
+          "value": "System: CA Manager",
+          "selected": 0
+        },
+        "page-system-certmanager": {
+          "value": "System: Certificate Manager",
+          "selected": 0
+        },
+        "page-diagnostics-backup-restore": {
+          "value": "System: Configuration: Backups",
+          "selected": 0
+        },
+        "page-wizard-system": {
+          "value": "System: Configuration: Wizard",
+          "selected": 0
+        },
+        "page-diagnostics-crash-reporter": {
+          "value": "System: Crash Reporter",
+          "selected": 0
+        },
+        "page-system-crlmanager": {
+          "value": "System: CRL Manager",
+          "selected": 0
+        },
+        "user-config-readonly": {
+          "value": "System: Deny config write",
+          "selected": 0
+        },
+        "page-system-firmware-manualupdate": {
+          "value": "System: Firmware",
+          "selected": 0
+        },
+        "page-system-gatewaygroups": {
+          "value": "System: Gateway Groups",
+          "selected": 0
+        },
+        "page-system-gateways": {
+          "value": "System: Gateways",
+          "selected": 0
+        },
+        "page-system-generalsetup": {
+          "value": "System: General Setup",
+          "selected": 0
+        },
+        "page-system-hasync": {
+          "value": "System: High Availability",
+          "selected": 0
+        },
+        "page-system-cron": {
+          "value": "System: Settings: Cron",
+          "selected": 0
+        },
+        "page-diagnostics-logs-settings-targets": {
+          "value": "System: Settings: Logging",
+          "selected": 0
+        },
+        "page-snapshots": {
+          "value": "System: Snapshots",
+          "selected": 0
+        },
+        "page-system-staticroutes": {
+          "value": "System: Static Routes",
+          "selected": 0
+        },
+        "page-system-status": {
+          "value": "System: Status",
+          "selected": 0
+        },
+        "page-vpn-ipsec-connections": {
+          "value": "VPN: IPsec: Connections",
+          "selected": 0
+        },
+        "page-vpn-ipsec-editkeys": {
+          "value": "VPN: IPsec: Edit Pre-Shared Keys",
+          "selected": 0
+        },
+        "page-vpn-ipsec-keypairs": {
+          "value": "VPN: IPsec: Key Pairs",
+          "selected": 0
+        },
+        "page-openvpn-client-export": {
+          "value": "VPN: OpenVPN: Client Export Utility",
+          "selected": 0
+        },
+        "page-openvpn-csc": {
+          "value": "VPN: OpenVPN: Client Specific Override",
+          "selected": 0
+        },
+        "page-openvpn-instances": {
+          "value": "VPN: OpenVPN: Instances",
+          "selected": 0
+        },
+        "page-wireguard-config": {
+          "value": "VPN: WireGuard: Configuration",
+          "selected": 0
+        },
+        "page-wireguard-logs": {
+          "value": "VPN: WireGuard: Log",
+          "selected": 0
+        },
+        "page-wireguard-diagnostics": {
+          "value": "VPN: WireGuard: Status",
+          "selected": 0
+        },
+        "page-services-monit": {
+          "value": "WebCfg - Services: Monit System Monitoring page",
+          "selected": 0
+        },
+        "page-xmlrpclibrary": {
+          "value": "XMLRPC Library",
+          "selected": 0
+        }
+      },
+      "member": [
+        {
+          "value": "root",
+          "selected": 0
+        }
+      ],
+      "source_networks": {
+        "": {
+          "value": "",
+          "selected": 1
+        }
+      }
+    }
+  },
+  "/api/auth/user/search": {
+    "rows": [
+      {
+        "uuid": "4ab16329-0bcf-444f-a3d8-c5036aca9d52",
+        "uid": "0",
+        "name": "root",
+        "disabled": "0",
+        "scope": "system",
+        "expires": "",
+        "authorizedkeys": "",
+        "otp_seed": "",
+        "shell": "",
+        "password": "$2y$11$juA4VAZigk/189BYPxWz5.NViljJQ38443xxVPo3yFlCnJ1ZzE.ka",
+        "%password": "",
+        "scrambled_password": "0",
+        "pwd_changed_at": "1787543951.339",
+        "landing_page": "",
+        "comment": "",
+        "email": "",
+        "apikeys": "Cn8HeQIi0+im5qrpoL4wpAjiMY0Zc+PbFgS0qib+WB0eH5uco1utSTmqCXZzdRfYYViURKRobhf9RfBS|$6$$lGNMzR/68fqF1giZ6iS/0T4OyIDpYhrez4Pjl8pGoRyaVRr1ygIARTk0iJPMD8wB9OJEYyXDs.tBFQv3GgGLm.",
+        "%apikeys": "",
+        "priv": "",
+        "language": "",
+        "group_memberships": "1999",
+        "%group_memberships": "admins",
+        "descr": "System Administrator",
+        "dashboard": "",
+        "is_admin": "1",
+        "shell_warning": "0"
+      }
+    ],
+    "rowCount": 1,
+    "total": 1,
+    "current": 1
+  },
+  "/api/auth/user/get": {
+    "user": {
+      "uid": "2000",
+      "name": "",
+      "disabled": "0",
+      "scope": "user",
+      "expires": "",
+      "authorizedkeys": "",
+      "otp_seed": "",
+      "shell": {
+        "": {
+          "value": "Default (none for all but root)",
+          "selected": 1
+        },
+        "/bin/csh": {
+          "value": "/bin/csh",
+          "selected": 0
+        },
+        "/bin/sh": {
+          "value": "/bin/sh",
+          "selected": 0
+        },
+        "/bin/tcsh": {
+          "value": "/bin/tcsh",
+          "selected": 0
+        }
+      },
+      "password": "",
+      "scrambled_password": "0",
+      "pwd_changed_at": "",
+      "landing_page": "",
+      "comment": "",
+      "email": "",
+      "apikeys": "",
+      "priv": {
+        "page-all": {
+          "value": "All pages",
+          "selected": 0
+        },
+        "page-diagnostics-arptable": {
+          "value": "Diagnostics: ARP Table",
+          "selected": 0
+        },
+        "page-diagnostics-authentication": {
+          "value": "Diagnostics: Authentication",
+          "selected": 0
+        },
+        "page-diagnostics-configurationhistory": {
+          "value": "Diagnostics: Configuration History",
+          "selected": 0
+        },
+        "page-diagnostics-factorydefaults": {
+          "value": "Diagnostics: Factory defaults",
+          "selected": 0
+        },
+        "page-diagnostics-system-pftop": {
+          "value": "Diagnostics: Firewall sessions",
+          "selected": 0
+        },
+        "page-diagnostics-pf-info": {
+          "value": "Diagnostics: Firewall statistics",
+          "selected": 0
+        },
+        "page-diagnostics-haltsystem": {
+          "value": "Diagnostics: Halt system",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-general": {
+          "value": "Diagnostics: Log: Firewall: General",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-dynamic": {
+          "value": "Diagnostics: Logs: Firewall: Live View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-plain": {
+          "value": "Diagnostics: Logs: Firewall: Plain View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-firewall-summary": {
+          "value": "Diagnostics: Logs: Firewall: Summary View",
+          "selected": 0
+        },
+        "page-diagnostics-logs-gateways": {
+          "value": "Diagnostics: Logs: Gateways",
+          "selected": 0
+        },
+        "page-diagnostics-logs-system": {
+          "value": "Diagnostics: Logs: System",
+          "selected": 0
+        },
+        "page-diagnostics-ndptable": {
+          "value": "Diagnostics: NDP Table",
+          "selected": 0
+        },
+        "page-diagnostics-netflow": {
+          "value": "Diagnostics: Netflow configuration",
+          "selected": 0
+        },
+        "page-diagnostics-netstat": {
+          "value": "Diagnostics: Netstat",
+          "selected": 0
+        },
+        "page-diagnostics-networkinsight": {
+          "value": "Diagnostics: Network Insight",
+          "selected": 0
+        },
+        "page-diagnostics-packetcapture": {
+          "value": "Diagnostics: Packet Capture",
+          "selected": 0
+        },
+        "page-diagnostics-tables": {
+          "value": "Diagnostics: PF Table IP addresses",
+          "selected": 0
+        },
+        "page-diagnostics-ping": {
+          "value": "Diagnostics: Ping",
+          "selected": 0
+        },
+        "page-diagnostics-rebootsystem": {
+          "value": "Diagnostics: Reboot System",
+          "selected": 0
+        },
+        "page-diagnostics-routingtables": {
+          "value": "Diagnostics: Routing tables",
+          "selected": 0
+        },
+        "page-diagnostics-limiter-info": {
+          "value": "Diagnostics: Shaper status",
+          "selected": 0
+        },
+        "page-diagnostics-showstates": {
+          "value": "Diagnostics: Show States",
+          "selected": 0
+        },
+        "page-diagnostics-system-activity": {
+          "value": "Diagnostics: System Activity",
+          "selected": 0
+        },
+        "page-diagnostics-health": {
+          "value": "Diagnostics: System Health",
+          "selected": 0
+        },
+        "page-diagnostics-testport": {
+          "value": "Diagnostics: Test Port",
+          "selected": 0
+        },
+        "page-diagnostics-traceroute": {
+          "value": "Diagnostics: Traceroute",
+          "selected": 0
+        },
+        "page-firewall-alias-edit": {
+          "value": "Firewall: Alias: Edit",
+          "selected": 0
+        },
+        "page-firewall-aliases": {
+          "value": "Firewall: Aliases",
+          "selected": 0
+        },
+        "page-firewall-categories": {
+          "value": "Firewall: Categories",
+          "selected": 0
+        },
+        "page-interfaces-groups-edit": {
+          "value": "Firewall: Groups",
+          "selected": 0
+        },
+        "page-firewall-nat-1-1-edit": {
+          "value": "Firewall: NAT: 1:1",
+          "selected": 0
+        },
+        "page-firewall-nat-portforward-edit": {
+          "value": "Firewall: NAT: Destination NAT",
+          "selected": 0
+        },
+        "page-firewall-nat-npt": {
+          "value": "Firewall: NAT: NPTv6",
+          "selected": 0
+        },
+        "page-firewall-nat-outbound": {
+          "value": "Firewall: NAT: Outbound",
+          "selected": 0
+        },
+        "page-firewall-nat-outbound-edit": {
+          "value": "Firewall: NAT: Outbound: Edit",
+          "selected": 0
+        },
+        "page-filter-snat-api": {
+          "value": "Firewall: NAT: Source NAT",
+          "selected": 0
+        },
+        "page-firewall-scrub": {
+          "value": "Firewall: Normalization",
+          "selected": 0
+        },
+        "page-firewall-rules": {
+          "value": "Firewall: Rules",
+          "selected": 0
+        },
+        "page-filter-api": {
+          "value": "Firewall: Rules [new]",
+          "selected": 0
+        },
+        "page-firewall-rules-edit": {
+          "value": "Firewall: Rules: Edit",
+          "selected": 0
+        },
+        "page-firewall-schedules": {
+          "value": "Firewall: Schedules",
+          "selected": 0
+        },
+        "page-firewall-schedules-edit": {
+          "value": "Firewall: Schedules: Edit",
+          "selected": 0
+        },
+        "page-firewall-trafficshaper": {
+          "value": "Firewall: Shaper",
+          "selected": 0
+        },
+        "page-interfaces-assignnetworkports": {
+          "value": "Interfaces: Assign network ports",
+          "selected": 0
+        },
+        "page-interfaces-bridge-edit": {
+          "value": "Interfaces: Bridge",
+          "selected": 0
+        },
+        "page-diagnostics-dns_diagnostics": {
+          "value": "Interfaces: Diagnostics: DNS Lookup",
+          "selected": 0
+        },
+        "page-interfaces-gif-edit": {
+          "value": "Interfaces: GIF",
+          "selected": 0
+        },
+        "page-interfaces-gre-edit": {
+          "value": "Interfaces: GRE",
+          "selected": 0
+        },
+        "page-interfaces-lagg-edit": {
+          "value": "Interfaces: LAGG: Edit",
+          "selected": 0
+        },
+        "page-interfaces-loopback": {
+          "value": "Interfaces: Loopback",
+          "selected": 0
+        },
+        "page-interfaces-neighbor": {
+          "value": "Interfaces: Neighbors",
+          "selected": 0
+        },
+        "page-hostdiscovery": {
+          "value": "Interfaces: Neighbors: Automatic discovery",
+          "selected": 0
+        },
+        "page-diagnostics-logs-hostdiscovery": {
+          "value": "Interfaces: Neighbors: Discovery Log",
+          "selected": 0
+        },
+        "page-interfaces-ppps": {
+          "value": "Interfaces: PPPs",
+          "selected": 0
+        },
+        "page-interfaces-ppps-edit": {
+          "value": "Interfaces: PPPs: Edit",
+          "selected": 0
+        },
+        "page-system-advanced-network": {
+          "value": "Interfaces: Settings",
+          "selected": 0
+        },
+        "page-firewall-virtualipaddress-edit": {
+          "value": "Interfaces: Virtual IPs: Settings",
+          "selected": 0
+        },
+        "page-status-carp": {
+          "value": "Interfaces: Virtual IPs: Status",
+          "selected": 0
+        },
+        "page-interfaces-vlan-edit": {
+          "value": "Interfaces: VLAN",
+          "selected": 0
+        },
+        "page-interfaces-vxlan": {
+          "value": "Interfaces: VXLAN",
+          "selected": 0
+        },
+        "page-interfaces": {
+          "value": "Interfaces: WAN",
+          "selected": 0
+        },
+        "page-interfaces-wireless": {
+          "value": "Interfaces: Wireless",
+          "selected": 0
+        },
+        "page-interfaces-wireless-edit": {
+          "value": "Interfaces: Wireless edit",
+          "selected": 0
+        },
+        "page-system-login-logout": {
+          "value": "Lobby: Dashboard",
+          "selected": 0
+        },
+        "page-system-license": {
+          "value": "Lobby: License",
+          "selected": 0
+        },
+        "page-system-usermanager-passwordmg": {
+          "value": "Lobby: Password",
+          "selected": 0
+        },
+        "page-status-trafficgraph": {
+          "value": "Reporting: Traffic",
+          "selected": 0
+        },
+        "page-services-captiveportal": {
+          "value": "Services: Captive Portal",
+          "selected": 0
+        },
+        "page-dhcp-kea-ctrl-agent": {
+          "value": "Services: DHCP: Kea Ctrl Agent",
+          "selected": 0
+        },
+        "page-dhcp-kea-ddns": {
+          "value": "Services: DHCP: Kea DDNS Agent",
+          "selected": 0
+        },
+        "page-diagnostics-logs-kea": {
+          "value": "Services: DHCP: Kea Log File",
+          "selected": 0
+        },
+        "page-dhcp-kea-v4": {
+          "value": "Services: DHCP: Kea(v4)",
+          "selected": 0
+        },
+        "page-dhcp-kea-v6": {
+          "value": "Services: DHCP: Kea(v6)",
+          "selected": 0
+        },
+        "page-services-dhcprelay": {
+          "value": "Services: DHCRelay",
+          "selected": 0
+        },
+        "page-services-opendns": {
+          "value": "Services: DNS Filter",
+          "selected": 0
+        },
+        "page-diagnostics-logs-dnsmasq": {
+          "value": "Services: Dnsmasq DNS/DHCP: Log File",
+          "selected": 0
+        },
+        "page-services-dnsforwarder": {
+          "value": "Services: Dnsmasq DNS/DHCP: Settings",
+          "selected": 0
+        },
+        "page-services-ids": {
+          "value": "Services: Intrusion Detection",
+          "selected": 0
+        },
+        "page-services-ntpd": {
+          "value": "Services: NTP",
+          "selected": 0
+        },
+        "page-services-ntp-gps": {
+          "value": "Services: NTP GPS",
+          "selected": 0
+        },
+        "page-services-ntp-pps": {
+          "value": "Services: NTP PPS",
+          "selected": 0
+        },
+        "page-services-router-advertisements": {
+          "value": "Services: Router Advertisements: Settings",
+          "selected": 0
+        },
+        "page-services-unbound": {
+          "value": "Services: Unbound",
+          "selected": 0
+        },
+        "page-services-dnsresolver-acls": {
+          "value": "Services: Unbound DNS: Access Lists",
+          "selected": 0
+        },
+        "page-services-dnsresolver-advanced": {
+          "value": "Services: Unbound DNS: Advanced",
+          "selected": 0
+        },
+        "page-services-dnsresolver-overrides": {
+          "value": "Services: Unbound DNS: Edit Host and Domain Override",
+          "selected": 0
+        },
+        "page-services-dnsresolver": {
+          "value": "Services: Unbound DNS: General",
+          "selected": 0
+        },
+        "page-diagnostics-logs-resolver": {
+          "value": "Services: Unbound DNS: Log File",
+          "selected": 0
+        },
+        "page-status-dnsoverview": {
+          "value": "Status: DNS Overview",
+          "selected": 0
+        },
+        "page-status-habackup": {
+          "value": "Status: HA backup",
+          "selected": 0
+        },
+        "page-status-interfaces": {
+          "value": "Status: Interfaces",
+          "selected": 0
+        },
+        "page-status-ipsec": {
+          "value": "Status: IPsec",
+          "selected": 0
+        },
+        "page-status-ipsec-leases": {
+          "value": "Status: IPsec: Leasespage",
+          "selected": 0
+        },
+        "page-status-ipsec-sad": {
+          "value": "Status: IPsec: SAD",
+          "selected": 0
+        },
+        "page-status-ipsec-spd": {
+          "value": "Status: IPsec: SPD",
+          "selected": 0
+        },
+        "page-status-ntp": {
+          "value": "Status: NTP",
+          "selected": 0
+        },
+        "page-status-openvpn": {
+          "value": "Status: OpenVPN",
+          "selected": 0
+        },
+        "page-status-services": {
+          "value": "Status: Services",
+          "selected": 0
+        },
+        "page-status-systemlogs-portalauth": {
+          "value": "Status: System logs: Captive portal",
+          "selected": 0
+        },
+        "page-status-systemlogs-ipsecvpn": {
+          "value": "Status: System logs: IPsec VPN",
+          "selected": 0
+        },
+        "page-status-systemlogs-ntpd": {
+          "value": "Status: System logs: NTP",
+          "selected": 0
+        },
+        "page-status-systemlogs-openvpn": {
+          "value": "Status: System logs: OpenVPN",
+          "selected": 0
+        },
+        "page-status-systemlogs-ppp": {
+          "value": "Status: System logs: PPP",
+          "selected": 0
+        },
+        "page-status-systemlogs-routing": {
+          "value": "Status: System logs: Routing",
+          "selected": 0
+        },
+        "page-status-systemlogs-wireless": {
+          "value": "Status: System logs: Wireless",
+          "selected": 0
+        },
+        "page-diagnostics-wirelessstatus": {
+          "value": "Status: Wireless",
+          "selected": 0
+        },
+        "page-system-usermanager": {
+          "value": "System: Access: Management",
+          "selected": 0
+        },
+        "page-system-advanced-admin": {
+          "value": "System: Advanced: Admin Access Page",
+          "selected": 0
+        },
+        "page-system-advanced-firewall": {
+          "value": "System: Advanced: Firewall and NAT",
+          "selected": 0
+        },
+        "page-system-advanced-misc": {
+          "value": "System: Advanced: Miscellaneous",
+          "selected": 0
+        },
+        "page-system-advanced-sysctl": {
+          "value": "System: Advanced: Tunables",
+          "selected": 0
+        },
+        "page-system-authservers": {
+          "value": "System: Authentication Servers",
+          "selected": 0
+        },
+        "page-system-camanager": {
+          "value": "System: CA Manager",
+          "selected": 0
+        },
+        "page-system-certmanager": {
+          "value": "System: Certificate Manager",
+          "selected": 0
+        },
+        "page-diagnostics-backup-restore": {
+          "value": "System: Configuration: Backups",
+          "selected": 0
+        },
+        "page-wizard-system": {
+          "value": "System: Configuration: Wizard",
+          "selected": 0
+        },
+        "page-diagnostics-crash-reporter": {
+          "value": "System: Crash Reporter",
+          "selected": 0
+        },
+        "page-system-crlmanager": {
+          "value": "System: CRL Manager",
+          "selected": 0
+        },
+        "user-config-readonly": {
+          "value": "System: Deny config write",
+          "selected": 0
+        },
+        "page-system-firmware-manualupdate": {
+          "value": "System: Firmware",
+          "selected": 0
+        },
+        "page-system-gatewaygroups": {
+          "value": "System: Gateway Groups",
+          "selected": 0
+        },
+        "page-system-gateways": {
+          "value": "System: Gateways",
+          "selected": 0
+        },
+        "page-system-generalsetup": {
+          "value": "System: General Setup",
+          "selected": 0
+        },
+        "page-system-hasync": {
+          "value": "System: High Availability",
+          "selected": 0
+        },
+        "page-system-cron": {
+          "value": "System: Settings: Cron",
+          "selected": 0
+        },
+        "page-diagnostics-logs-settings-targets": {
+          "value": "System: Settings: Logging",
+          "selected": 0
+        },
+        "page-snapshots": {
+          "value": "System: Snapshots",
+          "selected": 0
+        },
+        "page-system-staticroutes": {
+          "value": "System: Static Routes",
+          "selected": 0
+        },
+        "page-system-status": {
+          "value": "System: Status",
+          "selected": 0
+        },
+        "page-vpn-ipsec-connections": {
+          "value": "VPN: IPsec: Connections",
+          "selected": 0
+        },
+        "page-vpn-ipsec-editkeys": {
+          "value": "VPN: IPsec: Edit Pre-Shared Keys",
+          "selected": 0
+        },
+        "page-vpn-ipsec-keypairs": {
+          "value": "VPN: IPsec: Key Pairs",
+          "selected": 0
+        },
+        "page-openvpn-client-export": {
+          "value": "VPN: OpenVPN: Client Export Utility",
+          "selected": 0
+        },
+        "page-openvpn-csc": {
+          "value": "VPN: OpenVPN: Client Specific Override",
+          "selected": 0
+        },
+        "page-openvpn-instances": {
+          "value": "VPN: OpenVPN: Instances",
+          "selected": 0
+        },
+        "page-wireguard-config": {
+          "value": "VPN: WireGuard: Configuration",
+          "selected": 0
+        },
+        "page-wireguard-logs": {
+          "value": "VPN: WireGuard: Log",
+          "selected": 0
+        },
+        "page-wireguard-diagnostics": {
+          "value": "VPN: WireGuard: Status",
+          "selected": 0
+        },
+        "page-services-monit": {
+          "value": "WebCfg - Services: Monit System Monitoring page",
+          "selected": 0
+        },
+        "page-xmlrpclibrary": {
+          "value": "XMLRPC Library",
+          "selected": 0
+        }
+      },
+      "language": {
+        "": {
+          "value": "Default",
+          "selected": 1
+        },
+        "cs_CZ": {
+          "value": "Czech",
+          "selected": 0
+        },
+        "de_DE": {
+          "value": "German",
+          "selected": 0
+        },
+        "el_GR": {
+          "value": "Greek",
+          "selected": 0
+        },
+        "en_US": {
+          "value": "English",
+          "selected": 0
+        },
+        "es_ES": {
+          "value": "Spanish",
+          "selected": 0
+        },
+        "fa_IR": {
+          "value": "Persian",
+          "selected": 0
+        },
+        "fr_FR": {
+          "value": "French",
+          "selected": 0
+        },
+        "it_IT": {
+          "value": "Italian",
+          "selected": 0
+        },
+        "ja_JP": {
+          "value": "Japanese",
+          "selected": 0
+        },
+        "ko_KR": {
+          "value": "Korean",
+          "selected": 0
+        },
+        "no_NO": {
+          "value": "Norwegian",
+          "selected": 0
+        },
+        "pl_PL": {
+          "value": "Polish",
+          "selected": 0
+        },
+        "pt_BR": {
+          "value": "Portuguese (Brazil)",
+          "selected": 0
+        },
+        "pt_PT": {
+          "value": "Portuguese (Portugal)",
+          "selected": 0
+        },
+        "ru_RU": {
+          "value": "Russian",
+          "selected": 0
+        },
+        "tr_TR": {
+          "value": "Turkish",
+          "selected": 0
+        },
+        "uk_UA": {
+          "value": "Ukrainian",
+          "selected": 0
+        },
+        "zh_CN": {
+          "value": "Chinese (Simplified)",
+          "selected": 0
+        },
+        "zh_TW": {
+          "value": "Chinese (Traditional)",
+          "selected": 0
+        }
+      },
+      "group_memberships": {
+        "1999": {
+          "value": "admins",
+          "selected": 0
+        }
+      },
+      "descr": "",
+      "dashboard": "",
+      "otp_uri": ""
+    }
+  },
+  "/api/auth/priv/search": {
+    "total": 143,
+    "rowCount": 143,
+    "current": 1,
+    "rows": [
+      {
+        "id": "page-all",
+        "name": "All pages",
+        "match": "*",
+        "users": [],
+        "groups": [
+          "admins"
+        ]
+      },
+      {
+        "id": "page-diagnostics-arptable",
+        "name": "Diagnostics: ARP Table",
+        "match": "ui/diagnostics/interface/arp/*\napi/diagnostics/interface/get_arp*\napi/diagnostics/interface/search_arp*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-authentication",
+        "name": "Diagnostics: Authentication",
+        "match": "diag_authentication.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-configurationhistory",
+        "name": "Diagnostics: Configuration History",
+        "match": "ui/core/backup/history*\napi/core/backup/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-factorydefaults",
+        "name": "Diagnostics: Factory defaults",
+        "match": "ui/core/defaults\napi/core/defaults/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-system-pftop",
+        "name": "Diagnostics: Firewall sessions",
+        "match": "ui/diagnostics/firewall/pf_top*\napi/diagnostics/firewall/query_pf_top\napi/diagnostics/firewall/list_rule_ids",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-pf-info",
+        "name": "Diagnostics: Firewall statistics",
+        "match": "ui/diagnostics/firewall/statistics\napi/diagnostics/firewall/pf_statistics/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-haltsystem",
+        "name": "Diagnostics: Halt system",
+        "match": "ui/core/halt\napi/core/system/halt",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-firewall-general",
+        "name": "Diagnostics: Log: Firewall: General",
+        "match": "ui/diagnostics/log/core/firewall/*\napi/diagnostics/log/core/firewall/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-firewall-dynamic",
+        "name": "Diagnostics: Logs: Firewall: Live View",
+        "match": "ui/diagnostics/firewall/log*\napi/diagnostics/firewall/stream_log\napi/diagnostics/firewall/log*\napi/diagnostics/interface/get_interface_names\napi/diagnostics/dns/reverse_lookup*\napi/diagnostics/lvtemplate/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-firewall-plain",
+        "name": "Diagnostics: Logs: Firewall: Plain View",
+        "match": "ui/diagnostics/log/core/filter/*\napi/diagnostics/log/core/filter/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-firewall-summary",
+        "name": "Diagnostics: Logs: Firewall: Summary View",
+        "match": "ui/diagnostics/firewall/stats*\napi/diagnostics/firewall/stats*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-gateways",
+        "name": "Diagnostics: Logs: Gateways",
+        "match": "ui/diagnostics/log/core/gateways/*\napi/diagnostics/log/core/gateways/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-system",
+        "name": "Diagnostics: Logs: System",
+        "match": "ui/diagnostics/log/core/configd/*\napi/diagnostics/log/core/configd/*\nui/diagnostics/log/core/system/*\napi/diagnostics/log/core/system/*\nui/diagnostics/log/core/lighttpd/*\napi/diagnostics/log/core/lighttpd/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-ndptable",
+        "name": "Diagnostics: NDP Table",
+        "match": "ui/diagnostics/interface/ndp/*\napi/diagnostics/interface/get_ndp*\napi/diagnostics/interface/search_ndp*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-netflow",
+        "name": "Diagnostics: Netflow configuration",
+        "match": "ui/diagnostics/netflow/*\napi/diagnostics/netflow/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-netstat",
+        "name": "Diagnostics: Netstat",
+        "match": "ui/diagnostics/interface/netstat/*\napi/diagnostics/interface/get_interface_statistics*\napi/diagnostics/interface/get_protocol_statistics*\napi/diagnostics/interface/get_socket_statistics*\napi/diagnostics/interface/get_bpf_statistics*\napi/diagnostics/interface/get_memory_statistics*\napi/diagnostics/interface/get_netisr_statistics*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-networkinsight",
+        "name": "Diagnostics: Network Insight",
+        "match": "ui/diagnostics/networkinsight/*\napi/diagnostics/networkinsight/*\napi/diagnostics/dns/reverse_lookup*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-packetcapture",
+        "name": "Diagnostics: Packet Capture",
+        "match": "ui/diagnostics/packet_capture\napi/diagnostics/packet_capture/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-tables",
+        "name": "Diagnostics: PF Table IP addresses",
+        "match": "ui/firewall/alias_util/*\napi/firewall/alias_util/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-ping",
+        "name": "Diagnostics: Ping",
+        "match": "ui/diagnostics/ping\napi/diagnostics/ping/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-rebootsystem",
+        "name": "Diagnostics: Reboot System",
+        "match": "ui/core/reboot\napi/core/system/reboot",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-routingtables",
+        "name": "Diagnostics: Routing tables",
+        "match": "ui/diagnostics/interface/routes/*\napi/diagnostics/interface/get_routes*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-limiter-info",
+        "name": "Diagnostics: Shaper status",
+        "match": "ui/trafficshaper/service/statistics/*\napi/trafficshaper/service/statistics/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-showstates",
+        "name": "Diagnostics: Show States",
+        "match": "ui/diagnostics/firewall/states*\napi/diagnostics/firewall/query_states*\napi/diagnostics/firewall/del_state*\napi/diagnostics/firewall/kill_states*\napi/diagnostics/firewall/flush_sources*\napi/diagnostics/firewall/flush_states*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-system-activity",
+        "name": "Diagnostics: System Activity",
+        "match": "ui/diagnostics/activity/*\napi/diagnostics/activity/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-health",
+        "name": "Diagnostics: System Health",
+        "match": "ui/diagnostics/systemhealth/*\napi/diagnostics/systemhealth/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-testport",
+        "name": "Diagnostics: Test Port",
+        "match": "ui/diagnostics/portprobe*\napi/diagnostics/portprobe/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-traceroute",
+        "name": "Diagnostics: Traceroute",
+        "match": "ui/diagnostics/traceroute*\napi/diagnostics/traceroute/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-alias-edit",
+        "name": "Firewall: Alias: Edit",
+        "match": "ui/firewall/alias/*\napi/firewall/alias/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-aliases",
+        "name": "Firewall: Aliases",
+        "match": "ui/firewall/alias/*\napi/firewall/alias/export\napi/firewall/alias/search*\napi/firewall/alias/list*\napi/firewall/alias/get*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-categories",
+        "name": "Firewall: Categories",
+        "match": "ui/firewall/category/*\napi/firewall/category/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-groups-edit",
+        "name": "Firewall: Groups",
+        "match": "ui/firewall/group\napi/firewall/group/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-nat-1-1-edit",
+        "name": "Firewall: NAT: 1:1",
+        "match": "ui/firewall/one_to_one/*\napi/firewall/one_to_one/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-nat-portforward-edit",
+        "name": "Firewall: NAT: Destination NAT",
+        "match": "ui/firewall/d_nat/*\napi/firewall/d_nat/*\napi/firewall/category/search_item*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-nat-npt",
+        "name": "Firewall: NAT: NPTv6",
+        "match": "ui/firewall/npt/*\napi/firewall/npt/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-nat-outbound",
+        "name": "Firewall: NAT: Outbound",
+        "match": "firewall_nat_out.php*\napi/firewall/category/search_item*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-nat-outbound-edit",
+        "name": "Firewall: NAT: Outbound: Edit",
+        "match": "firewall_nat_out_edit.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-filter-snat-api",
+        "name": "Firewall: NAT: Source NAT",
+        "match": "ui/firewall/source_nat/*\napi/firewall/source_nat/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-scrub",
+        "name": "Firewall: Normalization",
+        "match": "firewall_scrub.php*\nfirewall_scrub_edit.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-rules",
+        "name": "Firewall: Rules",
+        "match": "firewall_rules.php*\napi/firewall/category/search_item*\napi/firewall/filter_util/rule_stats*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-filter-api",
+        "name": "Firewall: Rules [new]",
+        "match": "ui/firewall/filter/*\napi/firewall/filter/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-rules-edit",
+        "name": "Firewall: Rules: Edit",
+        "match": "firewall_rules_edit.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-schedules",
+        "name": "Firewall: Schedules",
+        "match": "firewall_schedule.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-schedules-edit",
+        "name": "Firewall: Schedules: Edit",
+        "match": "firewall_schedule_edit.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-trafficshaper",
+        "name": "Firewall: Shaper",
+        "match": "ui/trafficshaper/*\napi/trafficshaper/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-assignnetworkports",
+        "name": "Interfaces: Assign network ports",
+        "match": "ui/interfaces/assignment\napi/interfaces/assignment/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-bridge-edit",
+        "name": "Interfaces: Bridge",
+        "match": "ui/interfaces/bridge\napi/interfaces/bridge_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-dns_diagnostics",
+        "name": "Interfaces: Diagnostics: DNS Lookup",
+        "match": "ui/diagnostics/dns_diagnostics\napi/diagnostics/dns_diagnostics/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-gif-edit",
+        "name": "Interfaces: GIF",
+        "match": "ui/interfaces/gif\nui/interfaces/gif_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-gre-edit",
+        "name": "Interfaces: GRE",
+        "match": "ui/interfaces/gre\nui/interfaces/gre_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-lagg-edit",
+        "name": "Interfaces: LAGG: Edit",
+        "match": "ui/interfaces/lagg\napi/interfaces/lagg_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-loopback",
+        "name": "Interfaces: Loopback",
+        "match": "ui/interfaces/loopback\napi/interfaces/loopback_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-neighbor",
+        "name": "Interfaces: Neighbors",
+        "match": "ui/interfaces/neighbor\napi/interfaces/neighbor/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-hostdiscovery",
+        "name": "Interfaces: Neighbors: Automatic discovery",
+        "match": "ui/hostdiscovery/settings\napi/hostdiscovery/settings/*\napi/hostdiscovery/service/*\nui/hostdiscovery/settings",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-hostdiscovery",
+        "name": "Interfaces: Neighbors: Discovery Log",
+        "match": "ui/diagnostics/log/core/hostdiscovery/*\napi/diagnostics/log/core/hostdiscovery/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-ppps",
+        "name": "Interfaces: PPPs",
+        "match": "interfaces_ppps.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-ppps-edit",
+        "name": "Interfaces: PPPs: Edit",
+        "match": "interfaces_ppps_edit.php*\ngetserviceproviders.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-advanced-network",
+        "name": "Interfaces: Settings",
+        "match": "ui/interfaces/settings\napi/interfaces/settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-firewall-virtualipaddress-edit",
+        "name": "Interfaces: Virtual IPs: Settings",
+        "match": "ui/interfaces/vip\napi/interfaces/vip_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-carp",
+        "name": "Interfaces: Virtual IPs: Status",
+        "match": "ui/diagnostics/interface/vip\napi/diagnostics/interface/carp_status/*\napi/diagnostics/interface/get_vip_status\napi/diagnostics/interface/get_pfsync_nodes",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-vlan-edit",
+        "name": "Interfaces: VLAN",
+        "match": "ui/interfaces/vlan\napi/interfaces/vlan_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-vxlan",
+        "name": "Interfaces: VXLAN",
+        "match": "ui/interfaces/vxlan\napi/interfaces/vxlan_settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces",
+        "name": "Interfaces: WAN",
+        "match": "interfaces.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-wireless",
+        "name": "Interfaces: Wireless",
+        "match": "interfaces_wireless.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-interfaces-wireless-edit",
+        "name": "Interfaces: Wireless edit",
+        "match": "interfaces_wireless_edit.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-login-logout",
+        "name": "Lobby: Dashboard",
+        "match": "index.php*\nui/core/dashboard\napi/core/dashboard/*\napi/diagnostics/cpu_usage/*\napi/diagnostics/firewall/pf_states\napi/diagnostics/system/system_disk\napi/diagnostics/system/system_information\napi/diagnostics/system/system_resources\napi/diagnostics/system/system_temperature\napi/diagnostics/system/system_time\napi/diagnostics/system/system_mbuf\napi/diagnostics/system/system_swap",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-license",
+        "name": "Lobby: License",
+        "match": "ui/core/license",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-usermanager-passwordmg",
+        "name": "Lobby: Password",
+        "match": "ui/user_portal\napi/user_portal/user/*\nsystem_usermanager_passwordmg.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-trafficgraph",
+        "name": "Reporting: Traffic",
+        "match": "ui/diagnostics/traffic\napi/diagnostics/traffic/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-captiveportal",
+        "name": "Services: Captive Portal",
+        "match": "ui/captiveportal/*\napi/captiveportal/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-dhcp-kea-ctrl-agent",
+        "name": "Services: DHCP: Kea Ctrl Agent",
+        "match": "ui/kea/dhcp/ctrl_agent\napi/kea/ctrl_agent/*\napi/kea/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-dhcp-kea-ddns",
+        "name": "Services: DHCP: Kea DDNS Agent",
+        "match": "ui/kea/dhcp/ddns\napi/kea/ddns/*\napi/kea/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-kea",
+        "name": "Services: DHCP: Kea Log File",
+        "match": "ui/diagnostics/log/core/kea/*\napi/diagnostics/log/core/kea/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-dhcp-kea-v4",
+        "name": "Services: DHCP: Kea(v4)",
+        "match": "ui/kea/dhcp/v4\nui/kea/dhcp/leases4\napi/kea/dhcpv4/*\napi/kea/leases4/*\napi/kea/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-dhcp-kea-v6",
+        "name": "Services: DHCP: Kea(v6)",
+        "match": "ui/kea/dhcp/v6\nui/kea/dhcp/leases6\napi/kea/dhcpv6/*\napi/kea/leases6/*\napi/kea/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dhcprelay",
+        "name": "Services: DHCRelay",
+        "match": "ui/dhcrelay/relay\napi/dhcrelay/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-opendns",
+        "name": "Services: DNS Filter",
+        "match": "services_opendns.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-dnsmasq",
+        "name": "Services: Dnsmasq DNS/DHCP: Log File",
+        "match": "ui/diagnostics/log/core/dnsmasq/*\napi/diagnostics/log/core/dnsmasq/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dnsforwarder",
+        "name": "Services: Dnsmasq DNS/DHCP: Settings",
+        "match": "ui/dnsmasq/*\napi/dnsmasq/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-ids",
+        "name": "Services: Intrusion Detection",
+        "match": "ui/ids/*\napi/ids/*\nui/diagnostics/log/core/suricata/*\napi/diagnostics/log/core/suricata/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-ntpd",
+        "name": "Services: NTP",
+        "match": "services_ntpd.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-ntp-gps",
+        "name": "Services: NTP GPS",
+        "match": "services_ntpd_gps.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-ntp-pps",
+        "name": "Services: NTP PPS",
+        "match": "services_ntpd_pps.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-router-advertisements",
+        "name": "Services: Router Advertisements: Settings",
+        "match": "ui/radvd/settings\napi/radvd/settings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-unbound",
+        "name": "Services: Unbound",
+        "match": "ui/unbound/*\napi/unbound/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dnsresolver-acls",
+        "name": "Services: Unbound DNS: Access Lists",
+        "match": "ui/unbound/acl\napi/unbound/acl/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dnsresolver-advanced",
+        "name": "Services: Unbound DNS: Advanced",
+        "match": "ui/unbound/advanced\napi/unbound/advanced/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dnsresolver-overrides",
+        "name": "Services: Unbound DNS: Edit Host and Domain Override",
+        "match": "ui/unbound/overrides\napi/unbound/settings/search_host_override/*\napi/unbound/settings/get_host_override/*\napi/unbound/settings/set_host_override/*\napi/unbound/settings/add_host_override/*\napi/unbound/settings/del_host_override/*\napi/unbound/settings/toggle_host_override/*\napi/unbound/settings/search_host_alias/*\napi/unbound/settings/get_host_alias/*\napi/unbound/settings/set_host_alias/*\napi/unbound/settings/add_host_alias/*\napi/unbound/settings/del_host_alias/*\napi/unbound/settings/toggle_host_alias/*\napi/unbound/settings/search_domain_override/*\napi/unbound/settings/get_domain_override/*\napi/unbound/settings/set_domain_override/*\napi/unbound/settings/add_domain_override/*\napi/unbound/settings/del_domain_override/*\napi/unbound/settings/toggle_domain_override/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-dnsresolver",
+        "name": "Services: Unbound DNS: General",
+        "match": "ui/unbound/general\napi/unbound/general/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-resolver",
+        "name": "Services: Unbound DNS: Log File",
+        "match": "ui/diagnostics/log/core/resolver/*\napi/diagnostics/log/core/resolver/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-dnsoverview",
+        "name": "Status: DNS Overview",
+        "match": "ui/unbound/overview*\napi/unbound/overview*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-habackup",
+        "name": "Status: HA backup",
+        "match": "ui/core/hasync_status\napi/core/hasync_status/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-interfaces",
+        "name": "Status: Interfaces",
+        "match": "ui/interfaces/overview\napi/interfaces/overview/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-ipsec",
+        "name": "Status: IPsec",
+        "match": "ui/ipsec/sessions\napi/ipsec/sessions/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-ipsec-leases",
+        "name": "Status: IPsec: Leasespage",
+        "match": "ui/ipsec/leases\napi/ipsec/leases/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-ipsec-sad",
+        "name": "Status: IPsec: SAD",
+        "match": "ui/ipsec/sad\napi/ipsec/sad/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-ipsec-spd",
+        "name": "Status: IPsec: SPD",
+        "match": "ui/ipsec/spd\napi/ipsec/spd/*\napi/ipsec/manual_spd/*\napi/ipsec/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-ntp",
+        "name": "Status: NTP",
+        "match": "ui/ntpd/status/*\napi/ntpd/service/status",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-openvpn",
+        "name": "Status: OpenVPN",
+        "match": "ui/openvpn/status\napi/openvpn/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-services",
+        "name": "Status: Services",
+        "match": "ui/core/service\napi/core/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-portalauth",
+        "name": "Status: System logs: Captive portal",
+        "match": "ui/diagnostics/log/core/portalauth/*\napi/diagnostics/log/core/portalauth/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-ipsecvpn",
+        "name": "Status: System logs: IPsec VPN",
+        "match": "ui/diagnostics/log/core/ipsec/*\napi/diagnostics/log/core/ipsec/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-ntpd",
+        "name": "Status: System logs: NTP",
+        "match": "ui/diagnostics/log/core/ntpd/*\napi/diagnostics/log/core/ntpd/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-openvpn",
+        "name": "Status: System logs: OpenVPN",
+        "match": "ui/diagnostics/log/core/openvpn/*\napi/diagnostics/log/core/openvpn/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-ppp",
+        "name": "Status: System logs: PPP",
+        "match": "ui/diagnostics/log/core/ppp/*\napi/diagnostics/log/core/ppp/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-routing",
+        "name": "Status: System logs: Routing",
+        "match": "ui/diagnostics/log/core/routing/*\napi/diagnostics/log/core/routing/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-status-systemlogs-wireless",
+        "name": "Status: System logs: Wireless",
+        "match": "ui/diagnostics/log/core/wireless/*\napi/diagnostics/log/core/wireless/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-wirelessstatus",
+        "name": "Status: Wireless",
+        "match": "status_wireless.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-usermanager",
+        "name": "System: Access: Management",
+        "match": "ui/auth/user\napi/auth/user/*\nui/auth/group\napi/auth/group/*\nui/auth/priv\napi/auth/priv/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-advanced-admin",
+        "name": "System: Advanced: Admin Access Page",
+        "match": "system_advanced_admin.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-advanced-firewall",
+        "name": "System: Advanced: Firewall and NAT",
+        "match": "system_advanced_firewall.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-advanced-misc",
+        "name": "System: Advanced: Miscellaneous",
+        "match": "system_advanced_misc.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-advanced-sysctl",
+        "name": "System: Advanced: Tunables",
+        "match": "ui/core/tunables\napi/core/tunables/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-authservers",
+        "name": "System: Authentication Servers",
+        "match": "system_authservers.php*\nsystem_usermanager_settings_ldapacpicker.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-camanager",
+        "name": "System: CA Manager",
+        "match": "ui/trust/ca\napi/trust/ca/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-certmanager",
+        "name": "System: Certificate Manager",
+        "match": "ui/trust/cert\napi/trust/cert/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-backup-restore",
+        "name": "System: Configuration: Backups",
+        "match": "diag_backup.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-wizard-system",
+        "name": "System: Configuration: Wizard",
+        "match": "ui/core/initial_setup\napi/core/initial_setup/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-crash-reporter",
+        "name": "System: Crash Reporter",
+        "match": "crash_reporter.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-crlmanager",
+        "name": "System: CRL Manager",
+        "match": "ui/trust/crl\napi/trust/crl/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "user-config-readonly",
+        "name": "System: Deny config write",
+        "match": "",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-firmware-manualupdate",
+        "name": "System: Firmware",
+        "match": "ui/core/firmware/*\napi/core/firmware/*\nui/diagnostics/log/core/pkg/*\napi/diagnostics/log/core/pkg/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-gatewaygroups",
+        "name": "System: Gateway Groups",
+        "match": "ui/routing/groups\napi/routing/groupsettings/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-gateways",
+        "name": "System: Gateways",
+        "match": "ui/routing/configuration\napi/routing/settings/*\napi/routes/gateway/status",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-generalsetup",
+        "name": "System: General Setup",
+        "match": "system_general.php*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-hasync",
+        "name": "System: High Availability",
+        "match": "ui/core/hasync\napi/core/hasync/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-cron",
+        "name": "System: Settings: Cron",
+        "match": "ui/cron/*\napi/cron/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-diagnostics-logs-settings-targets",
+        "name": "System: Settings: Logging",
+        "match": "ui/syslog\napi/syslog/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-snapshots",
+        "name": "System: Snapshots",
+        "match": "ui/core/snapshots\napi/core/snapshots/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-staticroutes",
+        "name": "System: Static Routes",
+        "match": "ui/routes/*\napi/routes/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-system-status",
+        "name": "System: Status",
+        "match": "api/core/system/status*\napi/core/system/dismiss_status",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-vpn-ipsec-connections",
+        "name": "VPN: IPsec: Connections",
+        "match": "ui/ipsec/connections\nui/ipsec/connections/settings\nui/ipsec/vti\napi/ipsec/connections/*\napi/ipsec/pools/*\napi/ipsec/service/*\napi/ipsec/vti/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-vpn-ipsec-editkeys",
+        "name": "VPN: IPsec: Edit Pre-Shared Keys",
+        "match": "ui/ipsec/pre_shared_keys\napi/ipsec/pre_shared_keys/*\napi/ipsec/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-vpn-ipsec-keypairs",
+        "name": "VPN: IPsec: Key Pairs",
+        "match": "ui/ipsec/key_pairs/*\napi/ipsec/key_pairs/*\napi/ipsec/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-openvpn-client-export",
+        "name": "VPN: OpenVPN: Client Export Utility",
+        "match": "ui/openvpn/export/*\napi/openvpn/export/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-openvpn-csc",
+        "name": "VPN: OpenVPN: Client Specific Override",
+        "match": "ui/openvpn/client_overwrites\napi/openvpn/client_overwrites/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-openvpn-instances",
+        "name": "VPN: OpenVPN: Instances",
+        "match": "ui/openvpn/instances\napi/openvpn/instances/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-wireguard-config",
+        "name": "VPN: WireGuard: Configuration",
+        "match": "ui/wireguard/*\napi/wireguard/server/*\napi/wireguard/client/*\napi/wireguard/general/*\napi/wireguard/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-wireguard-logs",
+        "name": "VPN: WireGuard: Log",
+        "match": "ui/diagnostics/log/core/wireguard/*\napi/diagnostics/log/core/wireguard/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-wireguard-diagnostics",
+        "name": "VPN: WireGuard: Status",
+        "match": "ui/wireguard/diagnostics/*\napi/wireguard/service/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-services-monit",
+        "name": "WebCfg - Services: Monit System Monitoring page",
+        "match": "ui/monit/*\napi/monit/service/*\napi/monit/settings/*\napi/monit/status/*",
+        "users": [],
+        "groups": []
+      },
+      {
+        "id": "page-xmlrpclibrary",
+        "name": "XMLRPC Library",
+        "match": "xmlrpc.php*",
+        "users": [],
+        "groups": []
+      }
+    ]
+  },
+  "/api/unbound/settings/get": {
+    "unbound": {
+      "general": {
+        "enabled": "1",
+        "port": "53",
+        "stats": "0",
+        "active_interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 0
+          }
+        },
+        "dnssec": "0",
+        "dns64": "0",
+        "dns64prefix": "",
+        "noarecords": "0",
+        "regdhcp": "0",
+        "regdhcpdomain": "",
+        "regdhcpstatic": "0",
+        "noreglladdr6": "0",
+        "noregrecords": "0",
+        "txtsupport": "0",
+        "cacheflush": "0",
+        "safesearch": "0",
+        "local_zone_type": {
+          "transparent": {
+            "value": "transparent",
+            "selected": 1
+          },
+          "always_nxdomain": {
+            "value": "always_nxdomain",
+            "selected": 0
+          },
+          "always_refuse": {
+            "value": "always_refuse",
+            "selected": 0
+          },
+          "always_transparent": {
+            "value": "always_transparent",
+            "selected": 0
+          },
+          "deny": {
+            "value": "deny",
+            "selected": 0
+          },
+          "inform": {
+            "value": "inform",
+            "selected": 0
+          },
+          "inform_deny": {
+            "value": "inform_deny",
+            "selected": 0
+          },
+          "nodefault": {
+            "value": "nodefault",
+            "selected": 0
+          },
+          "refuse": {
+            "value": "refuse",
+            "selected": 0
+          },
+          "static": {
+            "value": "static",
+            "selected": 0
+          },
+          "typetransparent": {
+            "value": "typetransparent",
+            "selected": 0
+          }
+        },
+        "outgoing_interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 0
+          }
+        },
+        "enable_wpad": "0"
+      },
+      "advanced": {
+        "hideidentity": "0",
+        "hideversion": "0",
+        "prefetch": "0",
+        "prefetchkey": "0",
+        "dnssecstripped": "0",
+        "belownxdomain": "1",
+        "aggressivensec": "1",
+        "serveexpired": "0",
+        "serveexpiredreplyttl": "",
+        "serveexpiredttl": "",
+        "serveexpiredttlreset": "0",
+        "serveexpiredclienttimeout": "",
+        "qnameminstrict": "0",
+        "extendedstatistics": "0",
+        "logqueries": "0",
+        "logreplies": "0",
+        "logtagqueryreply": "0",
+        "logservfail": "0",
+        "loglocalactions": "0",
+        "logverbosity": [
+          {
+            "value": "Level 0",
+            "selected": 0
+          },
+          {
+            "value": "Level 1 (Default)",
+            "selected": 1
+          },
+          {
+            "value": "Level 2",
+            "selected": 0
+          },
+          {
+            "value": "Level 3",
+            "selected": 0
+          },
+          {
+            "value": "Level 4",
+            "selected": 0
+          },
+          {
+            "value": "Level 5",
+            "selected": 0
+          }
+        ],
+        "valloglevel": [
+          {
+            "value": "Level 0 (Default)",
+            "selected": 1
+          },
+          {
+            "value": "Level 1",
+            "selected": 0
+          },
+          {
+            "value": "Level 2",
+            "selected": 0
+          }
+        ],
+        "privatedomain": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "privateaddress": {
+          "0.0.0.0/8": {
+            "value": "0.0.0.0/8",
+            "selected": 1
+          },
+          "10.0.0.0/8": {
+            "value": "10.0.0.0/8",
+            "selected": 1
+          },
+          "100.64.0.0/10": {
+            "value": "100.64.0.0/10",
+            "selected": 1
+          },
+          "169.254.0.0/16": {
+            "value": "169.254.0.0/16",
+            "selected": 1
+          },
+          "172.16.0.0/12": {
+            "value": "172.16.0.0/12",
+            "selected": 1
+          },
+          "192.0.2.0/24": {
+            "value": "192.0.2.0/24",
+            "selected": 1
+          },
+          "192.168.0.0/16": {
+            "value": "192.168.0.0/16",
+            "selected": 1
+          },
+          "198.18.0.0/15": {
+            "value": "198.18.0.0/15",
+            "selected": 1
+          },
+          "198.51.100.0/24": {
+            "value": "198.51.100.0/24",
+            "selected": 1
+          },
+          "203.0.113.0/24": {
+            "value": "203.0.113.0/24",
+            "selected": 1
+          },
+          "233.252.0.0/24": {
+            "value": "233.252.0.0/24",
+            "selected": 1
+          },
+          "::1/128": {
+            "value": "::1/128",
+            "selected": 1
+          },
+          "2001:db8::/32": {
+            "value": "2001:db8::/32",
+            "selected": 1
+          },
+          "fc00::/8": {
+            "value": "fc00::/8",
+            "selected": 1
+          },
+          "fd00::/8": {
+            "value": "fd00::/8",
+            "selected": 1
+          },
+          "fe80::/10": {
+            "value": "fe80::/10",
+            "selected": 1
+          }
+        },
+        "insecuredomain": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "msgcachesize": "",
+        "rrsetcachesize": "",
+        "outgoingnumtcp": "",
+        "incomingnumtcp": "",
+        "numqueriesperthread": "",
+        "outgoingrange": "",
+        "jostletimeout": "",
+        "discardtimeout": "",
+        "cachemaxttl": "",
+        "cachemaxnegativettl": "",
+        "cacheminttl": "",
+        "infrahostttl": "",
+        "infrakeepprobing": "0",
+        "infracachenumhosts": "",
+        "unwantedreplythreshold": ""
+      },
+      "acls": {
+        "default_action": {
+          "allow": {
+            "value": "Allow",
+            "selected": 1
+          },
+          "deny": {
+            "value": "Deny",
+            "selected": 0
+          },
+          "refuse": {
+            "value": "Refuse",
+            "selected": 0
+          }
+        },
+        "acl": []
+      },
+      "dnsbl": {
+        "blocklist": []
+      },
+      "forwarding": {
+        "enabled": "0"
+      },
+      "dots": {
+        "dot": {
+          "3110db64-2d25-4dad-bfb1-fb581dd017c1": {
+            "enabled": "1",
+            "type": {
+              "dot": {
+                "value": "DNS over TLS",
+                "selected": 0
+              },
+              "forward": {
+                "value": "Forward",
+                "selected": 1
+              }
+            },
+            "domain": "internal",
+            "server": "127.0.0.1",
+            "port": "53053",
+            "verify": "",
+            "forward_tcp_upstream": "0",
+            "forward_first": "0",
+            "description": "Forward default domain to Dnsmasq DHCP"
+          }
+        }
+      },
+      "hosts": {
+        "host": []
+      },
+      "aliases": {
+        "alias": []
+      }
+    }
+  },
+  "/api/unbound/settings/searchHostOverride": {
+    "rows": [],
+    "rowCount": 0,
+    "total": 0,
+    "current": 1
+  },
+  "/api/unbound/settings/getHostOverride": {
+    "host": {
+      "enabled": "1",
+      "hostname": "",
+      "domain": "",
+      "rr": {
+        "A": {
+          "value": "A (IPv4 address)",
+          "selected": 1
+        },
+        "AAAA": {
+          "value": "AAAA (IPv6 address)",
+          "selected": 0
+        },
+        "MX": {
+          "value": "MX (mail server)",
+          "selected": 0
+        },
+        "TXT": {
+          "value": "TXT (text)",
+          "selected": 0
+        }
+      },
+      "mxprio": "",
+      "mx": "",
+      "ttl": "",
+      "server": "",
+      "txtdata": "",
+      "addptr": "1",
+      "aliases": {
+        "": {
+          "value": "",
+          "selected": 1
+        }
+      },
+      "description": ""
+    }
+  },
+  "/api/kea/dhcpv4/get": {
+    "dhcpv4": {
+      "general": {
+        "enabled": "0",
+        "manual_config": "0",
+        "interfaces": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 0
+          }
+        },
+        "service_sockets_max_retries": "",
+        "service_sockets_retry_wait_time": "",
+        "valid_lifetime": "4000",
+        "decline_probation_period": "",
+        "fwrules": "1",
+        "dhcp_socket_type": {
+          "udp": {
+            "value": "udp",
+            "selected": 0
+          },
+          "raw": {
+            "value": "raw",
+            "selected": 1
+          }
+        },
+        "compatibility": {
+          "exclude-first-last-24": {
+            "value": "exclude-first-last-24",
+            "selected": 0
+          },
+          "ignore-dhcp-server-identifier": {
+            "value": "ignore-dhcp-server-identifier",
+            "selected": 0
+          },
+          "ignore-rai-link-selection": {
+            "value": "ignore-rai-link-selection",
+            "selected": 0
+          },
+          "lenient-option-parsing": {
+            "value": "lenient-option-parsing",
+            "selected": 0
+          }
+        }
+      },
+      "lexpire": {
+        "hold_reclaimed_time": "",
+        "reclaim_timer_wait_time": "",
+        "flush_reclaimed_timer_wait_time": "",
+        "max_reclaim_time": "",
+        "max_reclaim_leases": "",
+        "unwarned_reclaim_cycles": ""
+      },
+      "ha": {
+        "enabled": "0",
+        "this_server_name": "",
+        "max_unacked_clients": "2",
+        "%this_server_name": "OPNsense"
+      }
+    }
+  },
+  "/api/kea/dhcpv4/getSubnet": {
+    "subnet4": {
+      "subnet": "",
+      "valid_lifetime": "",
+      "next_server": "",
+      "option_data_autocollect": "1",
+      "option_data": {
+        "domain_name_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "domain_search": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "routers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "static_routes": "",
+        "classless_static_route": "",
+        "domain_name": "",
+        "ntp_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "time_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "tftp_server_name": "",
+        "boot_file_name": "",
+        "v6_only_preferred": "",
+        "v4_dnr": ""
+      },
+      "option": [],
+      "match-client-id": "1",
+      "allocator": {
+        "": {
+          "value": "Default",
+          "selected": 1
+        },
+        "iterative": {
+          "value": "Iterative",
+          "selected": 0
+        },
+        "random": {
+          "value": "Random",
+          "selected": 0
+        },
+        "flq": {
+          "value": "Free Lease Queue",
+          "selected": 0
+        }
+      },
+      "pools": "",
+      "ddns_forward_zone": "",
+      "ddns_reverse_zone": "",
+      "ddns_qualifying_suffix": "",
+      "ddns_dns_server": "",
+      "ddns_dns_port": "",
+      "ddns_domain_key_name": "",
+      "ddns_domain_key_secret": "",
+      "ddns_domain_key_algorithm": {
+        "": {
+          "value": "None",
+          "selected": 1
+        },
+        "hmac-md5": {
+          "value": "hmac-md5",
+          "selected": 0
+        },
+        "hmac-sha1": {
+          "value": "hmac-sha1",
+          "selected": 0
+        },
+        "hmac-sha224": {
+          "value": "hmac-sha224",
+          "selected": 0
+        },
+        "hmac-sha256": {
+          "value": "hmac-sha256",
+          "selected": 0
+        },
+        "hmac-sha384": {
+          "value": "hmac-sha384",
+          "selected": 0
+        },
+        "hmac-sha512": {
+          "value": "hmac-sha512",
+          "selected": 0
+        }
+      },
+      "ddns_override_no_update": "0",
+      "ddns_override_client_update": "0",
+      "ddns_update_on_renew": "0",
+      "ddns_conflict_resolution_mode": {
+        "": {
+          "value": "check-with-dhcid (default)",
+          "selected": 1
+        },
+        "no-check-with-dhcid": {
+          "value": "no-check-with-dhcid",
+          "selected": 0
+        },
+        "check-exists-with-dhcid": {
+          "value": "check-exists-with-dhcid",
+          "selected": 0
+        },
+        "no-check-without-dhcid": {
+          "value": "no-check-without-dhcid",
+          "selected": 0
+        }
+      },
+      "description": ""
+    }
+  },
+  "/api/kea/dhcpv4/searchSubnet": {
+    "rows": [],
+    "rowCount": 0,
+    "total": 0,
+    "current": 1
+  },
+  "/api/kea/dhcpv4/searchReservation": {
+    "rows": [],
+    "rowCount": 0,
+    "total": 0,
+    "current": 1
+  },
+  "/api/kea/dhcpv4/getReservation": {
+    "reservation": {
+      "subnet": [],
+      "ip_address": "",
+      "hw_address": "",
+      "client_id": "",
+      "hostname": "",
+      "description": "",
+      "next_server": "",
+      "option_data": {
+        "domain_name_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "domain_search": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "routers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "static_routes": "",
+        "classless_static_route": "",
+        "domain_name": "",
+        "ntp_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "time_servers": {
+          "": {
+            "value": "",
+            "selected": 1
+          }
+        },
+        "tftp_server_name": "",
+        "boot_file_name": ""
+      },
+      "option": []
+    }
+  }
+}

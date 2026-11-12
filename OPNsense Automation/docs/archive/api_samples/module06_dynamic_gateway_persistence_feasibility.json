@@ -1,0 +1,159 @@
+{
+  "decision": "UNSAFE_TO_CREATE_TEST_GATEWAY",
+  "production_gateways": [
+    {
+      "defaultgw": true,
+      "delay": "~",
+      "descr": "Interface OPT1_DHCP Gateway",
+      "disabled": false,
+      "dynamic": true,
+      "gateway": "192.168.0.1",
+      "gateway_interface": false,
+      "if": "vtnet2",
+      "interface": "opt1",
+      "interface_descr": "OPT1",
+      "ipprotocol": "inet",
+      "label_class": "fa fa-plug text-success",
+      "loss": "~",
+      "monitor_disable": "1",
+      "monitor_noroute": "0",
+      "name": "OPT1_DHCP",
+      "priority": 254,
+      "status": "Online",
+      "stddev": "~",
+      "upstream": false,
+      "uuid": "OPT1_DHCP",
+      "virtual": true,
+      "weight": "1"
+    },
+    {
+      "defaultgw": false,
+      "delay": "~",
+      "descr": "Interface WAN_DHCP Gateway",
+      "disabled": false,
+      "dynamic": true,
+      "gateway": "192.168.0.1",
+      "gateway_interface": false,
+      "if": "vtnet0",
+      "interface": "wan",
+      "interface_descr": "WAN",
+      "ipprotocol": "inet",
+      "label_class": "fa fa-plug text-success",
+      "loss": "~",
+      "monitor_disable": "1",
+      "monitor_noroute": "0",
+      "name": "WAN_DHCP",
+      "priority": 254,
+      "status": "Online",
+      "stddev": "~",
+      "upstream": false,
+      "uuid": "WAN_DHCP",
+      "virtual": true,
+      "weight": "1"
+    }
+  ],
+  "production_groups": [
+    {
+      "%item": "WAN_DHCP - 192.168.0.1",
+      "%item2": "OPT1_DHCP - 192.168.0.1",
+      "%trigger": "Member Down",
+      "descr": "Managed by OPNsense automation Module 05",
+      "gateways": {
+        "1": [
+          {
+            "address": "192.168.0.1",
+            "delay": "~",
+            "label": "success",
+            "loss": "~",
+            "monitor": "~",
+            "name": "WAN_DHCP",
+            "status": "none",
+            "status_translated": "Online",
+            "stddev": "~"
+          }
+        ],
+        "2": [
+          {
+            "address": "192.168.0.1",
+            "delay": "~",
+            "label": "success",
+            "loss": "~",
+            "monitor": "~",
+            "name": "OPT1_DHCP",
+            "status": "none",
+            "status_translated": "Online",
+            "stddev": "~"
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "item": "WAN_DHCP",
+      "item2": "OPT1_DHCP",
+      "item3": "",
+      "item4": "",
+      "item5": "",
+      "name": "100MTATA_Th_40MAIRTEL",
+      "poolopts": "",
+      "trigger": "down",
+      "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+    },
+    {
+      "%item": "OPT1_DHCP - 192.168.0.1",
+      "%item2": "WAN_DHCP - 192.168.0.1",
+      "%trigger": "Member Down",
+      "descr": "Managed by OPNsense automation Module 05",
+      "gateways": {
+        "1": [
+          {
+            "address": "192.168.0.1",
+            "delay": "~",
+            "label": "success",
+            "loss": "~",
+            "monitor": "~",
+            "name": "OPT1_DHCP",
+            "status": "none",
+            "status_translated": "Online",
+            "stddev": "~"
+          }
+        ],
+        "2": [
+          {
+            "address": "192.168.0.1",
+            "delay": "~",
+            "label": "success",
+            "loss": "~",
+            "monitor": "~",
+            "name": "WAN_DHCP",
+            "status": "none",
+            "status_translated": "Online",
+            "stddev": "~"
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "item": "OPT1_DHCP",
+      "item2": "WAN_DHCP",
+      "item3": "",
+      "item4": "",
+      "item5": "",
+      "name": "40MAIRTEL_Th_100MTATA",
+      "poolopts": "",
+      "trigger": "down",
+      "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+    }
+  ],
+  "reasons": [
+    "Interface wan is part of production topology and cannot be used for an isolated test.",
+    "Interface lan is part of production topology and cannot be used for an isolated test.",
+    "Interface opt1 is part of production topology and cannot be used for an isolated test.",
+    "Interface lo0 is system-only and not a valid isolated DHCP gateway test target.",
+    "Interface device enc0 is unassigned; creating/assigning it would be a state change outside this experiment.",
+    "Interface device pflog0 is unassigned; creating/assigning it would be a state change outside this experiment.",
+    "No non-production assigned interface with a dynamic DHCP gateway exists."
+  ],
+  "safe_candidates": []
+}

@@ -1,0 +1,37 @@
+{
+  "data": {
+    "duids": {
+      "current": "00:01:00:01:31:E9:04:35:BC:24:11:E5:37:B1",
+      "default": "XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX",
+      "en": "00:02:00:00:D2:6D:7D:1B:CC:8E:5D:BB:B5:14",
+      "ll": "00:03:00:01:BC:24:11:D8:68:B3",
+      "llt": "00:01:00:01:32:28:85:3B:BC:24:11:D8:68:B3",
+      "uuid": "00:04:05:A3:73:C8:F2:E6:6D:75:83:BB:B7:5F:04:EA:1F:7D"
+    },
+    "settings": {
+      "dhcp6_debug": "0",
+      "dhcp6_duid": "",
+      "dhcp6_norelease": "0",
+      "dhcp6_ratimeout": "10",
+      "disablechecksumoffloading": "1",
+      "disableipv6": "0",
+      "disablelargereceiveoffloading": "1",
+      "disablesegmentationoffloading": "1",
+      "disablevlanhwfilter": [
+        {
+          "selected": 0,
+          "value": "Enable VLAN Hardware Filtering"
+        },
+        {
+          "selected": 0,
+          "value": "Disable VLAN Hardware Filtering"
+        },
+        {
+          "selected": 1,
+          "value": "Leave default"
+        }
+      ]
+    }
+  },
+  "endpoint": "/api/interfaces/settings/get"
+}

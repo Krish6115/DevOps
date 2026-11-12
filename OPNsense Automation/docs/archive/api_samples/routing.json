@@ -1,0 +1,10 @@
+{
+  "routing": {
+    "data": {
+      "gateways": {
+        "gateway_item": []
+      }
+    },
+    "endpoint": "/api/routing/settings/get"
+  }
+}

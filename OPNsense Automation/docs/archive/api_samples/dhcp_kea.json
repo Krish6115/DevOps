@@ -1,0 +1,68 @@
+{
+  "data": {
+    "dhcpv4": {
+      "general": {
+        "compatibility": {
+          "exclude-first-last-24": {
+            "selected": 0,
+            "value": "exclude-first-last-24"
+          },
+          "ignore-dhcp-server-identifier": {
+            "selected": 0,
+            "value": "ignore-dhcp-server-identifier"
+          },
+          "ignore-rai-link-selection": {
+            "selected": 0,
+            "value": "ignore-rai-link-selection"
+          },
+          "lenient-option-parsing": {
+            "selected": 0,
+            "value": "lenient-option-parsing"
+          }
+        },
+        "decline_probation_period": "",
+        "dhcp_socket_type": {
+          "raw": {
+            "selected": 1,
+            "value": "raw"
+          },
+          "udp": {
+            "selected": 0,
+            "value": "udp"
+          }
+        },
+        "enabled": "0",
+        "fwrules": "1",
+        "interfaces": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "manual_config": "0",
+        "service_sockets_max_retries": "",
+        "service_sockets_retry_wait_time": "",
+        "valid_lifetime": "4000"
+      },
+      "ha": {
+        "%this_server_name": "OPNsense",
+        "enabled": "0",
+        "max_unacked_clients": "2",
+        "this_server_name": ""
+      },
+      "lexpire": {
+        "flush_reclaimed_timer_wait_time": "",
+        "hold_reclaimed_time": "",
+        "max_reclaim_leases": "",
+        "max_reclaim_time": "",
+        "reclaim_timer_wait_time": "",
+        "unwarned_reclaim_cycles": ""
+      }
+    }
+  },
+  "endpoint": "/api/kea/dhcpv4/get"
+}

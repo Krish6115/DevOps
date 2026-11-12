@@ -1,0 +1,313 @@
+{
+  "changed": false,
+  "details": {
+    "plan": {
+      "api_paths": {
+        "add_subnet": "/api/kea/dhcpv4/addSubnet",
+        "delete_subnet": "/api/kea/dhcpv4/delSubnet/{uuid}",
+        "get": "/api/kea/dhcpv4/get",
+        "get_subnet_template": "/api/kea/dhcpv4/getSubnet",
+        "reconfigure": "/api/kea/service/reconfigure",
+        "search_subnet": "/api/kea/dhcpv4/searchSubnet",
+        "set_general": "/api/kea/dhcpv4/set",
+        "set_subnet": "/api/kea/dhcpv4/setSubnet/{uuid}"
+      },
+      "backend": "kea",
+      "changes": [
+        {
+          "current": "0",
+          "desired": "1",
+          "field": "enabled",
+          "payload_scope": "dhcpv4.general"
+        },
+        {
+          "current": [],
+          "desired_contains": "lan",
+          "field": "interfaces",
+          "payload_scope": "dhcpv4.general.interfaces"
+        },
+        {
+          "current": "4000",
+          "desired": "31536000",
+          "field": "valid_lifetime",
+          "payload_scope": "dhcpv4.general.valid_lifetime"
+        },
+        {
+          "decision": "CREATE",
+          "desired_subnet": "192.168.1.0/24",
+          "field": "subnet4",
+          "payload_scope": "subnet4"
+        }
+      ],
+      "conflicts": [],
+      "controlled_write_test": {
+        "reason": "No isolated non-production DHCP interface/subnet is configured for schema write lifecycle testing. LAN is production management path.",
+        "status": "UNSAFE_TO_CREATE_TEST_KEA_SUBNET"
+      },
+      "current_state": {
+        "backend": "kea",
+        "enabled": "0",
+        "interfaces": [],
+        "matching_subnet": "",
+        "matching_subnet_uuid": "",
+        "subnet_count": 0,
+        "valid_lifetime": "4000"
+      },
+      "desired_state": {
+        "backend": "kea",
+        "default_lease_time": "31536000",
+        "dns_servers": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "4.2.2.2"
+        ],
+        "enabled": "1",
+        "gateway": "192.168.1.1",
+        "interfaces": [
+          "lan"
+        ],
+        "max_lease_time": "31536001",
+        "range_end": "192.168.1.250",
+        "range_start": "192.168.1.220",
+        "subnet": "192.168.1.0/24"
+      },
+      "payloads": {
+        "add_subnet": {
+          "subnet4": {
+            "allocator": {
+              "": {
+                "selected": 1,
+                "value": "Default"
+              },
+              "flq": {
+                "selected": 0,
+                "value": "Free Lease Queue"
+              },
+              "iterative": {
+                "selected": 0,
+                "value": "Iterative"
+              },
+              "random": {
+                "selected": 0,
+                "value": "Random"
+              }
+            },
+            "ddns_conflict_resolution_mode": {
+              "": {
+                "selected": 1,
+                "value": "check-with-dhcid (default)"
+              },
+              "check-exists-with-dhcid": {
+                "selected": 0,
+                "value": "check-exists-with-dhcid"
+              },
+              "no-check-with-dhcid": {
+                "selected": 0,
+                "value": "no-check-with-dhcid"
+              },
+              "no-check-without-dhcid": {
+                "selected": 0,
+                "value": "no-check-without-dhcid"
+              }
+            },
+            "ddns_dns_port": "",
+            "ddns_dns_server": "",
+            "ddns_domain_key_algorithm": "<redacted>",
+            "ddns_domain_key_name": "<redacted>",
+            "ddns_domain_key_secret": "<redacted>",
+            "ddns_forward_zone": "",
+            "ddns_override_client_update": "0",
+            "ddns_override_no_update": "0",
+            "ddns_qualifying_suffix": "",
+            "ddns_reverse_zone": "",
+            "ddns_update_on_renew": "0",
+            "description": "LAN",
+            "match-client-id": "1",
+            "next_server": "",
+            "option": [],
+            "option_data": {
+              "boot_file_name": "",
+              "classless_static_route": "",
+              "domain_name": "localdomain",
+              "domain_name_servers": {
+                "": {
+                  "selected": 0,
+                  "value": ""
+                },
+                "4.2.2.2": {
+                  "selected": 1,
+                  "value": "4.2.2.2"
+                },
+                "8.8.4.4": {
+                  "selected": 1,
+                  "value": "8.8.4.4"
+                },
+                "8.8.8.8": {
+                  "selected": 1,
+                  "value": "8.8.8.8"
+                }
+              },
+              "domain_search": {
+                "": {
+                  "selected": 1,
+                  "value": ""
+                }
+              },
+              "ntp_servers": {
+                "": {
+                  "selected": 1,
+                  "value": ""
+                }
+              },
+              "routers": {
+                "": {
+                  "selected": 0,
+                  "value": ""
+                },
+                "192.168.1.1": {
+                  "selected": 1,
+                  "value": "192.168.1.1"
+                }
+              },
+              "static_routes": "",
+              "tftp_server_name": "",
+              "time_servers": {
+                "": {
+                  "selected": 1,
+                  "value": ""
+                }
+              },
+              "v4_dnr": "",
+              "v6_only_preferred": ""
+            },
+            "option_data_autocollect": "0",
+            "pools": "192.168.1.220-192.168.1.250",
+            "subnet": "192.168.1.0/24",
+            "valid_lifetime": "31536000"
+          }
+        },
+        "set_general": {
+          "dhcpv4": {
+            "general": {
+              "compatibility": {
+                "exclude-first-last-24": {
+                  "selected": 0,
+                  "value": "exclude-first-last-24"
+                },
+                "ignore-dhcp-server-identifier": {
+                  "selected": 0,
+                  "value": "ignore-dhcp-server-identifier"
+                },
+                "ignore-rai-link-selection": {
+                  "selected": 0,
+                  "value": "ignore-rai-link-selection"
+                },
+                "lenient-option-parsing": {
+                  "selected": 0,
+                  "value": "lenient-option-parsing"
+                }
+              },
+              "decline_probation_period": "",
+              "dhcp_socket_type": {
+                "raw": {
+                  "selected": 1,
+                  "value": "raw"
+                },
+                "udp": {
+                  "selected": 0,
+                  "value": "udp"
+                }
+              },
+              "enabled": "1",
+              "fwrules": "1",
+              "interfaces": {
+                "lan": {
+                  "selected": 1,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 0,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 0,
+                  "value": "WAN"
+                }
+              },
+              "manual_config": "0",
+              "service_sockets_max_retries": "",
+              "service_sockets_retry_wait_time": "",
+              "valid_lifetime": "31536000"
+            }
+          }
+        }
+      },
+      "rollback_plan": {
+        "general": "restore captured dhcpv4.general payload and reconfigure after explicit approval",
+        "subnet_create": "delete only a subnet UUID created by the same approved run after UUID/subnet/name verification",
+        "subnet_update": "restore captured subnet4 payload for the verified UUID"
+      },
+      "schema": {
+        "has_required_subnet_fields": true,
+        "option_data_fields": [
+          "boot_file_name",
+          "classless_static_route",
+          "domain_name",
+          "domain_name_servers",
+          "domain_search",
+          "ntp_servers",
+          "routers",
+          "static_routes",
+          "tftp_server_name",
+          "time_servers",
+          "v4_dnr",
+          "v6_only_preferred"
+        ],
+        "subnet4_fields": [
+          "allocator",
+          "ddns_conflict_resolution_mode",
+          "ddns_dns_port",
+          "ddns_dns_server",
+          "ddns_domain_key_algorithm",
+          "ddns_domain_key_name",
+          "ddns_domain_key_secret",
+          "ddns_forward_zone",
+          "ddns_override_client_update",
+          "ddns_override_no_update",
+          "ddns_qualifying_suffix",
+          "ddns_reverse_zone",
+          "ddns_update_on_renew",
+          "description",
+          "match-client-id",
+          "next_server",
+          "option",
+          "option_data",
+          "option_data_autocollect",
+          "pools",
+          "subnet",
+          "valid_lifetime"
+        ]
+      },
+      "status": "DRY_RUN_READY",
+      "warnings": [
+        {
+          "interface": "lan",
+          "message": "Kea has no DHCPv4 subnet/pool yet; dry-run plans a create operation using the verified subnet4 template.",
+          "type": "missing_kea_subnet"
+        },
+        {
+          "message": "OPNsense Kea exposes general/subnet valid_lifetime; pfSense deftime/maxtime cannot be represented as two separate fields in the verified Kea model.",
+          "type": "kea_lifetime_mapping"
+        }
+      ]
+    },
+    "verified_endpoints": [
+      "Documented OPNsense endpoint used: /api/kea/dhcpv4/get",
+      "Documented OPNsense endpoint used: /api/kea/dhcpv4/getSubnet",
+      "Documented OPNsense endpoint used: /api/kea/dhcpv4/searchSubnet"
+    ]
+  },
+  "message": "DHCP server plan generated; no writes performed.",
+  "module": "09_dhcp_server",
+  "status": "DRY_RUN"
+}

@@ -1,0 +1,1010 @@
+{
+  "current": 1,
+  "rowCount": 143,
+  "rows": [
+    {
+      "groups": [
+        "admins"
+      ],
+      "id": "page-all",
+      "match": "*",
+      "name": "All pages",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-arptable",
+      "match": "ui/diagnostics/interface/arp/*\napi/diagnostics/interface/get_arp*\napi/diagnostics/interface/search_arp*",
+      "name": "Diagnostics: ARP Table",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-authentication",
+      "match": "diag_authentication.php*",
+      "name": "Diagnostics: Authentication",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-configurationhistory",
+      "match": "ui/core/backup/history*\napi/core/backup/*",
+      "name": "Diagnostics: Configuration History",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-factorydefaults",
+      "match": "ui/core/defaults\napi/core/defaults/*",
+      "name": "Diagnostics: Factory defaults",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-system-pftop",
+      "match": "ui/diagnostics/firewall/pf_top*\napi/diagnostics/firewall/query_pf_top\napi/diagnostics/firewall/list_rule_ids",
+      "name": "Diagnostics: Firewall sessions",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-pf-info",
+      "match": "ui/diagnostics/firewall/statistics\napi/diagnostics/firewall/pf_statistics/*",
+      "name": "Diagnostics: Firewall statistics",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-haltsystem",
+      "match": "ui/core/halt\napi/core/system/halt",
+      "name": "Diagnostics: Halt system",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-firewall-general",
+      "match": "ui/diagnostics/log/core/firewall/*\napi/diagnostics/log/core/firewall/*",
+      "name": "Diagnostics: Log: Firewall: General",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-firewall-dynamic",
+      "match": "ui/diagnostics/firewall/log*\napi/diagnostics/firewall/stream_log\napi/diagnostics/firewall/log*\napi/diagnostics/interface/get_interface_names\napi/diagnostics/dns/reverse_lookup*\napi/diagnostics/lvtemplate/*",
+      "name": "Diagnostics: Logs: Firewall: Live View",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-firewall-plain",
+      "match": "ui/diagnostics/log/core/filter/*\napi/diagnostics/log/core/filter/*",
+      "name": "Diagnostics: Logs: Firewall: Plain View",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-firewall-summary",
+      "match": "ui/diagnostics/firewall/stats*\napi/diagnostics/firewall/stats*",
+      "name": "Diagnostics: Logs: Firewall: Summary View",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-gateways",
+      "match": "ui/diagnostics/log/core/gateways/*\napi/diagnostics/log/core/gateways/*",
+      "name": "Diagnostics: Logs: Gateways",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-system",
+      "match": "ui/diagnostics/log/core/configd/*\napi/diagnostics/log/core/configd/*\nui/diagnostics/log/core/system/*\napi/diagnostics/log/core/system/*\nui/diagnostics/log/core/lighttpd/*\napi/diagnostics/log/core/lighttpd/*",
+      "name": "Diagnostics: Logs: System",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-ndptable",
+      "match": "ui/diagnostics/interface/ndp/*\napi/diagnostics/interface/get_ndp*\napi/diagnostics/interface/search_ndp*",
+      "name": "Diagnostics: NDP Table",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-netflow",
+      "match": "ui/diagnostics/netflow/*\napi/diagnostics/netflow/*",
+      "name": "Diagnostics: Netflow configuration",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-netstat",
+      "match": "ui/diagnostics/interface/netstat/*\napi/diagnostics/interface/get_interface_statistics*\napi/diagnostics/interface/get_protocol_statistics*\napi/diagnostics/interface/get_socket_statistics*\napi/diagnostics/interface/get_bpf_statistics*\napi/diagnostics/interface/get_memory_statistics*\napi/diagnostics/interface/get_netisr_statistics*",
+      "name": "Diagnostics: Netstat",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-networkinsight",
+      "match": "ui/diagnostics/networkinsight/*\napi/diagnostics/networkinsight/*\napi/diagnostics/dns/reverse_lookup*",
+      "name": "Diagnostics: Network Insight",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-packetcapture",
+      "match": "ui/diagnostics/packet_capture\napi/diagnostics/packet_capture/*",
+      "name": "Diagnostics: Packet Capture",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-tables",
+      "match": "ui/firewall/alias_util/*\napi/firewall/alias_util/*",
+      "name": "Diagnostics: PF Table IP addresses",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-ping",
+      "match": "ui/diagnostics/ping\napi/diagnostics/ping/*",
+      "name": "Diagnostics: Ping",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-rebootsystem",
+      "match": "ui/core/reboot\napi/core/system/reboot",
+      "name": "Diagnostics: Reboot System",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-routingtables",
+      "match": "ui/diagnostics/interface/routes/*\napi/diagnostics/interface/get_routes*",
+      "name": "Diagnostics: Routing tables",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-limiter-info",
+      "match": "ui/trafficshaper/service/statistics/*\napi/trafficshaper/service/statistics/*",
+      "name": "Diagnostics: Shaper status",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-showstates",
+      "match": "ui/diagnostics/firewall/states*\napi/diagnostics/firewall/query_states*\napi/diagnostics/firewall/del_state*\napi/diagnostics/firewall/kill_states*\napi/diagnostics/firewall/flush_sources*\napi/diagnostics/firewall/flush_states*",
+      "name": "Diagnostics: Show States",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-system-activity",
+      "match": "ui/diagnostics/activity/*\napi/diagnostics/activity/*",
+      "name": "Diagnostics: System Activity",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-health",
+      "match": "ui/diagnostics/systemhealth/*\napi/diagnostics/systemhealth/*",
+      "name": "Diagnostics: System Health",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-testport",
+      "match": "ui/diagnostics/portprobe*\napi/diagnostics/portprobe/*",
+      "name": "Diagnostics: Test Port",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-traceroute",
+      "match": "ui/diagnostics/traceroute*\napi/diagnostics/traceroute/*",
+      "name": "Diagnostics: Traceroute",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-alias-edit",
+      "match": "ui/firewall/alias/*\napi/firewall/alias/*",
+      "name": "Firewall: Alias: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-aliases",
+      "match": "ui/firewall/alias/*\napi/firewall/alias/export\napi/firewall/alias/search*\napi/firewall/alias/list*\napi/firewall/alias/get*",
+      "name": "Firewall: Aliases",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-categories",
+      "match": "ui/firewall/category/*\napi/firewall/category/*",
+      "name": "Firewall: Categories",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-groups-edit",
+      "match": "ui/firewall/group\napi/firewall/group/*",
+      "name": "Firewall: Groups",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-nat-1-1-edit",
+      "match": "ui/firewall/one_to_one/*\napi/firewall/one_to_one/*",
+      "name": "Firewall: NAT: 1:1",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-nat-portforward-edit",
+      "match": "ui/firewall/d_nat/*\napi/firewall/d_nat/*\napi/firewall/category/search_item*",
+      "name": "Firewall: NAT: Destination NAT",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-nat-npt",
+      "match": "ui/firewall/npt/*\napi/firewall/npt/*",
+      "name": "Firewall: NAT: NPTv6",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-nat-outbound",
+      "match": "firewall_nat_out.php*\napi/firewall/category/search_item*",
+      "name": "Firewall: NAT: Outbound",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-nat-outbound-edit",
+      "match": "firewall_nat_out_edit.php*",
+      "name": "Firewall: NAT: Outbound: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-filter-snat-api",
+      "match": "ui/firewall/source_nat/*\napi/firewall/source_nat/*",
+      "name": "Firewall: NAT: Source NAT",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-scrub",
+      "match": "firewall_scrub.php*\nfirewall_scrub_edit.php*",
+      "name": "Firewall: Normalization",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-rules",
+      "match": "firewall_rules.php*\napi/firewall/category/search_item*\napi/firewall/filter_util/rule_stats*",
+      "name": "Firewall: Rules",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-filter-api",
+      "match": "ui/firewall/filter/*\napi/firewall/filter/*",
+      "name": "Firewall: Rules [new]",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-rules-edit",
+      "match": "firewall_rules_edit.php*",
+      "name": "Firewall: Rules: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-schedules",
+      "match": "firewall_schedule.php*",
+      "name": "Firewall: Schedules",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-schedules-edit",
+      "match": "firewall_schedule_edit.php*",
+      "name": "Firewall: Schedules: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-trafficshaper",
+      "match": "ui/trafficshaper/*\napi/trafficshaper/*",
+      "name": "Firewall: Shaper",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-assignnetworkports",
+      "match": "ui/interfaces/assignment\napi/interfaces/assignment/*",
+      "name": "Interfaces: Assign network ports",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-bridge-edit",
+      "match": "ui/interfaces/bridge\napi/interfaces/bridge_settings/*",
+      "name": "Interfaces: Bridge",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-dns_diagnostics",
+      "match": "ui/diagnostics/dns_diagnostics\napi/diagnostics/dns_diagnostics/*",
+      "name": "Interfaces: Diagnostics: DNS Lookup",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-gif-edit",
+      "match": "ui/interfaces/gif\nui/interfaces/gif_settings/*",
+      "name": "Interfaces: GIF",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-gre-edit",
+      "match": "ui/interfaces/gre\nui/interfaces/gre_settings/*",
+      "name": "Interfaces: GRE",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-lagg-edit",
+      "match": "ui/interfaces/lagg\napi/interfaces/lagg_settings/*",
+      "name": "Interfaces: LAGG: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-loopback",
+      "match": "ui/interfaces/loopback\napi/interfaces/loopback_settings/*",
+      "name": "Interfaces: Loopback",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-neighbor",
+      "match": "ui/interfaces/neighbor\napi/interfaces/neighbor/*",
+      "name": "Interfaces: Neighbors",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-hostdiscovery",
+      "match": "ui/hostdiscovery/settings\napi/hostdiscovery/settings/*\napi/hostdiscovery/service/*\nui/hostdiscovery/settings",
+      "name": "Interfaces: Neighbors: Automatic discovery",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-hostdiscovery",
+      "match": "ui/diagnostics/log/core/hostdiscovery/*\napi/diagnostics/log/core/hostdiscovery/*",
+      "name": "Interfaces: Neighbors: Discovery Log",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-ppps",
+      "match": "interfaces_ppps.php*",
+      "name": "Interfaces: PPPs",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-ppps-edit",
+      "match": "interfaces_ppps_edit.php*\ngetserviceproviders.php*",
+      "name": "Interfaces: PPPs: Edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-advanced-network",
+      "match": "ui/interfaces/settings\napi/interfaces/settings/*",
+      "name": "Interfaces: Settings",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-firewall-virtualipaddress-edit",
+      "match": "ui/interfaces/vip\napi/interfaces/vip_settings/*",
+      "name": "Interfaces: Virtual IPs: Settings",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-carp",
+      "match": "ui/diagnostics/interface/vip\napi/diagnostics/interface/carp_status/*\napi/diagnostics/interface/get_vip_status\napi/diagnostics/interface/get_pfsync_nodes",
+      "name": "Interfaces: Virtual IPs: Status",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-vlan-edit",
+      "match": "ui/interfaces/vlan\napi/interfaces/vlan_settings/*",
+      "name": "Interfaces: VLAN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-vxlan",
+      "match": "ui/interfaces/vxlan\napi/interfaces/vxlan_settings/*",
+      "name": "Interfaces: VXLAN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces",
+      "match": "interfaces.php*",
+      "name": "Interfaces: WAN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-wireless",
+      "match": "interfaces_wireless.php*",
+      "name": "Interfaces: Wireless",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-interfaces-wireless-edit",
+      "match": "interfaces_wireless_edit.php*",
+      "name": "Interfaces: Wireless edit",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-login-logout",
+      "match": "index.php*\nui/core/dashboard\napi/core/dashboard/*\napi/diagnostics/cpu_usage/*\napi/diagnostics/firewall/pf_states\napi/diagnostics/system/system_disk\napi/diagnostics/system/system_information\napi/diagnostics/system/system_resources\napi/diagnostics/system/system_temperature\napi/diagnostics/system/system_time\napi/diagnostics/system/system_mbuf\napi/diagnostics/system/system_swap",
+      "name": "Lobby: Dashboard",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-license",
+      "match": "ui/core/license",
+      "name": "Lobby: License",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-usermanager-passwordmg",
+      "match": "ui/user_portal\napi/user_portal/user/*\nsystem_usermanager_passwordmg.php*",
+      "name": "Lobby: Password",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-trafficgraph",
+      "match": "ui/diagnostics/traffic\napi/diagnostics/traffic/*",
+      "name": "Reporting: Traffic",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-captiveportal",
+      "match": "ui/captiveportal/*\napi/captiveportal/*",
+      "name": "Services: Captive Portal",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-dhcp-kea-ctrl-agent",
+      "match": "ui/kea/dhcp/ctrl_agent\napi/kea/ctrl_agent/*\napi/kea/service/*",
+      "name": "Services: DHCP: Kea Ctrl Agent",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-dhcp-kea-ddns",
+      "match": "ui/kea/dhcp/ddns\napi/kea/ddns/*\napi/kea/service/*",
+      "name": "Services: DHCP: Kea DDNS Agent",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-kea",
+      "match": "ui/diagnostics/log/core/kea/*\napi/diagnostics/log/core/kea/*",
+      "name": "Services: DHCP: Kea Log File",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-dhcp-kea-v4",
+      "match": "ui/kea/dhcp/v4\nui/kea/dhcp/leases4\napi/kea/dhcpv4/*\napi/kea/leases4/*\napi/kea/service/*",
+      "name": "Services: DHCP: Kea(v4)",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-dhcp-kea-v6",
+      "match": "ui/kea/dhcp/v6\nui/kea/dhcp/leases6\napi/kea/dhcpv6/*\napi/kea/leases6/*\napi/kea/service/*",
+      "name": "Services: DHCP: Kea(v6)",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dhcprelay",
+      "match": "ui/dhcrelay/relay\napi/dhcrelay/*",
+      "name": "Services: DHCRelay",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-opendns",
+      "match": "services_opendns.php*",
+      "name": "Services: DNS Filter",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-dnsmasq",
+      "match": "ui/diagnostics/log/core/dnsmasq/*\napi/diagnostics/log/core/dnsmasq/*",
+      "name": "Services: Dnsmasq DNS/DHCP: Log File",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dnsforwarder",
+      "match": "ui/dnsmasq/*\napi/dnsmasq/*",
+      "name": "Services: Dnsmasq DNS/DHCP: Settings",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-ids",
+      "match": "ui/ids/*\napi/ids/*\nui/diagnostics/log/core/suricata/*\napi/diagnostics/log/core/suricata/*",
+      "name": "Services: Intrusion Detection",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-ntpd",
+      "match": "services_ntpd.php*",
+      "name": "Services: NTP",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-ntp-gps",
+      "match": "services_ntpd_gps.php*",
+      "name": "Services: NTP GPS",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-ntp-pps",
+      "match": "services_ntpd_pps.php*",
+      "name": "Services: NTP PPS",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-router-advertisements",
+      "match": "ui/radvd/settings\napi/radvd/settings/*",
+      "name": "Services: Router Advertisements: Settings",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-unbound",
+      "match": "ui/unbound/*\napi/unbound/*",
+      "name": "Services: Unbound",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dnsresolver-acls",
+      "match": "ui/unbound/acl\napi/unbound/acl/*",
+      "name": "Services: Unbound DNS: Access Lists",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dnsresolver-advanced",
+      "match": "ui/unbound/advanced\napi/unbound/advanced/*",
+      "name": "Services: Unbound DNS: Advanced",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dnsresolver-overrides",
+      "match": "ui/unbound/overrides\napi/unbound/settings/search_host_override/*\napi/unbound/settings/get_host_override/*\napi/unbound/settings/set_host_override/*\napi/unbound/settings/add_host_override/*\napi/unbound/settings/del_host_override/*\napi/unbound/settings/toggle_host_override/*\napi/unbound/settings/search_host_alias/*\napi/unbound/settings/get_host_alias/*\napi/unbound/settings/set_host_alias/*\napi/unbound/settings/add_host_alias/*\napi/unbound/settings/del_host_alias/*\napi/unbound/settings/toggle_host_alias/*\napi/unbound/settings/search_domain_override/*\napi/unbound/settings/get_domain_override/*\napi/unbound/settings/set_domain_override/*\napi/unbound/settings/add_domain_override/*\napi/unbound/settings/del_domain_override/*\napi/unbound/settings/toggle_domain_override/*",
+      "name": "Services: Unbound DNS: Edit Host and Domain Override",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-dnsresolver",
+      "match": "ui/unbound/general\napi/unbound/general/*",
+      "name": "Services: Unbound DNS: General",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-resolver",
+      "match": "ui/diagnostics/log/core/resolver/*\napi/diagnostics/log/core/resolver/*",
+      "name": "Services: Unbound DNS: Log File",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-dnsoverview",
+      "match": "ui/unbound/overview*\napi/unbound/overview*",
+      "name": "Status: DNS Overview",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-habackup",
+      "match": "ui/core/hasync_status\napi/core/hasync_status/*",
+      "name": "Status: HA backup",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-interfaces",
+      "match": "ui/interfaces/overview\napi/interfaces/overview/*",
+      "name": "Status: Interfaces",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-ipsec",
+      "match": "ui/ipsec/sessions\napi/ipsec/sessions/*",
+      "name": "Status: IPsec",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-ipsec-leases",
+      "match": "ui/ipsec/leases\napi/ipsec/leases/*",
+      "name": "Status: IPsec: Leasespage",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-ipsec-sad",
+      "match": "ui/ipsec/sad\napi/ipsec/sad/*",
+      "name": "Status: IPsec: SAD",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-ipsec-spd",
+      "match": "ui/ipsec/spd\napi/ipsec/spd/*\napi/ipsec/manual_spd/*\napi/ipsec/service/*",
+      "name": "Status: IPsec: SPD",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-ntp",
+      "match": "ui/ntpd/status/*\napi/ntpd/service/status",
+      "name": "Status: NTP",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-openvpn",
+      "match": "ui/openvpn/status\napi/openvpn/service/*",
+      "name": "Status: OpenVPN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-services",
+      "match": "ui/core/service\napi/core/service/*",
+      "name": "Status: Services",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-portalauth",
+      "match": "ui/diagnostics/log/core/portalauth/*\napi/diagnostics/log/core/portalauth/*",
+      "name": "Status: System logs: Captive portal",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-ipsecvpn",
+      "match": "ui/diagnostics/log/core/ipsec/*\napi/diagnostics/log/core/ipsec/*",
+      "name": "Status: System logs: IPsec VPN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-ntpd",
+      "match": "ui/diagnostics/log/core/ntpd/*\napi/diagnostics/log/core/ntpd/*",
+      "name": "Status: System logs: NTP",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-openvpn",
+      "match": "ui/diagnostics/log/core/openvpn/*\napi/diagnostics/log/core/openvpn/*",
+      "name": "Status: System logs: OpenVPN",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-ppp",
+      "match": "ui/diagnostics/log/core/ppp/*\napi/diagnostics/log/core/ppp/*",
+      "name": "Status: System logs: PPP",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-routing",
+      "match": "ui/diagnostics/log/core/routing/*\napi/diagnostics/log/core/routing/*",
+      "name": "Status: System logs: Routing",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-status-systemlogs-wireless",
+      "match": "ui/diagnostics/log/core/wireless/*\napi/diagnostics/log/core/wireless/*",
+      "name": "Status: System logs: Wireless",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-wirelessstatus",
+      "match": "status_wireless.php*",
+      "name": "Status: Wireless",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-usermanager",
+      "match": "ui/auth/user\napi/auth/user/*\nui/auth/group\napi/auth/group/*\nui/auth/priv\napi/auth/priv/*",
+      "name": "System: Access: Management",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-advanced-admin",
+      "match": "system_advanced_admin.php*",
+      "name": "System: Advanced: Admin Access Page",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-advanced-firewall",
+      "match": "system_advanced_firewall.php*",
+      "name": "System: Advanced: Firewall and NAT",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-advanced-misc",
+      "match": "system_advanced_misc.php*",
+      "name": "System: Advanced: Miscellaneous",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-advanced-sysctl",
+      "match": "ui/core/tunables\napi/core/tunables/*",
+      "name": "System: Advanced: Tunables",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-authservers",
+      "match": "system_authservers.php*\nsystem_usermanager_settings_ldapacpicker.php*",
+      "name": "System: Authentication Servers",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-camanager",
+      "match": "ui/trust/ca\napi/trust/ca/*",
+      "name": "System: CA Manager",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-certmanager",
+      "match": "ui/trust/cert\napi/trust/cert/*",
+      "name": "System: Certificate Manager",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-backup-restore",
+      "match": "diag_backup.php*",
+      "name": "System: Configuration: Backups",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-wizard-system",
+      "match": "ui/core/initial_setup\napi/core/initial_setup/*",
+      "name": "System: Configuration: Wizard",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-crash-reporter",
+      "match": "crash_reporter.php*",
+      "name": "System: Crash Reporter",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-crlmanager",
+      "match": "ui/trust/crl\napi/trust/crl/*",
+      "name": "System: CRL Manager",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "user-config-readonly",
+      "match": "",
+      "name": "System: Deny config write",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-firmware-manualupdate",
+      "match": "ui/core/firmware/*\napi/core/firmware/*\nui/diagnostics/log/core/pkg/*\napi/diagnostics/log/core/pkg/*",
+      "name": "System: Firmware",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-gatewaygroups",
+      "match": "ui/routing/groups\napi/routing/groupsettings/*",
+      "name": "System: Gateway Groups",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-gateways",
+      "match": "ui/routing/configuration\napi/routing/settings/*\napi/routes/gateway/status",
+      "name": "System: Gateways",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-generalsetup",
+      "match": "system_general.php*",
+      "name": "System: General Setup",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-hasync",
+      "match": "ui/core/hasync\napi/core/hasync/*",
+      "name": "System: High Availability",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-cron",
+      "match": "ui/cron/*\napi/cron/*",
+      "name": "System: Settings: Cron",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-diagnostics-logs-settings-targets",
+      "match": "ui/syslog\napi/syslog/*",
+      "name": "System: Settings: Logging",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-snapshots",
+      "match": "ui/core/snapshots\napi/core/snapshots/*",
+      "name": "System: Snapshots",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-staticroutes",
+      "match": "ui/routes/*\napi/routes/*",
+      "name": "System: Static Routes",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-system-status",
+      "match": "api/core/system/status*\napi/core/system/dismiss_status",
+      "name": "System: Status",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-vpn-ipsec-connections",
+      "match": "ui/ipsec/connections\nui/ipsec/connections/settings\nui/ipsec/vti\napi/ipsec/connections/*\napi/ipsec/pools/*\napi/ipsec/service/*\napi/ipsec/vti/*",
+      "name": "VPN: IPsec: Connections",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-vpn-ipsec-editkeys",
+      "match": "ui/ipsec/pre_shared_keys\napi/ipsec/pre_shared_keys/*\napi/ipsec/service/*",
+      "name": "VPN: IPsec: Edit Pre-Shared Keys",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-vpn-ipsec-keypairs",
+      "match": "ui/ipsec/key_pairs/*\napi/ipsec/key_pairs/*\napi/ipsec/service/*",
+      "name": "VPN: IPsec: Key Pairs",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-openvpn-client-export",
+      "match": "ui/openvpn/export/*\napi/openvpn/export/*",
+      "name": "VPN: OpenVPN: Client Export Utility",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-openvpn-csc",
+      "match": "ui/openvpn/client_overwrites\napi/openvpn/client_overwrites/*",
+      "name": "VPN: OpenVPN: Client Specific Override",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-openvpn-instances",
+      "match": "ui/openvpn/instances\napi/openvpn/instances/*",
+      "name": "VPN: OpenVPN: Instances",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-wireguard-config",
+      "match": "ui/wireguard/*\napi/wireguard/server/*\napi/wireguard/client/*\napi/wireguard/general/*\napi/wireguard/service/*",
+      "name": "VPN: WireGuard: Configuration",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-wireguard-logs",
+      "match": "ui/diagnostics/log/core/wireguard/*\napi/diagnostics/log/core/wireguard/*",
+      "name": "VPN: WireGuard: Log",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-wireguard-diagnostics",
+      "match": "ui/wireguard/diagnostics/*\napi/wireguard/service/*",
+      "name": "VPN: WireGuard: Status",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-services-monit",
+      "match": "ui/monit/*\napi/monit/service/*\napi/monit/settings/*\napi/monit/status/*",
+      "name": "WebCfg - Services: Monit System Monitoring page",
+      "users": []
+    },
+    {
+      "groups": [],
+      "id": "page-xmlrpclibrary",
+      "match": "xmlrpc.php*",
+      "name": "XMLRPC Library",
+      "users": []
+    }
+  ],
+  "total": 143
+}

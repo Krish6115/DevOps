@@ -1,0 +1,1166 @@
+{
+  "safety": {
+    "dry_run": true,
+    "read_only": true,
+    "approvals": {
+      "user_manager_approved": false,
+      "gateway_group_approved": false,
+      "gateway_monitor_approved": false,
+      "dns_resolver_approved": false,
+      "dns_overrides_approved": false,
+      "dhcp_server_approved": false,
+      "dhcp_mappings_approved": false,
+      "user_manager_schema_verification_approved": false,
+      "gateway_group_schema_verification_approved": false,
+      "gateway_monitor_schema_verification_approved": false
+    }
+  },
+  "module04": {
+    "desired_groups": [
+      {
+        "name": "old_network_adm_grp",
+        "denied_privilege_texts": [
+          "User - Config: Deny Config Write",
+          "User - System: Copy files (scp)",
+          "WebCfg - All pages",
+          "WebCfg - Services: Captive Portal",
+          "WebCfg - Services: Captive Portal: Allowed Hostnames",
+          "WebCfg - Services: Captive Portal: Allowed IPs",
+          "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+          "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+          "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+          "WebCfg - Services: Captive Portal: Edit Zones",
+          "WebCfg - Services: Captive Portal: File Manager",
+          "WebCfg - Services: Captive Portal: Mac Addresses",
+          "WebCfg - Services: Captive Portal Voucher Rolls",
+          "WebCfg - Services: Captive Portal Vouchers",
+          "WebCfg - Services: Captive Portal Zones",
+          "WebCfg - Services: Cron package",
+          "WebCfg - Services: FreeRADIUS",
+          "WebCfg - Status: Captive Portal",
+          "WebCfg - Status: Captive Portal: Expire Vouchers",
+          "WebCfg - Status: Captive Portal: Test Vouchers",
+          "WebCfg - Status: Captive Portal Voucher Rolls",
+          "WebCfg - Status: Captive Portal Vouchers",
+          "WebCfg - System: User Manager",
+          "WebCfg - System: User Manager: Add Privileges",
+          "WebCfg - System: User Password Manager",
+          "WebCfg - System: User Manager: Settings"
+        ]
+      },
+      {
+        "name": "network_adm_grp",
+        "denied_privilege_texts": [
+          "User - Config: Deny Config Write"
+        ]
+      }
+    ],
+    "desired_users": [
+      {
+        "username": "network_admin",
+        "groups": [
+          "network_adm_grp"
+        ],
+        "full_name": "Network Admin",
+        "password_present": "<redacted>"
+      }
+    ],
+    "plan_status": "BLOCKED",
+    "conflicts": [
+      {
+        "type": "unmapped_privileges",
+        "group": "old_network_adm_grp",
+        "count": 26,
+        "examples": [
+          "User - Config: Deny Config Write",
+          "User - System: Copy files (scp)",
+          "WebCfg - All pages",
+          "WebCfg - Services: Captive Portal",
+          "WebCfg - Services: Captive Portal: Allowed Hostnames",
+          "WebCfg - Services: Captive Portal: Allowed IPs",
+          "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+          "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+          "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+          "WebCfg - Services: Captive Portal: Edit Zones"
+        ],
+        "message": "Legacy denied privilege text could not be mapped to a live OPNsense privilege; refusing production write to avoid wrong access."
+      },
+      {
+        "type": "unmapped_privileges",
+        "group": "network_adm_grp",
+        "count": 1,
+        "examples": [
+          "User - Config: Deny Config Write"
+        ],
+        "message": "Legacy denied privilege text could not be mapped to a live OPNsense privilege; refusing production write to avoid wrong access."
+      }
+    ],
+    "privilege_catalog_count": 143,
+    "mapping_table": [
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "User - Config: Deny Config Write",
+        "normalized_label": "System: Deny config write",
+        "match_type": "SEMANTIC_MATCH",
+        "candidates": [
+          {
+            "id": "user-config-readonly",
+            "name": "System: Deny config write"
+          }
+        ],
+        "safe": true
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "User - System: Copy files (scp)",
+        "normalized_label": "",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - All pages",
+        "normalized_label": "All pages",
+        "match_type": "SEMANTIC_MATCH",
+        "candidates": [
+          {
+            "id": "page-all",
+            "name": "All pages"
+          }
+        ],
+        "safe": true
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal",
+        "normalized_label": "Services: Captive Portal",
+        "match_type": "SEMANTIC_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": true
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Allowed Hostnames",
+        "normalized_label": "Services: Captive Portal: Allowed Hostnames",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Allowed IPs",
+        "normalized_label": "Services: Captive Portal: Allowed IPs",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+        "normalized_label": "Services: Captive Portal: Edit Allowed Hostnames",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+        "normalized_label": "Services: Captive Portal: Edit Allowed IPs",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+        "normalized_label": "Services: Captive Portal: Edit MAC Addresses",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Zones",
+        "normalized_label": "Services: Captive Portal: Edit Zones",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: File Manager",
+        "normalized_label": "Services: Captive Portal: File Manager",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal: Mac Addresses",
+        "normalized_label": "Services: Captive Portal: Mac Addresses",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal Voucher Rolls",
+        "normalized_label": "Services: Captive Portal Voucher Rolls",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal Vouchers",
+        "normalized_label": "Services: Captive Portal Vouchers",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Captive Portal Zones",
+        "normalized_label": "Services: Captive Portal Zones",
+        "match_type": "POSSIBLE_MATCH",
+        "candidates": [
+          {
+            "id": "page-services-captiveportal",
+            "name": "Services: Captive Portal"
+          }
+        ],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: Cron package",
+        "normalized_label": "Services: Cron package",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Services: FreeRADIUS",
+        "normalized_label": "Services: FreeRADIUS",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Status: Captive Portal",
+        "normalized_label": "Status: Captive Portal",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Status: Captive Portal: Expire Vouchers",
+        "normalized_label": "Status: Captive Portal: Expire Vouchers",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Status: Captive Portal: Test Vouchers",
+        "normalized_label": "Status: Captive Portal: Test Vouchers",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Status: Captive Portal Voucher Rolls",
+        "normalized_label": "Status: Captive Portal Voucher Rolls",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - Status: Captive Portal Vouchers",
+        "normalized_label": "Status: Captive Portal Vouchers",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - System: User Manager",
+        "normalized_label": "System: User Manager",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - System: User Manager: Add Privileges",
+        "normalized_label": "System: User Manager: Add Privileges",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - System: User Password Manager",
+        "normalized_label": "System: User Password Manager",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "old_network_adm_grp",
+        "legacy_privilege": "WebCfg - System: User Manager: Settings",
+        "normalized_label": "System: User Manager: Settings",
+        "match_type": "NO_MATCH",
+        "candidates": [],
+        "safe": false
+      },
+      {
+        "group": "network_adm_grp",
+        "legacy_privilege": "User - Config: Deny Config Write",
+        "normalized_label": "System: Deny config write",
+        "match_type": "SEMANTIC_MATCH",
+        "candidates": [
+          {
+            "id": "user-config-readonly",
+            "name": "System: Deny config write"
+          }
+        ],
+        "safe": true
+      }
+    ],
+    "mapping_summary": {
+      "SEMANTIC_MATCH": 4,
+      "NO_MATCH": 12,
+      "POSSIBLE_MATCH": 11
+    }
+  },
+  "module06": {
+    "/api/routing/settings/search_gateway": {
+      "total": 4,
+      "rowCount": 4,
+      "current": 1,
+      "rows": [
+        {
+          "interface": "opt1",
+          "weight": "1",
+          "ipprotocol": "inet6",
+          "name": "OPT1_GW",
+          "descr": "Interface OPT1_GW Gateway",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "gateway_interface": true,
+          "if": "vtnet2",
+          "dynamic": true,
+          "virtual": true,
+          "priority": 254,
+          "uuid": "OPT1_GW",
+          "disabled": false,
+          "upstream": false,
+          "defaultgw": true,
+          "interface_descr": "OPT1",
+          "status": "Online",
+          "delay": "~",
+          "stddev": "~",
+          "loss": "~",
+          "label_class": "fa fa-plug text-success"
+        },
+        {
+          "interface": "opt1",
+          "weight": "1",
+          "ipprotocol": "inet",
+          "name": "OPT1_DHCP",
+          "descr": "Interface OPT1_DHCP Gateway",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "gateway_interface": false,
+          "if": "vtnet2",
+          "dynamic": true,
+          "virtual": true,
+          "priority": 254,
+          "gateway": "192.168.0.1",
+          "uuid": "OPT1_DHCP",
+          "disabled": false,
+          "upstream": false,
+          "defaultgw": true,
+          "interface_descr": "OPT1",
+          "status": "Online",
+          "delay": "~",
+          "stddev": "~",
+          "loss": "~",
+          "label_class": "fa fa-plug text-success"
+        },
+        {
+          "interface": "wan",
+          "weight": "1",
+          "ipprotocol": "inet6",
+          "name": "WAN_DHCP6",
+          "descr": "Interface WAN_DHCP6 Gateway",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "dynamic": true,
+          "virtual": true,
+          "priority": 254,
+          "uuid": "WAN_DHCP6",
+          "disabled": false,
+          "upstream": false,
+          "defaultgw": false,
+          "interface_descr": "WAN",
+          "status": "Online",
+          "delay": "~",
+          "stddev": "~",
+          "loss": "~",
+          "label_class": "fa fa-plug text-success"
+        },
+        {
+          "interface": "wan",
+          "weight": "1",
+          "ipprotocol": "inet",
+          "name": "WAN_DHCP",
+          "descr": "Interface WAN_DHCP Gateway",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "dynamic": true,
+          "virtual": true,
+          "priority": 254,
+          "gateway": "192.168.0.1",
+          "uuid": "WAN_DHCP",
+          "disabled": false,
+          "upstream": false,
+          "defaultgw": false,
+          "interface_descr": "WAN",
+          "status": "Online",
+          "delay": "~",
+          "stddev": "~",
+          "loss": "~",
+          "label_class": "fa fa-plug text-success"
+        }
+      ]
+    },
+    "/api/routing/settings/get_gateway": {
+      "gateway_item": {
+        "disabled": "0",
+        "name": "",
+        "descr": "",
+        "interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 1
+          }
+        },
+        "ipprotocol": {
+          "inet": {
+            "value": "IPv4",
+            "selected": 1
+          },
+          "inet6": {
+            "value": "IPv6",
+            "selected": 0
+          }
+        },
+        "gateway": "",
+        "defaultgw": "0",
+        "fargw": "0",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor": "",
+        "force_down": "0",
+        "nosync": "0",
+        "priority": "255",
+        "weight": "1",
+        "latencylow": "",
+        "latencyhigh": "",
+        "losslow": "",
+        "losshigh": "",
+        "interval": "",
+        "time_period": "",
+        "loss_interval": "",
+        "data_length": ""
+      }
+    },
+    "/api/routing/settings/get_gateway/WAN_DHCP": {
+      "gateway_item": {
+        "disabled": "0",
+        "name": "WAN_DHCP",
+        "descr": "Interface WAN_DHCP Gateway",
+        "interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 1
+          }
+        },
+        "ipprotocol": {
+          "inet": {
+            "value": "IPv4",
+            "selected": 1
+          },
+          "inet6": {
+            "value": "IPv6",
+            "selected": 0
+          }
+        },
+        "gateway": "",
+        "defaultgw": "0",
+        "fargw": "0",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor": "",
+        "force_down": "0",
+        "nosync": "0",
+        "priority": "254",
+        "weight": "1",
+        "latencylow": "",
+        "latencyhigh": "",
+        "losslow": "",
+        "losshigh": "",
+        "interval": "",
+        "time_period": "",
+        "loss_interval": "",
+        "data_length": ""
+      }
+    },
+    "/api/routing/settings/get_gateway/OPT1_DHCP": {
+      "gateway_item": {
+        "disabled": "0",
+        "name": "OPT1_DHCP",
+        "descr": "Interface OPT1_DHCP Gateway",
+        "interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 1
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 0
+          }
+        },
+        "ipprotocol": {
+          "inet": {
+            "value": "IPv4",
+            "selected": 1
+          },
+          "inet6": {
+            "value": "IPv6",
+            "selected": 0
+          }
+        },
+        "gateway": "",
+        "defaultgw": "0",
+        "fargw": "0",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor": "",
+        "force_down": "0",
+        "nosync": "0",
+        "priority": "254",
+        "weight": "1",
+        "latencylow": "",
+        "latencyhigh": "",
+        "losslow": "",
+        "losshigh": "",
+        "interval": "",
+        "time_period": "",
+        "loss_interval": "",
+        "data_length": ""
+      }
+    }
+  },
+  "module09": {
+    "kea_status": {
+      "status": "disabled",
+      "widget": {
+        "caption_restart": "Restart",
+        "caption_start": "Start",
+        "caption_stop": "Stop"
+      }
+    },
+    "plan": {
+      "status": "BLOCKED_SCHEMA_VERIFICATION",
+      "backend": "kea",
+      "current_state": {
+        "backend": "kea",
+        "enabled": "0",
+        "interfaces": [],
+        "valid_lifetime": "4000",
+        "subnet_count": 0,
+        "matching_subnet_uuid": "",
+        "matching_subnet": ""
+      },
+      "desired_state": {
+        "backend": "kea",
+        "enabled": "1",
+        "interfaces": [
+          "lan"
+        ],
+        "default_lease_time": "31536000",
+        "max_lease_time": "31536001",
+        "subnet": "192.168.1.0/24",
+        "range_start": "192.168.1.220",
+        "range_end": "192.168.1.250",
+        "gateway": "192.168.1.1",
+        "dns_servers": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "4.2.2.2"
+        ]
+      },
+      "changes": [
+        {
+          "field": "enabled",
+          "current": "0",
+          "desired": "1",
+          "payload_scope": "dhcpv4.general"
+        },
+        {
+          "field": "interfaces",
+          "current": [],
+          "desired_contains": "lan",
+          "payload_scope": "dhcpv4.general.interfaces"
+        },
+        {
+          "field": "valid_lifetime",
+          "current": "4000",
+          "desired": "31536000",
+          "payload_scope": "dhcpv4.general.valid_lifetime"
+        },
+        {
+          "field": "subnet4",
+          "decision": "CREATE",
+          "desired_subnet": "192.168.1.0/24",
+          "payload_scope": "subnet4"
+        }
+      ],
+      "conflicts": [
+        {
+          "type": "active_dnsmasq_dhcp_on_interface",
+          "interface": "lan",
+          "ranges": [
+            {
+              "uuid": "d5b717aa-6f8b-403f-b434-31b0213bf7a5",
+              "interface": "lan",
+              "start_addr": "192.168.1.41",
+              "end_addr": "192.168.1.245",
+              "family": "ipv4"
+            }
+          ],
+          "message": "Kea production write is unsafe while Dnsmasq DHCP has active IPv4 ranges on the same interface."
+        }
+      ],
+      "warnings": [
+        {
+          "type": "missing_kea_subnet",
+          "interface": "lan",
+          "message": "Kea has no DHCPv4 subnet/pool yet; dry-run plans a create operation using the verified subnet4 template."
+        },
+        {
+          "type": "kea_lifetime_mapping",
+          "message": "OPNsense Kea exposes general/subnet valid_lifetime; pfSense deftime/maxtime cannot be represented as two separate fields in the verified Kea model."
+        }
+      ],
+      "schema": {
+        "subnet4_fields": [
+          "allocator",
+          "ddns_conflict_resolution_mode",
+          "ddns_dns_port",
+          "ddns_dns_server",
+          "ddns_domain_key_algorithm",
+          "ddns_domain_key_name",
+          "ddns_domain_key_secret",
+          "ddns_forward_zone",
+          "ddns_override_client_update",
+          "ddns_override_no_update",
+          "ddns_qualifying_suffix",
+          "ddns_reverse_zone",
+          "ddns_update_on_renew",
+          "description",
+          "match-client-id",
+          "next_server",
+          "option",
+          "option_data",
+          "option_data_autocollect",
+          "pools",
+          "subnet",
+          "valid_lifetime"
+        ],
+        "option_data_fields": [
+          "boot_file_name",
+          "classless_static_route",
+          "domain_name",
+          "domain_name_servers",
+          "domain_search",
+          "ntp_servers",
+          "routers",
+          "static_routes",
+          "tftp_server_name",
+          "time_servers",
+          "v4_dnr",
+          "v6_only_preferred"
+        ],
+        "has_required_subnet_fields": true
+      },
+      "payloads": {
+        "set_general": {
+          "dhcpv4": {
+            "general": {
+              "enabled": "1",
+              "manual_config": "0",
+              "interfaces": {
+                "lan": {
+                  "value": "LAN",
+                  "selected": 1
+                },
+                "opt1": {
+                  "value": "OPT1",
+                  "selected": 0
+                },
+                "wan": {
+                  "value": "WAN",
+                  "selected": 0
+                }
+              },
+              "service_sockets_max_retries": "",
+              "service_sockets_retry_wait_time": "",
+              "valid_lifetime": "31536000",
+              "decline_probation_period": "",
+              "fwrules": "1",
+              "dhcp_socket_type": {
+                "udp": {
+                  "value": "udp",
+                  "selected": 0
+                },
+                "raw": {
+                  "value": "raw",
+                  "selected": 1
+                }
+              },
+              "compatibility": {
+                "exclude-first-last-24": {
+                  "value": "exclude-first-last-24",
+                  "selected": 0
+                },
+                "ignore-dhcp-server-identifier": {
+                  "value": "ignore-dhcp-server-identifier",
+                  "selected": 0
+                },
+                "ignore-rai-link-selection": {
+                  "value": "ignore-rai-link-selection",
+                  "selected": 0
+                },
+                "lenient-option-parsing": {
+                  "value": "lenient-option-parsing",
+                  "selected": 0
+                }
+              }
+            }
+          }
+        },
+        "add_subnet": {
+          "subnet4": {
+            "subnet": "192.168.1.0/24",
+            "valid_lifetime": "31536000",
+            "next_server": "",
+            "option_data_autocollect": "0",
+            "option_data": {
+              "domain_name_servers": {
+                "": {
+                  "selected": 0,
+                  "value": ""
+                },
+                "8.8.8.8": {
+                  "selected": 1,
+                  "value": "8.8.8.8"
+                },
+                "8.8.4.4": {
+                  "selected": 1,
+                  "value": "8.8.4.4"
+                },
+                "4.2.2.2": {
+                  "selected": 1,
+                  "value": "4.2.2.2"
+                }
+              },
+              "domain_search": {
+                "": {
+                  "value": "",
+                  "selected": 1
+                }
+              },
+              "routers": {
+                "": {
+                  "selected": 0,
+                  "value": ""
+                },
+                "192.168.1.1": {
+                  "selected": 1,
+                  "value": "192.168.1.1"
+                }
+              },
+              "static_routes": "",
+              "classless_static_route": "",
+              "domain_name": "localdomain",
+              "ntp_servers": {
+                "": {
+                  "value": "",
+                  "selected": 1
+                }
+              },
+              "time_servers": {
+                "": {
+                  "value": "",
+                  "selected": 1
+                }
+              },
+              "tftp_server_name": "",
+              "boot_file_name": "",
+              "v6_only_preferred": "",
+              "v4_dnr": ""
+            },
+            "option": [],
+            "match-client-id": "1",
+            "allocator": {
+              "": {
+                "value": "Default",
+                "selected": 1
+              },
+              "iterative": {
+                "value": "Iterative",
+                "selected": 0
+              },
+              "random": {
+                "value": "Random",
+                "selected": 0
+              },
+              "flq": {
+                "value": "Free Lease Queue",
+                "selected": 0
+              }
+            },
+            "pools": "192.168.1.220-192.168.1.250",
+            "ddns_forward_zone": "",
+            "ddns_reverse_zone": "",
+            "ddns_qualifying_suffix": "",
+            "ddns_dns_server": "",
+            "ddns_dns_port": "",
+            "ddns_domain_key_name": "<redacted>",
+            "ddns_domain_key_secret": "<redacted>",
+            "ddns_domain_key_algorithm": "<redacted>",
+            "ddns_override_no_update": "0",
+            "ddns_override_client_update": "0",
+            "ddns_update_on_renew": "0",
+            "ddns_conflict_resolution_mode": {
+              "": {
+                "value": "check-with-dhcid (default)",
+                "selected": 1
+              },
+              "no-check-with-dhcid": {
+                "value": "no-check-with-dhcid",
+                "selected": 0
+              },
+              "check-exists-with-dhcid": {
+                "value": "check-exists-with-dhcid",
+                "selected": 0
+              },
+              "no-check-without-dhcid": {
+                "value": "no-check-without-dhcid",
+                "selected": 0
+              }
+            },
+            "description": "LAN"
+          }
+        }
+      },
+      "api_paths": {
+        "get": "/api/kea/dhcpv4/get",
+        "get_subnet_template": "/api/kea/dhcpv4/getSubnet",
+        "search_subnet": "/api/kea/dhcpv4/searchSubnet",
+        "add_subnet": "/api/kea/dhcpv4/addSubnet",
+        "set_subnet": "/api/kea/dhcpv4/setSubnet/{uuid}",
+        "delete_subnet": "/api/kea/dhcpv4/delSubnet/{uuid}",
+        "set_general": "/api/kea/dhcpv4/set",
+        "reconfigure": "/api/kea/service/reconfigure"
+      },
+      "rollback_plan": {
+        "general": "restore captured dhcpv4.general payload and reconfigure after explicit approval",
+        "subnet_create": "delete only a subnet UUID created by the same approved run after UUID/subnet/name verification",
+        "subnet_update": "restore captured subnet4 payload for the verified UUID"
+      },
+      "dhcp_backend_safety": {
+        "dnsmasq_ranges_on_interface": [
+          {
+            "uuid": "2ef8dfc9-a1a1-43c1-a754-b217335906d6",
+            "interface": "lan",
+            "start_addr": "::1000",
+            "end_addr": "::2000",
+            "family": "ipv6"
+          },
+          {
+            "uuid": "d5b717aa-6f8b-403f-b434-31b0213bf7a5",
+            "interface": "lan",
+            "start_addr": "192.168.1.41",
+            "end_addr": "192.168.1.245",
+            "family": "ipv4"
+          }
+        ],
+        "active_dnsmasq_ipv4_on_interface": [
+          {
+            "uuid": "d5b717aa-6f8b-403f-b434-31b0213bf7a5",
+            "interface": "lan",
+            "start_addr": "192.168.1.41",
+            "end_addr": "192.168.1.245",
+            "family": "ipv4"
+          }
+        ]
+      },
+      "controlled_write_test": {
+        "status": "UNSAFE_TO_CREATE_TEST_KEA_SUBNET",
+        "reason": "No isolated non-production DHCP interface/subnet is configured for schema write lifecycle testing. LAN is production management path."
+      }
+    },
+    "dnsmasq_lan_ranges": {
+      "dnsmasq_ranges_on_interface": [
+        {
+          "uuid": "2ef8dfc9-a1a1-43c1-a754-b217335906d6",
+          "interface": "lan",
+          "start_addr": "::1000",
+          "end_addr": "::2000",
+          "family": "ipv6"
+        },
+        {
+          "uuid": "d5b717aa-6f8b-403f-b434-31b0213bf7a5",
+          "interface": "lan",
+          "start_addr": "192.168.1.41",
+          "end_addr": "192.168.1.245",
+          "family": "ipv4"
+        }
+      ],
+      "active_dnsmasq_ipv4_on_interface": [
+        {
+          "uuid": "d5b717aa-6f8b-403f-b434-31b0213bf7a5",
+          "interface": "lan",
+          "start_addr": "192.168.1.41",
+          "end_addr": "192.168.1.245",
+          "family": "ipv4"
+        }
+      ]
+    }
+  },
+  "module10": {
+    "raw_rows": 219,
+    "desired_count": 71,
+    "ip_prefix_distribution": {
+      "10.0.0": 71
+    },
+    "sample_desired": [
+      {
+        "sno": "20",
+        "mac": "00:22:4d:ad:bd:03",
+        "client_id": "proxmoxA",
+        "ipaddr": "10.0.0.20",
+        "hostname": "proxmoxA",
+        "description": "proxmoxA"
+      },
+      {
+        "sno": "21",
+        "mac": "2c:4d:54:d7:0d:c2",
+        "client_id": "proxmoxj",
+        "ipaddr": "10.0.0.21",
+        "hostname": "proxmoxj",
+        "description": "proxmoxj"
+      },
+      {
+        "sno": "25",
+        "mac": "2c:4d:54:55:d0:12",
+        "client_id": "Legend",
+        "ipaddr": "10.0.0.25",
+        "hostname": "Legend",
+        "description": "Legend"
+      },
+      {
+        "sno": "26",
+        "mac": "00:27:0e:34:fe:e4",
+        "client_id": "Tulip",
+        "ipaddr": "10.0.0.26",
+        "hostname": "Tulip",
+        "description": "Tulip"
+      },
+      {
+        "sno": "30",
+        "mac": "4a:1c:c8:80:dd:7d",
+        "client_id": "xammpserver",
+        "ipaddr": "10.0.0.30",
+        "hostname": "xamppserver",
+        "description": ""
+      },
+      {
+        "sno": "31",
+        "mac": "32:39:37:39:62:62",
+        "client_id": "install4j",
+        "ipaddr": "10.0.0.31",
+        "hostname": "install4j",
+        "description": ""
+      },
+      {
+        "sno": "32",
+        "mac": "b2:39:f0:c3:0c:88",
+        "client_id": "klutaxtesting",
+        "ipaddr": "10.0.0.32",
+        "hostname": "",
+        "description": ""
+      },
+      {
+        "sno": "33",
+        "mac": "d2:76:aa:d6:ab:67",
+        "client_id": "downloader",
+        "ipaddr": "10.0.0.33",
+        "hostname": "proxmoxVM",
+        "description": ""
+      },
+      {
+        "sno": "34",
+        "mac": "ae:13:42:e7:15:b0",
+        "client_id": "accsoftwaretesting",
+        "ipaddr": "10.0.0.34",
+        "hostname": "acsoft",
+        "description": ""
+      },
+      {
+        "sno": "35",
+        "mac": "92:2c:89:d1:1e:cc",
+        "client_id": "gitlab",
+        "ipaddr": "10.0.0.35",
+        "hostname": "gitlab",
+        "description": ""
+      }
+    ],
+    "plan_status": "BLOCKED_DEPENDENCY",
+    "conflict_summary": {
+      "mapping_outside_lan_subnet": 71,
+      "missing_kea_subnet": 1
+    },
+    "unique_conflicting_mapping_count": 71,
+    "validation_error_count": 72,
+    "conflict_rows_sample": {
+      "20": [
+        "mapping_outside_lan_subnet"
+      ],
+      "21": [
+        "mapping_outside_lan_subnet"
+      ],
+      "25": [
+        "mapping_outside_lan_subnet"
+      ],
+      "26": [
+        "mapping_outside_lan_subnet"
+      ],
+      "30": [
+        "mapping_outside_lan_subnet"
+      ],
+      "31": [
+        "mapping_outside_lan_subnet"
+      ],
+      "32": [
+        "mapping_outside_lan_subnet"
+      ],
+      "33": [
+        "mapping_outside_lan_subnet"
+      ],
+      "34": [
+        "mapping_outside_lan_subnet"
+      ],
+      "35": [
+        "mapping_outside_lan_subnet"
+      ]
+    },
+    "matching_subnet_uuid": ""
+  }
+}

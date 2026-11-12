@@ -1,0 +1,51 @@
+{
+  "gateway_item": {
+    "data_length": "",
+    "defaultgw": "0",
+    "descr": "Interface OPT1_DHCP Gateway",
+    "disabled": "0",
+    "fargw": "0",
+    "force_down": "0",
+    "gateway": "",
+    "interface": {
+      "lan": {
+        "selected": 0,
+        "value": "LAN"
+      },
+      "opt1": {
+        "selected": 1,
+        "value": "OPT1"
+      },
+      "wan": {
+        "selected": 0,
+        "value": "WAN"
+      }
+    },
+    "interval": "",
+    "ipprotocol": {
+      "inet": {
+        "selected": 1,
+        "value": "IPv4"
+      },
+      "inet6": {
+        "selected": 0,
+        "value": "IPv6"
+      }
+    },
+    "latencyhigh": "",
+    "latencylow": "",
+    "loss_interval": "",
+    "losshigh": "",
+    "losslow": "",
+    "monitor": "",
+    "monitor_disable": "1",
+    "monitor_killstates": "0",
+    "monitor_killstates_priority": "0",
+    "monitor_noroute": "0",
+    "name": "OPT1_DHCP",
+    "nosync": "0",
+    "priority": "254",
+    "time_period": "",
+    "weight": "1"
+  }
+}

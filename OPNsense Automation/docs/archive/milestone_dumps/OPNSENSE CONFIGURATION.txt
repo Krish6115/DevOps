@@ -1,0 +1,2199 @@
+OPNSENSE GENERIC CONFIGURATION
+================================
+
+STATUS DEFINITIONS
+------------------
+CONFIGURE       = Required/configured in the existing pfSense environment.
+CONDITIONAL     = Configure only when the feature is actually required.
+LEAVE DEFAULT   = Do not change unless there is a specific requirement.
+DO NOT CONFIGURE = Not used / unsafe / no equivalent for this deployment.
+
+
+============================================================
+1. SYSTEM / INITIAL SETUP
+============================================================
+
+Hostname
+Option: User-defined
+Status: CONFIGURE
+Reason: Identifies the firewall.
+
+Domain
+Option: User-defined
+Status: CONFIGURE
+Reason: Used for FQDN and local DNS.
+
+Primary DNS Server
+Option: IPv4 address
+Status: CONFIGURE
+Reason: Primary upstream DNS.
+
+Secondary DNS Server
+Option: IPv4 address
+Status: CONFIGURE
+Reason: DNS redundancy.
+
+Allow DNS Server List to Be Overridden by WAN DHCP/PPP
+Option: Disable
+Status: CONFIGURE
+Reason: Preserve manually configured DNS servers.
+
+Timezone
+Option: Asia/Kolkata
+Status: CONFIGURE
+Reason: Required for correct logs, schedules and certificates.
+
+IPv6
+Option: Disable
+Status: CONFIGURE
+Reason: Existing environment is IPv4-only.
+
+Root/Admin Password
+Option: User-defined
+Status: CONFIGURE
+Reason: Required for administration.
+
+WebGUI Protocol
+Option: HTTPS
+Status: CONFIGURE
+Reason: Secure management access.
+
+WebGUI Port
+Option: LANInterfacePort
+Status: CONFIGURE
+Reason: Existing deployment uses a configured WebGUI port.
+
+WebGUI Listen Interfaces
+Option: All
+Status: LEAVE DEFAULT
+Reason: Restricting this incorrectly can lock out WebGUI access.
+
+WebGUI Certificate
+Option: Existing certificate / default certificate
+Status: CONDITIONAL
+Reason: Use a trusted certificate where required.
+
+HTTP Redirect
+Option: Enable if required
+Status: CONDITIONAL
+Reason: Only required if HTTP-to-HTTPS redirection is desired.
+
+HTTP_REFERER Enforcement
+Option: Disable
+Status: CONFIGURE
+Reason: Existing automation disables this for WebGUI/Selenium operation.
+Warning: Reduces CSRF protection; only retain if automation requires it.
+
+
+============================================================
+2. WAN INTERFACE
+============================================================
+
+WAN Enabled
+Option: Enable
+Status: CONFIGURE
+
+IPv4 Configuration Type
+Option: Static IPv4
+Status: CONFIGURE
+Reason: Existing WAN is static IPv4.
+
+IPv4 Address
+Option: WANInterfaceIPs[0]
+Status: CONFIGURE
+
+IPv4 Prefix
+Option: WANInterfaceSubnetBitCounts[0]
+Status: CONFIGURE
+
+IPv4 Upstream Gateway
+Option: WANGatewayIPs[0]
+Status: CONFIGURE
+
+IPv6 Configuration Type
+Option: None
+Status: CONFIGURE
+
+MAC Address Override
+Option: Blank
+Status: LEAVE DEFAULT
+
+MTU
+Option: Default
+Status: LEAVE DEFAULT
+
+MSS
+Option: Default
+Status: LEAVE DEFAULT
+
+WAN DHCP Hostname
+Option: Blank
+Status: DO NOT CONFIGURE
+
+PPPoE Username
+Option: Blank
+Status: DO NOT CONFIGURE
+
+PPPoE Password
+Option: Blank
+Status: DO NOT CONFIGURE
+
+PPPoE Service Name
+Option: Blank
+Status: DO NOT CONFIGURE
+
+Block Private Networks
+Option: Disable
+Status: CONFIGURE
+Reason: Existing pfSense deployment allows private WAN networks.
+Note: For a normal public Internet WAN this would normally be enabled.
+
+Block Bogon Networks
+Option: Disable
+Status: CONFIGURE
+Reason: Matches the existing deployment.
+Note: For a normal public Internet WAN this would normally be enabled.
+
+
+============================================================
+3. LAN INTERFACE
+============================================================
+
+LAN Enabled
+Option: Enable
+Status: CONFIGURE
+
+IPv4 Configuration Type
+Option: Static IPv4
+Status: CONFIGURE
+
+IPv4 Address
+Option: Existing LAN IP
+Status: CONFIGURE
+
+IPv4 Prefix
+Option: Existing LAN subnet
+Status: CONFIGURE
+
+IPv6 Configuration Type
+Option: None
+Status: CONFIGURE
+
+MAC Address Override
+Option: Blank
+Status: LEAVE DEFAULT
+
+MTU
+Option: Default
+Status: LEAVE DEFAULT
+
+MSS
+Option: Default
+Status: LEAVE DEFAULT
+
+
+============================================================
+4. INTERFACE HARDWARE SETTINGS
+============================================================
+
+Hardware CRC Offloading
+Option: Disable
+Status: CONFIGURE
+Reason: Recommended for OPNsense compatibility and IPS operation.
+
+Hardware TSO
+Option: Disable
+Status: CONFIGURE
+Reason: Can cause compatibility/IPS issues.
+
+Hardware LRO
+Option: Disable
+Status: CONFIGURE
+Reason: Recommended for routing/IPS compatibility.
+
+VLAN Hardware Filtering
+Option: Disable
+Status: CONFIGURE
+Reason: Avoids NIC driver compatibility problems.
+
+Speed/Duplex
+Option: Default
+Status: LEAVE DEFAULT
+Reason: Do not force physical link settings unless required.
+
+Thermal Sensor
+Option: coretemp
+Status: CONDITIONAL
+Reason: Use only if the hardware exposes this sensor.
+
+
+============================================================
+5. GATEWAYS
+============================================================
+
+Gateway Enabled
+Option: Enable
+Status: CONFIGURE
+
+Gateway Name
+Option: User-defined
+Status: CONFIGURE
+
+Gateway Interface
+Option: Corresponding WAN
+Status: CONFIGURE
+
+Address Family
+Option: IPv4
+Status: CONFIGURE
+
+Gateway IP
+Option: WANGatewayIPs[index]
+Status: CONFIGURE
+
+Upstream Gateway
+Option: Enable
+Status: CONFIGURE
+
+Far Gateway
+Option: Disable
+Status: CONFIGURE
+Reason: Enable only if gateway is outside directly connected subnet.
+
+Gateway Monitoring
+Option: Enable
+Status: CONFIGURE
+
+Monitor IP
+Option: WANGatewayMonitorIPs[index]
+Status: CONFIGURE
+
+Monitor Host Route
+Option: Enable only when required
+Status: CONDITIONAL
+
+Force Gateway Down
+Option: Disable
+Status: LEAVE DEFAULT
+
+Gateway Priority
+Option: Existing gateway priority
+Status: CONFIGURE
+
+Gateway Weight
+Option: Default
+Status: LEAVE DEFAULT
+
+Latency Threshold
+Option: Default
+Status: LEAVE DEFAULT
+
+Packet Loss Threshold
+Option: Default
+Status: LEAVE DEFAULT
+
+Probe Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+Time Period
+Option: Default
+Status: LEAVE DEFAULT
+
+Loss Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+Data Length
+Option: Default
+Status: LEAVE DEFAULT
+
+
+============================================================
+6. GATEWAY GROUPS / MULTI-WAN
+============================================================
+
+Gateway Group Enabled
+Option: Enable
+Status: CONFIGURE
+
+Gateway Group Name
+Option: User-defined
+Status: CONFIGURE
+Value: GatewayGroupNames
+
+Gateway Members
+Option: Existing gateways
+Status: CONFIGURE
+Value: GatewayGroupSeqs
+
+Gateway Tier
+Option: Tier 1 / Tier 2 / etc.
+Status: CONFIGURE
+Reason: Defines load balancing/failover priority.
+
+Trigger Level
+Option: Member Down
+Status: CONFIGURE
+Reason: Existing deployment uses gateway-down failover.
+
+Pool Option
+Option: Default
+Status: LEAVE DEFAULT
+
+Description
+Option: User-defined
+Status: CONDITIONAL
+
+Gateway Switching
+Option: Enable
+Status: CONFIGURE
+
+Gateway Failover States
+Option: Enable
+Status: CONFIGURE
+
+Gateway Failover States Higher Priority
+Option: Enable
+Status: CONFIGURE
+
+
+============================================================
+7. DNS RESOLVER / UNBOUND
+============================================================
+
+Unbound DNS Resolver
+Option: Enable
+Status: CONFIGURE
+
+Listen Port
+Option: 53
+Status: LEAVE DEFAULT
+
+Network Interfaces
+Option: All
+Status: CONFIGURE
+Reason: Avoid unnecessary interface restrictions.
+
+Outgoing Network Interfaces
+Option: All
+Status: CONFIGURE
+Reason: Required for reliable Multi-WAN DNS behavior.
+
+DNSSEC
+Option: Enable
+Status: CONFIGURE
+
+DNS64
+Option: Disable
+Status: CONFIGURE
+
+AAAA-only Mode
+Option: Disable
+Status: CONFIGURE
+
+Register ISC DHCPv4 Leases
+Option: Disable
+Status: CONFIGURE
+Reason: Using Kea DHCP instead.
+
+Register DHCP Static Mappings
+Option: Enable
+Status: CONFIGURE
+
+Register Dnsmasq Leases
+Option: Disable
+Status: CONFIGURE
+
+No IPv6 Link-local Addresses
+Option: Disable
+Status: CONFIGURE
+
+System A/AAAA Records
+Option: Enable
+Status: CONFIGURE
+
+DNS Query Forwarding
+Option: Enable
+Status: CONFIGURE
+
+Query Forwarding Server
+Option: DNSServers[]
+Status: CONFIGURE
+
+Query Forwarding Port
+Option: 53
+Status: LEAVE DEFAULT
+
+Query Forwarding Domain
+Option: Blank
+Status: LEAVE DEFAULT
+
+DNS-over-TLS
+Option: Disable
+Status: LEAVE DEFAULT
+
+Force SafeSearch
+Option: Disable
+Status: LEAVE DEFAULT
+
+
+============================================================
+8. DNS OVERRIDES
+============================================================
+
+Host
+Option: hostname
+Status: CONFIGURE
+
+Domain
+Option: domain
+Status: CONFIGURE
+
+Record Type
+Option: A
+Status: CONFIGURE
+Reason: IPv4 environment.
+
+IP Address
+Option: ipaddress
+Status: CONFIGURE
+
+MX Priority
+Option: Blank
+Status: LEAVE DEFAULT
+
+Description
+Option: descr
+Status: CONDITIONAL
+
+Host Alias
+Option: None
+Status: LEAVE DEFAULT
+
+Query Forwarding Domain
+Option: Blank
+Status: LEAVE DEFAULT
+
+Query Forwarding Server
+Option: Blank
+Status: LEAVE DEFAULT
+
+Query Forwarding Port
+Option: Blank
+Status: LEAVE DEFAULT
+
+Query Forwarding DNS-over-TLS
+Option: Disable
+Status: LEAVE DEFAULT
+
+
+============================================================
+9. DHCP SERVER
+============================================================
+
+DHCP Backend
+Option: Kea DHCPv4
+Status: CONFIGURE
+
+DHCP Service
+Option: Enable
+Status: CONFIGURE
+
+Manual Configuration
+Option: Disable
+Status: LEAVE DEFAULT
+
+DHCP Interfaces
+Option: LAN / required client interfaces
+Status: CONFIGURE
+
+DHCP Pool Start
+Option: DHCPStartingRange
+Status: CONFIGURE
+
+DHCP Pool End
+Option: DHCPEndingRange
+Status: CONFIGURE
+
+Valid Lifetime
+Option: 31536000 seconds
+Status: CONFIGURE
+Reason: Existing lease duration is 365 days.
+
+Subnet
+Option: Existing LAN subnet
+Status: CONFIGURE
+
+Routers
+Option: LAN gateway address
+Status: CONFIGURE
+
+DNS Servers
+Option: LAN/OPNsense DNS resolver
+Status: CONFIGURE
+
+Domain Name
+Option: Existing local domain
+Status: CONFIGURE
+
+Domain Search
+Option: Existing search domain
+Status: CONDITIONAL
+
+NTP Servers
+Option: Blank
+Status: LEAVE DEFAULT
+
+Static Routes
+Option: Blank
+Status: LEAVE DEFAULT
+
+PXE/Boot Options
+Option: Blank
+Status: LEAVE DEFAULT
+
+DHCP Relay
+Option: Disable
+Status: DO NOT CONFIGURE
+
+
+============================================================
+10. DHCP STATIC MAPPINGS
+============================================================
+
+Reservation Enabled
+Option: Enable
+Status: CONFIGURE
+
+Subnet
+Option: Existing LAN subnet
+Status: CONFIGURE
+
+IP Address
+Option: ipaddr
+Status: CONFIGURE
+
+MAC Address
+Option: mac
+Status: CONFIGURE
+
+Client Identifier
+Option: cid
+Status: CONFIGURE
+
+DUID
+Option: Blank
+Status: LEAVE DEFAULT
+Reason: IPv6 disabled.
+
+Hostname
+Option: hostname
+Status: CONFIGURE
+
+Description
+Option: descr
+Status: CONFIGURE
+
+Next Server
+Option: Blank
+Status: LEAVE DEFAULT
+
+Server Hostname
+Option: Blank
+Status: LEAVE DEFAULT
+
+Boot File Name
+Option: Blank
+Status: LEAVE DEFAULT
+
+IMPORTANT:
+Keep static reservations outside the dynamic DHCP pool where required by Kea.
+
+
+============================================================
+11. USERS / GROUPS
+============================================================
+
+Group Name
+Option: groupname
+Status: CONFIGURE
+
+Group Description
+Option: User-defined
+Status: CONDITIONAL
+
+Group Privileges
+Option: Required privileges
+Status: CONFIGURE
+
+Username
+Option: username
+Status: CONFIGURE
+
+Password
+Option: password
+Status: CONFIGURE
+
+Full Name
+Option: fullname
+Status: CONFIGURE
+
+User Group
+Option: Existing group
+Status: CONFIGURE
+
+User Privileges
+Option: Required privileges
+Status: CONDITIONAL
+
+Certificate
+Option: None
+Status: LEAVE DEFAULT
+
+OTP
+Option: Blank
+Status: LEAVE DEFAULT
+
+SSH Authorized Keys
+Option: User-defined
+Status: CONDITIONAL
+
+
+============================================================
+12. SSH
+============================================================
+
+SSH Service
+Option: Enable
+Status: CONFIGURE
+
+SSH Port
+Option: Existing configured port
+Status: CONFIGURE
+
+Root Login
+Option: Disable
+Status: CONFIGURE
+
+Password Authentication
+Option: Disable when SSH keys are configured
+Status: CONDITIONAL
+
+SSH Listen Interfaces
+Option: All
+Status: LEAVE DEFAULT
+
+
+============================================================
+13. FREERADIUS
+============================================================
+
+FreeRADIUS Plugin
+Option: os-freeradius
+Status: CONFIGURE
+
+FreeRADIUS Service
+Option: Enable
+Status: CONFIGURE
+
+RADIUS Client
+Option: Enable
+Status: CONFIGURE
+
+Client Name
+Option: captive_portal
+Status: CONFIGURE
+
+Client IP/Network
+Option: LANInterfaceIP / required RADIUS client
+Status: CONFIGURE
+
+Client Secret
+Option: CaptivePortalPassword
+Status: CONFIGURE
+
+RADIUS Protocol
+Option: UDP
+Status: CONFIGURE
+
+VLAN Assignment
+Option: Enable
+Status: CONDITIONAL
+Reason: Only if network equipment uses RADIUS VLAN attributes.
+
+EAP Certificates
+Option: Existing CA/server certificate
+Status: CONDITIONAL
+Reason: Required for EAP/802.1X.
+
+
+============================================================
+14. FREERADIUS USERS
+============================================================
+
+User Enabled
+Option: Enable
+Status: CONFIGURE
+
+Username
+Option: username
+Status: CONFIGURE
+
+Password
+Option: password
+Status: CONFIGURE
+
+Description
+Option: descr
+Status: CONFIGURE
+
+VLAN ID
+Option: Existing VLAN ID
+Status: CONDITIONAL
+
+Assigned IP
+Option: Blank
+Status: LEAVE DEFAULT
+
+Assigned Subnet Mask
+Option: Blank
+Status: LEAVE DEFAULT
+
+
+============================================================
+15. FREERADIUS MAC AUTHENTICATION
+============================================================
+
+MAC Authentication
+Option: Enable
+Status: CONFIGURE
+
+Username
+Option: MAC address
+Status: CONFIGURE
+
+Password
+Option: Existing MAC authentication password
+Status: CONFIGURE
+
+Description
+Option: descr
+Status: CONFIGURE
+
+VLAN ID
+Option: Existing VLAN ID
+Status: CONDITIONAL
+
+Assigned IP
+Option: Blank
+Status: LEAVE DEFAULT
+
+Assigned Subnet Mask
+Option: Blank
+Status: LEAVE DEFAULT
+
+
+============================================================
+16. DYNAMIC DNS
+============================================================
+
+Plugin
+Option: os-ddclient
+Status: CONFIGURE
+
+Dynamic DNS
+Option: Enable
+Status: CONFIGURE
+
+Verbose Logging
+Option: Enable
+Status: CONFIGURE
+
+IPv6
+Option: Disable
+Status: CONFIGURE
+
+Backend
+Option: Native
+Status: CONFIGURE
+
+Provider
+Option: FreeDNS
+Status: CONFIGURE
+
+Username
+Option: dynamicDNSEmail
+Status: CONFIGURE
+
+Password/API Key
+Option: dynamicDNSKey
+Status: CONFIGURE
+
+Hostname
+Option: dynamicDNSHost
+Status: CONFIGURE
+
+Zone
+Option: Blank unless provider requires it
+Status: LEAVE DEFAULT
+
+Check IP Method
+Option: Interface
+Status: CONFIGURE
+
+Interface
+Option: WAN
+Status: CONFIGURE
+
+Force SSL
+Option: Enable
+Status: CONFIGURE
+
+Check Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+
+============================================================
+17. WAKE ON LAN
+============================================================
+
+Interface
+Option: intf
+Status: CONFIGURE
+
+MAC Address
+Option: mac
+Status: CONFIGURE
+
+Description
+Option: descr
+Status: CONFIGURE
+
+
+============================================================
+18. WATCHDOG
+============================================================
+
+Plugin
+Option: os-service-watchdog
+Status: CONFIGURE
+
+Watchdog Service
+Option: Enable
+Status: CONFIGURE
+
+Monitored Service
+Option: servicename
+Status: CONFIGURE
+
+Notification
+Option: Enable
+Status: CONFIGURE
+
+
+============================================================
+19. DNS / IP BLOCKING
+============================================================
+
+IMPORTANT:
+pfBlockerNG does NOT have to be reproduced field-for-field.
+Use OPNsense native Unbound blocklists and firewall aliases.
+
+Unbound Blocklist
+Option: Enable
+Status: CONFIGURE
+
+DNSBL Sources
+Option: Required blocklist URLs
+Status: CONFIGURE
+
+Blocklist URLs
+Option: Existing required feeds
+Status: CONFIGURE
+
+Allowlist
+Option: Required domains
+Status: CONFIGURE
+
+Blocklist
+Option: Required domains
+Status: CONFIGURE
+
+Wildcard Domains
+Option: Required wildcard domains
+Status: CONDITIONAL
+
+Client Networks
+Option: LAN/client networks
+Status: CONFIGURE
+
+Return NXDOMAIN
+Option: Enable
+Status: CONFIGURE
+
+Blocklist Download
+Option: Enable/run
+Status: CONFIGURE
+
+Blocklist Reload
+Option: Enable/run
+Status: CONFIGURE
+
+IP Blocklist Alias
+Option: URL Table IPs
+Status: CONFIGURE
+
+Alias Refresh
+Option: 1 hour
+Status: CONFIGURE
+
+Alias Rule Action
+Option: Block
+Status: CONFIGURE
+
+
+============================================================
+20. TRAFFIC SHAPING / LIMITERS
+============================================================
+
+Pipe Enabled
+Option: Enable
+Status: CONFIGURE
+
+Pipe Number
+Option: User-defined
+Status: CONFIGURE
+
+Pipe Bandwidth
+Option: WANUploadSpeeds / WANDownloadSpeeds
+Status: CONFIGURE
+
+Bandwidth Unit
+Option: Mbit/s / appropriate unit
+Status: CONFIGURE
+
+Pipe Mask
+Option: Source for upload / Destination for download
+Status: CONFIGURE
+
+Pipe Scheduler
+Option: FlowQueue-CoDel
+Status: CONFIGURE
+
+CoDel
+Option: Enable
+Status: CONFIGURE
+
+CoDel Target
+Option: Default
+Status: LEAVE DEFAULT
+
+CoDel Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+CoDel ECN
+Option: Default/Enable where supported
+Status: CONDITIONAL
+
+PIE
+Option: Disable
+Status: LEAVE DEFAULT
+
+Pipe Delay
+Option: Default
+Status: LEAVE DEFAULT
+
+Pipe Description
+Option: User-defined
+Status: CONFIGURE
+
+Queue Enabled
+Option: Enable
+Status: CONFIGURE
+
+Queue Number
+Option: User-defined
+Status: CONFIGURE
+
+Queue Pipe
+Option: Corresponding pipe
+Status: CONFIGURE
+
+Queue Weight
+Option: Existing required value
+Status: CONDITIONAL
+
+Queue Mask
+Option: Source/Destination as required
+Status: CONFIGURE
+
+Queue CoDel
+Option: Enable
+Status: CONFIGURE
+
+Queue PIE
+Option: Disable
+Status: LEAVE DEFAULT
+
+Queue Description
+Option: User-defined
+Status: CONFIGURE
+
+Shaper Rule Enabled
+Option: Enable
+Status: CONFIGURE
+
+Shaper Rule Sequence
+Option: User-defined
+Status: CONFIGURE
+
+Shaper Rule Interface
+Option: LAN
+Status: CONFIGURE
+
+Shaper Rule Protocol
+Option: IP/Any
+Status: CONFIGURE
+
+Source
+Option: LAN network
+Status: CONFIGURE
+
+Source Port
+Option: Any
+Status: CONFIGURE
+
+Destination
+Option: External/required destination
+Status: CONFIGURE
+
+Destination Port
+Option: Any
+Status: CONFIGURE
+
+Direction
+Option: In
+Status: CONFIGURE
+
+Target
+Option: Corresponding pipe/queue
+Status: CONFIGURE
+
+DSCP
+Option: Default/Best Effort
+Status: LEAVE DEFAULT
+
+
+============================================================
+21. FIREWALL ALIASES
+============================================================
+
+Alias Enabled
+Option: Enable
+Status: CONFIGURE
+
+Alias Name
+Option: Existing alias name
+Status: CONFIGURE
+
+Alias Type
+Option: Equivalent OPNsense alias type
+Status: CONFIGURE
+
+Alias Protocol
+Option: IPv4
+Status: CONFIGURE
+
+Alias Interface
+Option: Required interface / none
+Status: CONFIGURE
+
+Alias Content
+Option: Existing IPs/ports/hosts
+Status: CONFIGURE
+
+Alias Description
+Option: Existing description
+Status: CONFIGURE
+
+Alias Categories
+Option: Existing category
+Status: CONDITIONAL
+
+Authentication Type
+Option: None
+Status: LEAVE DEFAULT
+
+
+============================================================
+22. FIREWALL RULES
+============================================================
+
+Rule Enabled
+Option: Enable
+Status: CONFIGURE
+
+Rule Action
+Option: Existing action
+Status: CONFIGURE
+Values: Pass / Block / Reject
+
+Quick
+Option: Existing value
+Status: CONFIGURE
+
+Interface
+Option: Existing interface
+Status: CONFIGURE
+
+Direction
+Option: Existing direction
+Status: CONFIGURE
+
+IP Version
+Option: IPv4
+Status: CONFIGURE
+
+Protocol
+Option: Existing protocol
+Status: CONFIGURE
+
+Source
+Option: Existing source
+Status: CONFIGURE
+
+Source Invert
+Option: Existing value
+Status: CONFIGURE
+
+Source Port
+Option: Existing port
+Status: CONFIGURE
+
+Destination
+Option: Existing destination
+Status: CONFIGURE
+
+Destination Invert
+Option: Existing value
+Status: CONFIGURE
+
+Destination Port
+Option: Existing port
+Status: CONFIGURE
+
+Log
+Option: Existing value
+Status: CONFIGURE
+
+Gateway
+Option: Existing gateway/gateway group
+Status: CONFIGURE
+
+Schedule
+Option: Existing schedule
+Status: CONDITIONAL
+
+State Type
+Option: Keep State
+Status: CONFIGURE
+
+Reply-To
+Option: Default
+Status: LEAVE DEFAULT
+
+Traffic Shaper
+Option: Existing pipe/queue
+Status: CONDITIONAL
+
+Rule Description
+Option: Existing description
+Status: CONFIGURE
+
+
+============================================================
+23. NAT / PORT FORWARD
+============================================================
+
+NAT Rule Enabled
+Option: Enable
+Status: CONFIGURE
+
+NAT Sequence
+Option: User-defined
+Status: CONFIGURE
+
+NAT Interface
+Option: WAN
+Status: CONFIGURE
+
+IP Version
+Option: IPv4
+Status: CONFIGURE
+
+Protocol
+Option: Existing protocol
+Status: CONFIGURE
+
+Source
+Option: Existing source
+Status: CONFIGURE
+
+Source Invert
+Option: Existing value
+Status: CONFIGURE
+
+Source Port
+Option: Existing port
+Status: CONFIGURE
+
+Destination
+Option: Existing destination
+Status: CONFIGURE
+
+Destination Port
+Option: Existing external port
+Status: CONFIGURE
+
+Redirect Target IP
+Option: nat_ip
+Status: CONFIGURE
+
+Redirect Target Port
+Option: nat_ports
+Status: CONFIGURE
+
+Pool Option
+Option: Default
+Status: LEAVE DEFAULT
+
+Firewall Rule Association
+Option: Add associated filter rule
+Status: CONFIGURE
+
+NAT Reflection
+Option: Disable
+Status: CONFIGURE
+
+NAT Reflection for 1:1 NAT
+Option: Disable
+Status: CONFIGURE
+
+Automatic Outbound NAT for Reflection
+Option: Disable
+Status: CONFIGURE
+
+
+============================================================
+24. CAPTIVE PORTAL
+============================================================
+
+Captive Portal Zone
+Option: Enable
+Status: CONFIGURE
+
+Zone Number
+Option: Automatic
+Status: CONFIGURE
+
+Interface
+Option: LAN
+Status: CONFIGURE
+
+Zone Description
+Option: CaptivePortalZoneName
+Status: CONFIGURE
+
+Authentication
+Option: RADIUS
+Status: CONFIGURE
+
+RADIUS Server
+Option: Existing FreeRADIUS server
+Status: CONFIGURE
+
+RADIUS Accounting
+Option: Enable
+Status: CONFIGURE
+
+Automatic Firewall Rules
+Option: Enable
+Status: CONFIGURE
+
+Client Roaming
+Option: Existing requirement
+Status: CONDITIONAL
+
+Idle Timeout
+Option: Existing timeout
+Status: CONDITIONAL
+
+Hard Timeout
+Option: 60 minutes
+Status: CONFIGURE
+
+Concurrent User Logins
+Option: Disable
+Status: CONFIGURE
+
+SSL Certificate
+Option: Existing certificate
+Status: CONFIGURE
+
+Server Name
+Option: Captive portal hostname
+Status: CONFIGURE
+
+Allowed IP Addresses
+Option: Existing bypass IPs
+Status: CONFIGURE
+
+Allowed MAC Addresses
+Option: Existing bypass MACs
+Status: CONFIGURE
+
+Portal Template
+Option: Existing template
+Status: CONDITIONAL
+
+
+============================================================
+25. CAPTIVE PORTAL VOUCHERS
+============================================================
+
+Voucher Authentication
+Option: Enable
+Status: CONFIGURE
+
+Voucher Validity
+Option: 60 minutes
+Status: CONFIGURE
+
+Voucher Count
+Option: 50
+Status: CONFIGURE
+
+Voucher Group
+Option: Voucher Rolls (60 Minutes)
+Status: CONFIGURE
+
+
+============================================================
+26. DASHBOARD
+============================================================
+
+Dashboard
+Option: Configure required widgets
+Status: CONFIGURE
+
+CPU Widget
+Option: Enable
+Status: CONFIGURE
+
+Memory Widget
+Option: Enable
+Status: CONFIGURE
+
+Disk Widget
+Option: Enable
+Status: CONFIGURE
+
+Gateway Widget
+Option: Enable
+Status: CONFIGURE
+
+Interface Traffic Widget
+Option: Enable
+Status: CONFIGURE
+
+Firewall Widget
+Option: Enable
+Status: CONFIGURE
+
+Service Status Widget
+Option: Enable
+Status: CONFIGURE
+
+Widget Position
+Option: Existing standardized layout
+Status: CONFIGURE
+
+
+============================================================
+27. SYSTEM LOGGING
+============================================================
+
+Circular Logs
+Option: Enable
+Status: CONFIGURE
+
+Preserve Logs
+Option: Enable
+Status: CONFIGURE
+
+Local Log Size
+Option: 52428800 bytes
+Status: CONFIGURE
+
+Reverse Log Order
+Option: Enable
+Status: CONFIGURE
+
+Remote Syslog
+Option: Enable
+Status: CONDITIONAL
+
+Remote Syslog Server
+Option: Existing SIEM/syslog server
+Status: CONDITIONAL
+
+Remote Syslog Transport
+Option: TLS where supported
+Status: CONDITIONAL
+
+Remote Syslog Port
+Option: Configured port
+Status: CONDITIONAL
+
+
+============================================================
+28. NTP
+============================================================
+
+NTP Service
+Option: Enable
+Status: CONFIGURE
+
+NTP Servers
+Option: Reliable NTP servers
+Status: CONFIGURE
+
+Interfaces
+Option: All
+Status: LEAVE DEFAULT
+
+NTP Authentication
+Option: Disable
+Status: LEAVE DEFAULT
+
+GPS/PPS
+Option: Disable
+Status: LEAVE DEFAULT
+
+
+============================================================
+29. POWER RESTORE / AUTOMATION
+============================================================
+
+AC Power Restore
+Option: Hardware BIOS/UEFI
+Status: CONDITIONAL
+
+Cron Automation
+Option: Enable
+Status: CONFIGURE
+
+Cron Minutes
+Option: */30
+Status: CONFIGURE
+
+Cron Hours
+Option: *
+Status: CONFIGURE
+
+Cron Day
+Option: *
+Status: CONFIGURE
+
+Cron Month
+Option: *
+Status: CONFIGURE
+
+Cron Weekday
+Option: *
+Status: CONFIGURE
+
+Power Restore Command
+Option: Existing script/command
+Status: CONFIGURE
+
+Startup Script
+Option: Existing startup script
+Status: CONFIGURE
+
+
+============================================================
+30. API / CONFIGURATION AUTOMATION
+============================================================
+
+API
+Option: Enable
+Status: CONFIGURE
+
+API User
+Option: Dedicated automation user
+Status: CONFIGURE
+
+API Key
+Option: Generated
+Status: CONFIGURE
+
+API Secret
+Option: Generated
+Status: CONFIGURE
+
+API Privileges
+Option: Minimum required privileges
+Status: CONFIGURE
+
+Configuration Backup
+Option: Enable/download
+Status: CONFIGURE
+
+Configuration History
+Option: Enable
+Status: CONFIGURE
+
+Firmware Update
+Option: Manual/controlled
+Status: CONDITIONAL
+
+Automatic Firmware Update
+Option: Disable
+Status: CONFIGURE
+Reason: Do not unexpectedly upgrade a production firewall during configuration deployment.
+
+
+============================================================
+31. FIREWALL GLOBAL SETTINGS
+============================================================
+
+Firewall Optimization
+Option: Normal
+Status: CONFIGURE
+
+Bogon Updates
+Option: Enable
+Status: CONFIGURE
+
+NAT Reflection for Port Forwards
+Option: Disable
+Status: CONFIGURE
+
+NAT Reflection for 1:1 NAT
+Option: Disable
+Status: CONFIGURE
+
+Automatic Outbound NAT for Reflection
+Option: Disable
+Status: CONFIGURE
+
+Firewall Maximum States
+Option: Environment-dependent
+Status: CONDITIONAL
+Reason: Do NOT blindly copy 20,000,000 from pfSense.
+Reason: Should be selected based on OPNsense RAM/workload.
+
+Firewall Maximum Table Entries
+Option: Environment-dependent
+Status: CONDITIONAL
+Reason: Increase only if aliases/blocklists require it.
+
+Normalization/Scrub
+Option: Default
+Status: LEAVE DEFAULT
+
+
+============================================================
+32. HIGH AVAILABILITY / CARP
+============================================================
+
+HA
+Option: Disable
+Status: CONDITIONAL
+Reason: Only enable for an actual HA deployment.
+
+CARP
+Option: Enable
+Status: CONDITIONAL
+
+PFSYNC
+Option: Enable
+Status: CONDITIONAL
+
+PFSYNC Interface
+Option: Dedicated HA interface
+Status: CONDITIONAL
+
+PFSYNC Peer
+Option: HA peer IP
+Status: CONDITIONAL
+
+XMLRPC Synchronization
+Option: Enable
+Status: CONDITIONAL
+
+XMLRPC Peer
+Option: HA peer IP/hostname
+Status: CONDITIONAL
+
+XMLRPC Username
+Option: Dedicated synchronization user
+Status: CONDITIONAL
+
+XMLRPC Password
+Option: Synchronization password
+Status: CONDITIONAL
+
+CARP VIP
+Option: Existing virtual IP
+Status: CONDITIONAL
+
+CARP VHID
+Option: Existing VHID
+Status: CONDITIONAL
+
+CARP Password
+Option: Existing CARP password
+Status: CONDITIONAL
+
+CARP Advertisement Frequency
+Option: Existing Base/Skew
+Status: CONDITIONAL
+
+IMPORTANT:
+Do NOT enable CARP/PFSYNC/XMLRPC on a standalone firewall.
+
+
+============================================================
+33. VLAN / LAGG / BRIDGE
+============================================================
+
+VLAN
+Option: Enable
+Status: CONDITIONAL
+Reason: Only configure if the physical/network design uses VLANs.
+
+VLAN Parent Interface
+Option: Existing parent
+Status: CONDITIONAL
+
+VLAN Tag
+Option: Existing tag
+Status: CONDITIONAL
+
+VLAN Priority
+Option: Default
+Status: LEAVE DEFAULT
+
+LAGG
+Option: Enable
+Status: CONDITIONAL
+
+LAGG Protocol
+Option: LACP
+Status: CONDITIONAL
+
+LAGG Members
+Option: Existing interfaces
+Status: CONDITIONAL
+
+Bridge
+Option: Enable
+Status: CONDITIONAL
+
+Bridge Members
+Option: Existing interfaces
+Status: CONDITIONAL
+
+MTU
+Option: Default
+Status: LEAVE DEFAULT
+
+
+============================================================
+34. VPN
+============================================================
+
+VPN
+Option: Disable
+Status: CONDITIONAL
+
+IPsec
+Option: Enable
+Status: CONDITIONAL
+
+OpenVPN
+Option: Enable
+Status: CONDITIONAL
+
+WireGuard
+Option: Enable
+Status: CONDITIONAL
+
+VPN Server/Client
+Option: Existing deployment requirement
+Status: CONDITIONAL
+
+Local Networks
+Option: Existing networks
+Status: CONDITIONAL
+
+Remote Networks
+Option: Existing networks
+Status: CONDITIONAL
+
+VPN Authentication
+Option: Existing authentication method
+Status: CONDITIONAL
+
+VPN Cryptography
+Option: Secure deployment-specific configuration
+Status: CONDITIONAL
+
+
+============================================================
+35. ROUTES
+============================================================
+
+Static Route
+Option: Enable
+Status: CONDITIONAL
+Reason: Only if an actual static route exists.
+
+Destination Network
+Option: Existing network
+Status: CONDITIONAL
+
+Gateway
+Option: Existing gateway
+Status: CONDITIONAL
+
+Description
+Option: Existing description
+Status: CONDITIONAL
+
+Do not create arbitrary static routes.
+
+
+============================================================
+36. DHCP RELAY
+============================================================
+
+DHCP Relay
+Option: Disable
+Status: DO NOT CONFIGURE
+
+Reason:
+OPNsense itself is providing DHCP through Kea.
+DHCP Relay is only needed when the DHCP server is located elsewhere.
+
+
+============================================================
+37. ROUTER ADVERTISEMENTS
+============================================================
+
+Router Advertisements
+Option: Disable
+Status: CONFIGURE
+
+Reason:
+IPv6 is disabled.
+
+Router Priority
+Option: Default
+Status: LEAVE DEFAULT
+
+Minimum Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+Maximum Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+DNS Servers
+Option: Blank
+Status: DO NOT CONFIGURE
+
+DNS Search List
+Option: Blank
+Status: DO NOT CONFIGURE
+
+
+============================================================
+38. DNSMASQ
+============================================================
+
+Dnsmasq
+Option: Disable
+Status: DO NOT CONFIGURE
+
+Reason:
+Kea is used for DHCP and Unbound is used for DNS.
+Do not run competing DHCP services.
+
+
+============================================================
+39. MONIT
+============================================================
+
+Monit
+Option: Disable
+Status: CONDITIONAL
+
+Reason:
+os-service-watchdog is already used.
+Enable Monit only if additional monitoring functionality is required.
+
+Polling Interval
+Option: Default
+Status: LEAVE DEFAULT
+
+Mail Server
+Option: Existing server
+Status: CONDITIONAL
+
+Alert Recipient
+Option: Existing recipient
+Status: CONDITIONAL
+
+
+============================================================
+40. NETFLOW / INSIGHT
+============================================================
+
+NetFlow
+Option: Disable
+Status: DO NOT CONFIGURE
+
+Reason:
+Not part of the existing pfSense configuration.
+
+NetFlow Interfaces
+Option: None
+Status: DO NOT CONFIGURE
+
+Flow Export Destination
+Option: Blank
+Status: DO NOT CONFIGURE
+
+Insight
+Option: Enable
+Status: CONDITIONAL
+
+Traffic Graph
+Option: Required interfaces
+Status: CONDITIONAL
+
+
+============================================================
+41. OPENDNS
+============================================================
+
+OpenDNS
+Option: Disable
+Status: DO NOT CONFIGURE
+
+Username
+Option: Blank
+Status: DO NOT CONFIGURE
+
+Password
+Option: Blank
+Status: DO NOT CONFIGURE
+
+Network Label
+Option: Blank
+Status: DO NOT CONFIGURE
+
+Reason:
+Existing deployment uses configurable DNS servers and Unbound.
+
+
+============================================================
+42. CERTIFICATES / TRUST
+============================================================
+
+Certificate Authority
+Option: Existing CA / create when required
+Status: CONDITIONAL
+
+Server Certificate
+Option: Existing certificate
+Status: CONFIGURE
+
+Certificate Revocation List
+Option: Existing CRL
+Status: CONDITIONAL
+
+OCSP
+Option: Enable where required
+Status: CONDITIONAL
+
+Reason:
+Required for trusted WebGUI, Captive Portal, EAP, VPN or internal PKI deployments.
+
+
+============================================================
+43. BACKUPS / SNAPSHOTS
+============================================================
+
+Configuration Backup
+Option: Download/backup
+Status: CONFIGURE
+
+Configuration History
+Option: Enable
+Status: CONFIGURE
+
+Snapshot
+Option: Create
+Status: CONDITIONAL
+Reason: Depends on virtualization/filesystem environment.
+
+Restore Factory Defaults
+Option: Do not configure
+Status: DO NOT CONFIGURE
+
+Firmware Upgrade
+Option: Manual/controlled
+Status: CONDITIONAL
+
+
+============================================================
+44. FEATURES THAT SHOULD NOT BE MANDATORY
+============================================================
+
+The following should NOT be enabled in the generic configuration
+unless the actual deployment requires them:
+
+IPv6
+WAN DHCP
+WAN PPPoE
+WAN PPTP
+WAN L2TP
+WAN MAC Override
+Custom MTU
+Custom MSS
+Dnsmasq
+DHCP Relay
+DHCPv6
+Router Advertisements
+DNS64
+AAAA-only mode
+OpenDNS
+NetFlow
+GPS/PPS
+VPN
+CARP
+PFSYNC
+XMLRPC HA
+CARP VIPs
+LAGG
+GRE
+GIF
+VXLAN
+Loopback
+Static Routes
+Monit
+Promiscuous Mode
+IPS
+Custom Scrub Rules
+NTP Authentication
+User OTP
+PXE Boot
+DHCP Static Routes
+DHCP Boot Options
+DNS-over-TLS
+Forced SafeSearch
+PIE when FQ-CoDel is being used
+Automatic NAT Reflection
+
+
+============================================================
+45. CRITICAL VALUES THAT MUST REMAIN VARIABLES
+============================================================
+
+The following values should NEVER be hard-coded as universal values:
+
+Hostname
+Domain
+Primary DNS
+Secondary DNS
+WAN IP
+WAN Prefix
+WAN Gateway
+WAN Monitor IP
+LAN IP
+LAN Prefix
+DHCP Pool Start
+DHCP Pool End
+DHCP Reservations
+MAC Addresses
+Client Identifiers
+RADIUS Username
+RADIUS Password
+RADIUS Client Secret
+Dynamic DNS Username
+Dynamic DNS API Key
+Dynamic DNS Hostname
+Firewall Alias Contents
+Firewall Rule Sources
+Firewall Rule Destinations
+Firewall Rule Ports
+NAT Target IP
+NAT Target Port
+Gateway Group Membership
+Gateway Priority
+Traffic Shaper Bandwidth
+Traffic Shaper Pipes
+Traffic Shaper Queues
+Captive Portal IP Bypass List
+Captive Portal MAC Bypass List
+Captive Portal Certificate
+Captive Portal Hostname
+Captive Portal RADIUS Server
+CARP VIPs
+CARP VHIDs
+CARP Password
+HA Peer IP
+API Key
+API Secret
+SSH Port
+WebGUI Port
+Certificate Data
+NTP Servers
+
+
+============================================================
+46. FINAL GENERIC DESIGN
+============================================================
+
+SYSTEM
+    Hostname
+    Domain
+    DNS
+    Timezone
+    Admin
+    WebGUI
+    SSH
+
+INTERFACES
+    WAN
+    LAN
+    Additional Interfaces
+    IPv4
+    IPv6
+
+GATEWAYS
+    Gateways
+    Monitor IPs
+    Gateway Groups
+    Multi-WAN
+
+DNS
+    Unbound
+    DNS Overrides
+
+DHCP
+    Kea DHCPv4
+    DHCP Pools
+    DHCP Reservations
+
+USERS
+    Groups
+    Users
+
+FREERADIUS
+    General
+    Clients
+    Users
+    MAC Authentication
+    VLAN Assignment
+
+DYNAMIC DNS
+    Accounts
+
+DNS/IP BLOCKING
+    DNS Blocklists
+    Allowlist
+    Blocklist
+    IP Aliases
+
+TRAFFIC SHAPING
+    Pipes
+    Queues
+    Rules
+
+FIREWALL
+    Aliases
+    Rules
+    NAT
+    Port Forwarding
+
+CAPTIVE PORTAL
+    Zone
+    IP Bypass
+    MAC Bypass
+    RADIUS
+    Vouchers
+
+MONITORING
+    Watchdog
+    Dashboard
+    Reporting
+
+AUTOMATION
+    API
+    Cron
+    Power Restore
+    Configuration Backup
+
+OPTIONAL
+    IDS/IPS
+    HA/CARP
+    VPN
+    VLAN
+    LAGG
+    Bridge
+    Static Routes
+    DHCP Relay
+    Monit
+    NetFlow
+
+
+============================================================
+MOST IMPORTANT RULE
+============================================================
+
+The generic Excel/configuration should describe NETWORK INTENT,
+not pfSense-specific implementation.
+
+Examples:
+
+GOOD:
+    DNS_BLOCKLIST
+    DHCP_BACKEND
+    DHCP_POOL
+    DHCP_RESERVATION
+    GATEWAY_GROUP
+    FIREWALL_RULE
+    NAT_RULE
+    TRAFFIC_PIPE
+    RADIUS_CLIENT
+    CAPTIVE_PORTAL
+    HA_ENABLED
+
+AVOID:
+    PFBLOCKERNG_SETTING
+    ISC_DHCP_SETTING
+    PFSENSE_SPECIFIC_FIELD
+    PFSENSE_PACKAGE_NAME
+
+This allows the same source configuration to be translated into
+the appropriate pfSense OR OPNsense implementation without
+blindly copying incompatible settings.

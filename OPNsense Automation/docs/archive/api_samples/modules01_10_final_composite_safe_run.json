@@ -1,0 +1,3663 @@
+[
+  {
+    "changed": false,
+    "details": {
+      "initial_setup_state_available": true,
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/core/system/status",
+        "Documented OPNsense endpoint used: /api/core/initial_setup/get"
+      ]
+    },
+    "message": "OPNsense management/API reachable. Bootstrap writes are intentionally not performed unless a verified live bootstrap plan is approved.",
+    "module": "01_initial_bootstrap",
+    "status": "PASS"
+  },
+  {
+    "changed": false,
+    "details": {
+      "desired_state": {
+        "dhcp": {
+          "backend": "auto",
+          "default_lease_time": 31536000,
+          "interface": "lan",
+          "max_lease_time": 31536001,
+          "range_end": "192.168.1.250",
+          "range_start": "192.168.1.220"
+        },
+        "dns_servers": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "4.2.2.2"
+        ],
+        "domain": "localdomain",
+        "gateway_names": [
+          "WAN_DHCP",
+          "FIBER_40MBPS_AIRTEL_DHCP"
+        ],
+        "hostname": "opnsense",
+        "ipv6_enabled": false,
+        "lan": {
+          "id": "lan",
+          "ip": "192.168.1.1",
+          "subnet_bits": "24"
+        },
+        "timezone": "Asia/Kolkata",
+        "wan_ids": [
+          "wan",
+          "opt1"
+        ]
+      },
+      "interface_assignment_plan": {
+        "api_write_paths": {
+          "gateway_group": "UNVERIFIED",
+          "gateway_monitor_ip": "UNVERIFIED",
+          "interface_assignment": "/api/interfaces/assignment/add_item",
+          "interface_assignment_payload": "{interface: {if: <device>, descr: <description>}}",
+          "interface_reconfigure": "/api/interfaces/assignment/reconfigure"
+        },
+        "approval_gate": {
+          "allowed": false,
+          "reasons": [
+            "dry_run is enabled",
+            "api.read_only is enabled",
+            "interface_assignment_approved is false"
+          ]
+        },
+        "conflicts": [],
+        "current_state": {
+          "interfaces": [
+            {
+              "assigned": true,
+              "description": "WAN",
+              "device": "vtnet0",
+              "enabled": true,
+              "identifier": "wan",
+              "link_type": "dhcp",
+              "status": "up"
+            },
+            {
+              "assigned": true,
+              "description": "LAN",
+              "device": "vtnet1",
+              "enabled": true,
+              "identifier": "lan",
+              "link_type": "static",
+              "status": "up"
+            },
+            {
+              "assigned": true,
+              "description": "OPT1",
+              "device": "vtnet2",
+              "enabled": true,
+              "identifier": "opt1",
+              "link_type": "dhcp",
+              "status": "up"
+            },
+            {
+              "assigned": true,
+              "description": "Loopback",
+              "device": "lo0",
+              "enabled": true,
+              "identifier": "lo0",
+              "link_type": "static",
+              "status": "up"
+            },
+            {
+              "assigned": false,
+              "description": "Unassigned Interface",
+              "device": "enc0",
+              "enabled": null,
+              "identifier": "",
+              "link_type": null,
+              "status": "down"
+            },
+            {
+              "assigned": false,
+              "description": "Unassigned Interface",
+              "device": "pflog0",
+              "enabled": null,
+              "identifier": "",
+              "link_type": null,
+              "status": "down"
+            }
+          ]
+        },
+        "desired_state": {
+          "address_family": "ipv4",
+          "addressing_mode": "dhcp",
+          "business_identity": "secondary_wan_airtel",
+          "candidate_physical_device": "vtnet2",
+          "desired_gateway_name": "FIBER_40MBPS_AIRTEL_DHCP",
+          "desired_monitor_ip": "8.8.4.4",
+          "gateway_mode": "dynamic",
+          "logical_interface": "opt1",
+          "provider": "Airtel",
+          "runtime_gateway_identity": null
+        },
+        "diff": {
+          "assignment_required": false,
+          "no_change": [
+            "wan",
+            "lan"
+          ],
+          "proposed_change": "none"
+        },
+        "gateway_discovery": {
+          "business_gateway_identity": "secondary_wan_airtel_ipv4",
+          "candidates": [
+            {
+              "dynamic": true,
+              "gateway": "192.168.0.1",
+              "interface": "opt1",
+              "name": "OPT1_DHCP",
+              "status": "Online",
+              "uuid": "OPT1_DHCP"
+            }
+          ],
+          "desired_legacy_gateway_name": "FIBER_40MBPS_AIRTEL_DHCP",
+          "status": "FOUND"
+        },
+        "preflight_checks": [
+          {
+            "check": "wan_mapping",
+            "detail": "wan maps to vtnet0",
+            "status": "PASS"
+          },
+          {
+            "check": "lan_mapping",
+            "detail": "lan maps to vtnet1",
+            "status": "PASS"
+          },
+          {
+            "check": "candidate_device_present",
+            "detail": "vtnet2 exists",
+            "status": "PASS"
+          },
+          {
+            "check": "candidate_device_status",
+            "detail": "vtnet2 is up",
+            "status": "PASS"
+          },
+          {
+            "check": "logical_interface_mapping",
+            "detail": "opt1 already maps to vtnet2",
+            "status": "PASS"
+          },
+          {
+            "check": "candidate_device_assignment",
+            "detail": "vtnet2 is already assigned to opt1",
+            "status": "PASS"
+          }
+        ],
+        "status": "ALREADY_CONFIGURED",
+        "warnings": []
+      },
+      "unverified_writes": [
+        "system/admin settings set/apply",
+        "gateway create/update writes",
+        "DHCP backend-specific lease writes",
+        "WebGUI protocol/port writes"
+      ],
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/interfaces/overview/interfaces_info",
+        "Documented OPNsense endpoint used: /api/routing/settings/get",
+        "Documented OPNsense endpoint used: /api/routing/settings/search_gateway",
+        "Documented OPNsense endpoint used: /api/interfaces/settings/get"
+      ]
+    },
+    "message": "Dry run complete. Module 02 discovered OPNsense state and prepared desired baseline without applying changes.",
+    "module": "02_basic_settings",
+    "status": "DRY_RUN"
+  },
+  {
+    "changed": false,
+    "details": {
+      "packages": []
+    },
+    "message": "No OPNsense package capabilities are enabled in config.ini. Nothing to install.",
+    "module": "03_install_packages",
+    "status": "PASS"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "actions": {
+          "groups": [
+            {
+              "action": "would_create_group",
+              "denied_privilege_count": 26,
+              "group": "old_network_adm_grp"
+            },
+            {
+              "action": "would_create_group",
+              "denied_privilege_count": 1,
+              "group": "network_adm_grp"
+            }
+          ],
+          "users": [
+            {
+              "action": "would_create_user",
+              "groups": [
+                "network_adm_grp"
+              ],
+              "password_present": "<redacted>",
+              "username": "network_admin"
+            }
+          ]
+        },
+        "api_write_paths": {
+          "auth_apply": "UNVERIFIED",
+          "group_create_update": "UNVERIFIED",
+          "user_create_update": "UNVERIFIED"
+        },
+        "approval_gate": {
+          "allowed": false,
+          "reasons": [
+            "dry_run is enabled",
+            "api.read_only is enabled",
+            "user_manager_approved is false"
+          ]
+        },
+        "conflicts": [],
+        "current": {
+          "groups": [
+            "admins"
+          ],
+          "users": [
+            "root"
+          ]
+        },
+        "desired": {
+          "groups": [
+            {
+              "denied_privilege_texts": [
+                "User - Config: Deny Config Write",
+                "User - System: Copy files (scp)",
+                "WebCfg - All pages",
+                "WebCfg - Services: Captive Portal",
+                "WebCfg - Services: Captive Portal: Allowed Hostnames",
+                "WebCfg - Services: Captive Portal: Allowed IPs",
+                "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+                "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+                "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+                "WebCfg - Services: Captive Portal: Edit Zones",
+                "WebCfg - Services: Captive Portal: File Manager",
+                "WebCfg - Services: Captive Portal: Mac Addresses",
+                "WebCfg - Services: Captive Portal Voucher Rolls",
+                "WebCfg - Services: Captive Portal Vouchers",
+                "WebCfg - Services: Captive Portal Zones",
+                "WebCfg - Services: Cron package",
+                "WebCfg - Services: FreeRADIUS",
+                "WebCfg - Status: Captive Portal",
+                "WebCfg - Status: Captive Portal: Expire Vouchers",
+                "WebCfg - Status: Captive Portal: Test Vouchers",
+                "WebCfg - Status: Captive Portal Voucher Rolls",
+                "WebCfg - Status: Captive Portal Vouchers",
+                "WebCfg - System: User Manager",
+                "WebCfg - System: User Manager: Add Privileges",
+                "WebCfg - System: User Password Manager",
+                "WebCfg - System: User Manager: Settings"
+              ],
+              "name": "old_network_adm_grp"
+            },
+            {
+              "denied_privilege_texts": [
+                "User - Config: Deny Config Write"
+              ],
+              "name": "network_adm_grp"
+            }
+          ],
+          "users": [
+            {
+              "full_name": "Network Admin",
+              "groups": [
+                "network_adm_grp"
+              ],
+              "password_present": "<redacted>",
+              "username": "network_admin"
+            }
+          ]
+        },
+        "status": "PLANNED",
+        "warnings": [
+          {
+            "count": 26,
+            "examples": [
+              "User - Config: Deny Config Write",
+              "User - System: Copy files (scp)",
+              "WebCfg - All pages",
+              "WebCfg - Services: Captive Portal",
+              "WebCfg - Services: Captive Portal: Allowed Hostnames",
+              "WebCfg - Services: Captive Portal: Allowed IPs",
+              "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+              "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+              "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+              "WebCfg - Services: Captive Portal: Edit Zones"
+            ],
+            "group": "old_network_adm_grp",
+            "type": "unmapped_privileges"
+          },
+          {
+            "count": 1,
+            "examples": [
+              "User - Config: Deny Config Write"
+            ],
+            "group": "network_adm_grp",
+            "type": "unmapped_privileges"
+          }
+        ]
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/auth/group/search",
+        "Documented OPNsense endpoint used: /api/auth/user/search",
+        "Documented OPNsense endpoint used: /api/auth/group/get",
+        "Documented OPNsense endpoint used: /api/auth/user/get"
+      ]
+    },
+    "message": "User/group plan generated; no writes performed.",
+    "module": "04_groups_user_manager",
+    "status": "DRY_RUN"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "api_paths": {
+          "gateway_group_create": "/api/routing/group_settings/add",
+          "gateway_group_delete": "/api/routing/group_settings/del/{uuid}",
+          "gateway_group_get_template": "/api/routing/group_settings/get",
+          "gateway_group_search": "/api/routing/group_settings/search",
+          "gateway_group_update": "/api/routing/group_settings/set/{uuid}",
+          "gateway_search": "/api/routing/settings/search_gateway",
+          "routing_get": "/api/routing/settings/get",
+          "routing_reconfigure": "/api/routing/group_settings/reconfigure"
+        },
+        "approval_gate": {
+          "allowed": false,
+          "reasons": [
+            "dry_run is enabled",
+            "api.read_only is enabled",
+            "gateway_group_approved is false"
+          ]
+        },
+        "conflicts": [],
+        "current_group_count": 2,
+        "current_groups": [
+          {
+            "%item": "WAN_DHCP - 192.168.0.1",
+            "%item2": "OPT1_DHCP - 192.168.0.1",
+            "%trigger": "Member Down",
+            "descr": "Managed by OPNsense automation Module 05",
+            "gateways": {
+              "1": [
+                {
+                  "address": "192.168.0.1",
+                  "delay": "~",
+                  "label": "success",
+                  "loss": "~",
+                  "monitor": "~",
+                  "name": "WAN_DHCP",
+                  "status": "none",
+                  "status_translated": "Online",
+                  "stddev": "~"
+                }
+              ],
+              "2": [
+                {
+                  "address": "192.168.0.1",
+                  "delay": "~",
+                  "label": "success",
+                  "loss": "~",
+                  "monitor": "~",
+                  "name": "OPT1_DHCP",
+                  "status": "none",
+                  "status_translated": "Online",
+                  "stddev": "~"
+                }
+              ],
+              "3": [],
+              "4": [],
+              "5": []
+            },
+            "item": "WAN_DHCP",
+            "item2": "OPT1_DHCP",
+            "item3": "",
+            "item4": "",
+            "item5": "",
+            "name": "100MTATA_Th_40MAIRTEL",
+            "poolopts": "",
+            "trigger": "down",
+            "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+          },
+          {
+            "%item": "OPT1_DHCP - 192.168.0.1",
+            "%item2": "WAN_DHCP - 192.168.0.1",
+            "%trigger": "Member Down",
+            "descr": "Managed by OPNsense automation Module 05",
+            "gateways": {
+              "1": [
+                {
+                  "address": "192.168.0.1",
+                  "delay": "~",
+                  "label": "success",
+                  "loss": "~",
+                  "monitor": "~",
+                  "name": "OPT1_DHCP",
+                  "status": "none",
+                  "status_translated": "Online",
+                  "stddev": "~"
+                }
+              ],
+              "2": [
+                {
+                  "address": "192.168.0.1",
+                  "delay": "~",
+                  "label": "success",
+                  "loss": "~",
+                  "monitor": "~",
+                  "name": "WAN_DHCP",
+                  "status": "none",
+                  "status_translated": "Online",
+                  "stddev": "~"
+                }
+              ],
+              "3": [],
+              "4": [],
+              "5": []
+            },
+            "item": "OPT1_DHCP",
+            "item2": "WAN_DHCP",
+            "item3": "",
+            "item4": "",
+            "item5": "",
+            "name": "40MAIRTEL_Th_100MTATA",
+            "poolopts": "",
+            "trigger": "down",
+            "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+          }
+        ],
+        "desired_groups": [
+          {
+            "business_group_identity": "100MTATA_Th_40MAIRTEL",
+            "expected_tier_fields": {
+              "item": "WAN_DHCP",
+              "item2": "OPT1_DHCP"
+            },
+            "members": [
+              {
+                "business_identity": "primary_wan_ipv4",
+                "runtime_name": "WAN_DHCP",
+                "tier": "1",
+                "uuid": "WAN_DHCP"
+              },
+              {
+                "business_identity": "secondary_wan_airtel_ipv4",
+                "runtime_name": "OPT1_DHCP",
+                "tier": "2",
+                "uuid": "OPT1_DHCP"
+              }
+            ],
+            "name": "100MTATA_Th_40MAIRTEL",
+            "payload": {
+              "gateway_group": {
+                "descr": "Managed by OPNsense automation Module 05",
+                "item": "WAN_DHCP",
+                "item2": "OPT1_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": "",
+                "name": "100MTATA_Th_40MAIRTEL",
+                "poolopts": "",
+                "trigger": "down"
+              }
+            },
+            "poolopts": "",
+            "trigger": "down"
+          },
+          {
+            "business_group_identity": "40MAIRTEL_Th_100MTATA",
+            "expected_tier_fields": {
+              "item": "OPT1_DHCP",
+              "item2": "WAN_DHCP"
+            },
+            "members": [
+              {
+                "business_identity": "primary_wan_ipv4",
+                "runtime_name": "WAN_DHCP",
+                "tier": "2",
+                "uuid": "WAN_DHCP"
+              },
+              {
+                "business_identity": "secondary_wan_airtel_ipv4",
+                "runtime_name": "OPT1_DHCP",
+                "tier": "1",
+                "uuid": "OPT1_DHCP"
+              }
+            ],
+            "name": "40MAIRTEL_Th_100MTATA",
+            "payload": {
+              "gateway_group": {
+                "descr": "Managed by OPNsense automation Module 05",
+                "item": "OPT1_DHCP",
+                "item2": "WAN_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": "",
+                "name": "40MAIRTEL_Th_100MTATA",
+                "poolopts": "",
+                "trigger": "down"
+              }
+            },
+            "poolopts": "",
+            "trigger": "down"
+          }
+        ],
+        "diff": [
+          {
+            "business_group_identity": "100MTATA_Th_40MAIRTEL",
+            "current_managed_fields": {
+              "poolopts": "",
+              "tiers": {
+                "item": "WAN_DHCP",
+                "item2": "OPT1_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": ""
+              },
+              "trigger": "down"
+            },
+            "decision": "NO_OP",
+            "desired_managed_fields": {
+              "poolopts": "",
+              "tiers": {
+                "item": "WAN_DHCP",
+                "item2": "OPT1_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": ""
+              },
+              "trigger": "down"
+            },
+            "group": "100MTATA_Th_40MAIRTEL",
+            "payload": {
+              "gateway_group": {
+                "descr": "Managed by OPNsense automation Module 05",
+                "item": "WAN_DHCP",
+                "item2": "OPT1_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": "",
+                "name": "100MTATA_Th_40MAIRTEL",
+                "poolopts": "",
+                "trigger": "down"
+              }
+            },
+            "resolved_members": [
+              {
+                "business_identity": "primary_wan_ipv4",
+                "runtime_name": "WAN_DHCP",
+                "tier": "1",
+                "uuid": "WAN_DHCP"
+              },
+              {
+                "business_identity": "secondary_wan_airtel_ipv4",
+                "runtime_name": "OPT1_DHCP",
+                "tier": "2",
+                "uuid": "OPT1_DHCP"
+              }
+            ],
+            "runtime_uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+          },
+          {
+            "business_group_identity": "40MAIRTEL_Th_100MTATA",
+            "current_managed_fields": {
+              "poolopts": "",
+              "tiers": {
+                "item": "OPT1_DHCP",
+                "item2": "WAN_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": ""
+              },
+              "trigger": "down"
+            },
+            "decision": "NO_OP",
+            "desired_managed_fields": {
+              "poolopts": "",
+              "tiers": {
+                "item": "OPT1_DHCP",
+                "item2": "WAN_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": ""
+              },
+              "trigger": "down"
+            },
+            "group": "40MAIRTEL_Th_100MTATA",
+            "payload": {
+              "gateway_group": {
+                "descr": "Managed by OPNsense automation Module 05",
+                "item": "OPT1_DHCP",
+                "item2": "WAN_DHCP",
+                "item3": "",
+                "item4": "",
+                "item5": "",
+                "name": "40MAIRTEL_Th_100MTATA",
+                "poolopts": "",
+                "trigger": "down"
+              }
+            },
+            "resolved_members": [
+              {
+                "business_identity": "primary_wan_ipv4",
+                "runtime_name": "WAN_DHCP",
+                "tier": "2",
+                "uuid": "WAN_DHCP"
+              },
+              {
+                "business_identity": "secondary_wan_airtel_ipv4",
+                "runtime_name": "OPT1_DHCP",
+                "tier": "1",
+                "uuid": "OPT1_DHCP"
+              }
+            ],
+            "runtime_uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+          }
+        ],
+        "gateway_resolution": {
+          "errors": {},
+          "resolved": {
+            "primary_wan_ipv4": {
+              "business_identity": "primary_wan_ipv4",
+              "configured_name": "WAN_DHCP",
+              "dynamic": true,
+              "expected_runtime_name": "WAN_DHCP",
+              "gateway": "192.168.0.1",
+              "if": "vtnet0",
+              "interface": "wan",
+              "ipprotocol": "inet",
+              "logical_gateway": "WAN_PRIMARY_GW",
+              "row": {
+                "defaultgw": false,
+                "delay": "~",
+                "descr": "Interface WAN_DHCP Gateway",
+                "disabled": false,
+                "dynamic": true,
+                "gateway": "192.168.0.1",
+                "gateway_interface": false,
+                "if": "vtnet0",
+                "interface": "wan",
+                "interface_descr": "WAN",
+                "ipprotocol": "inet",
+                "label_class": "fa fa-plug text-success",
+                "loss": "~",
+                "monitor_disable": "1",
+                "monitor_noroute": "0",
+                "name": "WAN_DHCP",
+                "priority": 254,
+                "status": "Online",
+                "stddev": "~",
+                "upstream": false,
+                "uuid": "WAN_DHCP",
+                "virtual": true,
+                "weight": "1"
+              },
+              "runtime_name": "WAN_DHCP",
+              "status": "Online",
+              "status_code": "FOUND",
+              "uuid": "WAN_DHCP"
+            },
+            "secondary_wan_airtel_ipv4": {
+              "business_identity": "secondary_wan_airtel_ipv4",
+              "configured_name": "FIBER_40MBPS_AIRTEL_DHCP",
+              "dynamic": true,
+              "expected_runtime_name": "OPT1_DHCP",
+              "gateway": "192.168.0.1",
+              "if": "vtnet2",
+              "interface": "opt1",
+              "ipprotocol": "inet",
+              "logical_gateway": "OPT1_SECONDARY_GW",
+              "row": {
+                "defaultgw": true,
+                "delay": "~",
+                "descr": "Interface OPT1_DHCP Gateway",
+                "disabled": false,
+                "dynamic": true,
+                "gateway": "192.168.0.1",
+                "gateway_interface": false,
+                "if": "vtnet2",
+                "interface": "opt1",
+                "interface_descr": "OPT1",
+                "ipprotocol": "inet",
+                "label_class": "fa fa-plug text-success",
+                "loss": "~",
+                "monitor_disable": "1",
+                "monitor_noroute": "0",
+                "name": "OPT1_DHCP",
+                "priority": 254,
+                "status": "Online",
+                "stddev": "~",
+                "upstream": false,
+                "uuid": "OPT1_DHCP",
+                "virtual": true,
+                "weight": "1"
+              },
+              "runtime_name": "OPT1_DHCP",
+              "status": "Online",
+              "status_code": "FOUND",
+              "uuid": "OPT1_DHCP"
+            }
+          }
+        },
+        "pfSense_intent": {
+          "gateway_group_names": [
+            "100MTATA_Th_40MAIRTEL",
+            "40MAIRTEL_Th_100MTATA"
+          ],
+          "gateway_group_sequences": [
+            "12",
+            "21"
+          ],
+          "source": "pfSense Module 05 config.ini + a_05_createGatewayGroups.py",
+          "trigger": "down"
+        },
+        "rollback_plan": {
+          "create_failure": "delete newly-created group only when UUID/name match desired production identity; otherwise stop for manual review",
+          "readback_failure": "classify as PARTIAL_SUCCESS and require manual review before dependent modules",
+          "reconfigure_failure": "do not continue; capture state and require manual routing review",
+          "update_failure": "restore captured pre-update payload for the same UUID/name only when routing impact is acceptable; otherwise stop for manual review"
+        },
+        "status": "NO_OP",
+        "warnings": [],
+        "write_sequence": [
+          "snapshot",
+          "write",
+          "reconfigure",
+          "read_back",
+          "verify"
+        ]
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/routing/settings/search_gateway",
+        "Documented OPNsense endpoint used: /api/routing/settings/get",
+        "Documented OPNsense endpoint used: /api/routing/group_settings/search"
+      ]
+    },
+    "message": "Gateway group production dry-run generated; no writes performed.",
+    "module": "05_gateway_groups",
+    "status": "PASS"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "acceptance_blocker": "Persistence and semantic correctness for DHCP/dynamic gateways cannot be proven without an approved controlled write plus DHCP/gateway refresh test.",
+        "api_paths": {
+          "gateway_get_by_uuid_or_name": "/api/routing/settings/get_gateway/{uuid_or_name}",
+          "gateway_search": "/api/routing/settings/search_gateway",
+          "gateway_set": "/api/routing/settings/set_gateway/{uuid}",
+          "gateway_template": "/api/routing/settings/get_gateway",
+          "routing_reconfigure": "/api/routing/settings/reconfigure"
+        },
+        "approval_gate": {
+          "allowed": false,
+          "reasons": [
+            "dry_run is enabled",
+            "api.read_only is enabled",
+            "gateway_monitor_approved is false",
+            "dynamic DHCP gateway monitor persistence is unverified",
+            "gateway monitor production write not implemented in this checkpoint"
+          ]
+        },
+        "conflicts": [],
+        "desired_monitors": [
+          {
+            "business_identity": "primary_wan_ipv4",
+            "current_monitor_ip": "",
+            "desired_monitor_disable": "0",
+            "desired_monitor_ip": "59.95.160.1",
+            "detail_available": true,
+            "detail_gateway_item": {
+              "data_length": "",
+              "defaultgw": "0",
+              "descr": "Interface WAN_DHCP Gateway",
+              "disabled": "0",
+              "fargw": "0",
+              "force_down": "0",
+              "gateway": "",
+              "interface": {
+                "lan": {
+                  "selected": 0,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 0,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 1,
+                  "value": "WAN"
+                }
+              },
+              "interval": "",
+              "ipprotocol": {
+                "inet": {
+                  "selected": 1,
+                  "value": "IPv4"
+                },
+                "inet6": {
+                  "selected": 0,
+                  "value": "IPv6"
+                }
+              },
+              "latencyhigh": "",
+              "latencylow": "",
+              "loss_interval": "",
+              "losshigh": "",
+              "losslow": "",
+              "monitor": "",
+              "monitor_disable": "1",
+              "monitor_killstates": "0",
+              "monitor_killstates_priority": "0",
+              "monitor_noroute": "0",
+              "name": "WAN_DHCP",
+              "nosync": "0",
+              "priority": "254",
+              "time_period": "",
+              "weight": "1"
+            },
+            "dynamic": true,
+            "gateway": "192.168.0.1",
+            "interface": "wan",
+            "ipprotocol": "inet",
+            "monitor_disabled": "1",
+            "runtime_name": "WAN_DHCP",
+            "selected_interface": "wan",
+            "selected_ipprotocol": "inet",
+            "uuid": "WAN_DHCP"
+          },
+          {
+            "business_identity": "secondary_wan_airtel_ipv4",
+            "current_monitor_ip": "",
+            "desired_monitor_disable": "0",
+            "desired_monitor_ip": "8.8.4.4",
+            "detail_available": true,
+            "detail_gateway_item": {
+              "data_length": "",
+              "defaultgw": "0",
+              "descr": "Interface OPT1_DHCP Gateway",
+              "disabled": "0",
+              "fargw": "0",
+              "force_down": "0",
+              "gateway": "",
+              "interface": {
+                "lan": {
+                  "selected": 0,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 1,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 0,
+                  "value": "WAN"
+                }
+              },
+              "interval": "",
+              "ipprotocol": {
+                "inet": {
+                  "selected": 1,
+                  "value": "IPv4"
+                },
+                "inet6": {
+                  "selected": 0,
+                  "value": "IPv6"
+                }
+              },
+              "latencyhigh": "",
+              "latencylow": "",
+              "loss_interval": "",
+              "losshigh": "",
+              "losslow": "",
+              "monitor": "",
+              "monitor_disable": "1",
+              "monitor_killstates": "0",
+              "monitor_killstates_priority": "0",
+              "monitor_noroute": "0",
+              "name": "OPT1_DHCP",
+              "nosync": "0",
+              "priority": "254",
+              "time_period": "",
+              "weight": "1"
+            },
+            "dynamic": true,
+            "gateway": "192.168.0.1",
+            "interface": "opt1",
+            "ipprotocol": "inet",
+            "monitor_disabled": "1",
+            "runtime_name": "OPT1_DHCP",
+            "selected_interface": "opt1",
+            "selected_ipprotocol": "inet",
+            "uuid": "OPT1_DHCP"
+          }
+        ],
+        "diff": [
+          {
+            "business_identity": "primary_wan_ipv4",
+            "current_state": {
+              "monitor": "",
+              "monitor_disable": "1"
+            },
+            "decision": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+            "desired_state": {
+              "monitor": "59.95.160.1",
+              "monitor_disable": "0"
+            },
+            "dynamic": true,
+            "gateway": "WAN_DHCP",
+            "payload": {
+              "gateway_item": {
+                "data_length": "",
+                "defaultgw": "0",
+                "descr": "Interface WAN_DHCP Gateway",
+                "disabled": "0",
+                "fargw": "0",
+                "force_down": "0",
+                "gateway": "",
+                "interface": {
+                  "lan": {
+                    "selected": 0,
+                    "value": "LAN"
+                  },
+                  "opt1": {
+                    "selected": 0,
+                    "value": "OPT1"
+                  },
+                  "wan": {
+                    "selected": 1,
+                    "value": "WAN"
+                  }
+                },
+                "interval": "",
+                "ipprotocol": {
+                  "inet": {
+                    "selected": 1,
+                    "value": "IPv4"
+                  },
+                  "inet6": {
+                    "selected": 0,
+                    "value": "IPv6"
+                  }
+                },
+                "latencyhigh": "",
+                "latencylow": "",
+                "loss_interval": "",
+                "losshigh": "",
+                "losslow": "",
+                "monitor": "59.95.160.1",
+                "monitor_disable": "0",
+                "monitor_killstates": "0",
+                "monitor_killstates_priority": "0",
+                "monitor_noroute": "0",
+                "name": "WAN_DHCP",
+                "nosync": "0",
+                "priority": "254",
+                "time_period": "",
+                "weight": "1"
+              }
+            },
+            "rollback": {
+              "endpoint": "/api/routing/settings/set_gateway/WAN_DHCP",
+              "gateway": "WAN_DHCP",
+              "requires_name_uuid_match": true,
+              "restore_monitor": "",
+              "restore_monitor_disable": "1"
+            },
+            "uuid": "WAN_DHCP"
+          },
+          {
+            "business_identity": "secondary_wan_airtel_ipv4",
+            "current_state": {
+              "monitor": "",
+              "monitor_disable": "1"
+            },
+            "decision": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+            "desired_state": {
+              "monitor": "8.8.4.4",
+              "monitor_disable": "0"
+            },
+            "dynamic": true,
+            "gateway": "OPT1_DHCP",
+            "payload": {
+              "gateway_item": {
+                "data_length": "",
+                "defaultgw": "0",
+                "descr": "Interface OPT1_DHCP Gateway",
+                "disabled": "0",
+                "fargw": "0",
+                "force_down": "0",
+                "gateway": "",
+                "interface": {
+                  "lan": {
+                    "selected": 0,
+                    "value": "LAN"
+                  },
+                  "opt1": {
+                    "selected": 1,
+                    "value": "OPT1"
+                  },
+                  "wan": {
+                    "selected": 0,
+                    "value": "WAN"
+                  }
+                },
+                "interval": "",
+                "ipprotocol": {
+                  "inet": {
+                    "selected": 1,
+                    "value": "IPv4"
+                  },
+                  "inet6": {
+                    "selected": 0,
+                    "value": "IPv6"
+                  }
+                },
+                "latencyhigh": "",
+                "latencylow": "",
+                "loss_interval": "",
+                "losshigh": "",
+                "losslow": "",
+                "monitor": "8.8.4.4",
+                "monitor_disable": "0",
+                "monitor_killstates": "0",
+                "monitor_killstates_priority": "0",
+                "monitor_noroute": "0",
+                "name": "OPT1_DHCP",
+                "nosync": "0",
+                "priority": "254",
+                "time_period": "",
+                "weight": "1"
+              }
+            },
+            "rollback": {
+              "endpoint": "/api/routing/settings/set_gateway/OPT1_DHCP",
+              "gateway": "OPT1_DHCP",
+              "requires_name_uuid_match": true,
+              "restore_monitor": "",
+              "restore_monitor_disable": "1"
+            },
+            "uuid": "OPT1_DHCP"
+          }
+        ],
+        "gateway_resolution": {
+          "errors": {},
+          "resolved": {
+            "primary_wan_ipv4": {
+              "business_identity": "primary_wan_ipv4",
+              "configured_name": "WAN_DHCP",
+              "dynamic": true,
+              "expected_runtime_name": "WAN_DHCP",
+              "gateway": "192.168.0.1",
+              "if": "vtnet0",
+              "interface": "wan",
+              "ipprotocol": "inet",
+              "logical_gateway": "WAN_PRIMARY_GW",
+              "row": {
+                "defaultgw": false,
+                "delay": "~",
+                "descr": "Interface WAN_DHCP Gateway",
+                "disabled": false,
+                "dynamic": true,
+                "gateway": "192.168.0.1",
+                "gateway_interface": false,
+                "if": "vtnet0",
+                "interface": "wan",
+                "interface_descr": "WAN",
+                "ipprotocol": "inet",
+                "label_class": "fa fa-plug text-success",
+                "loss": "~",
+                "monitor_disable": "1",
+                "monitor_noroute": "0",
+                "name": "WAN_DHCP",
+                "priority": 254,
+                "status": "Online",
+                "stddev": "~",
+                "upstream": false,
+                "uuid": "WAN_DHCP",
+                "virtual": true,
+                "weight": "1"
+              },
+              "runtime_name": "WAN_DHCP",
+              "status": "Online",
+              "status_code": "FOUND",
+              "uuid": "WAN_DHCP"
+            },
+            "secondary_wan_airtel_ipv4": {
+              "business_identity": "secondary_wan_airtel_ipv4",
+              "configured_name": "FIBER_40MBPS_AIRTEL_DHCP",
+              "dynamic": true,
+              "expected_runtime_name": "OPT1_DHCP",
+              "gateway": "192.168.0.1",
+              "if": "vtnet2",
+              "interface": "opt1",
+              "ipprotocol": "inet",
+              "logical_gateway": "OPT1_SECONDARY_GW",
+              "row": {
+                "defaultgw": true,
+                "delay": "~",
+                "descr": "Interface OPT1_DHCP Gateway",
+                "disabled": false,
+                "dynamic": true,
+                "gateway": "192.168.0.1",
+                "gateway_interface": false,
+                "if": "vtnet2",
+                "interface": "opt1",
+                "interface_descr": "OPT1",
+                "ipprotocol": "inet",
+                "label_class": "fa fa-plug text-success",
+                "loss": "~",
+                "monitor_disable": "1",
+                "monitor_noroute": "0",
+                "name": "OPT1_DHCP",
+                "priority": 254,
+                "status": "Online",
+                "stddev": "~",
+                "upstream": false,
+                "uuid": "OPT1_DHCP",
+                "virtual": true,
+                "weight": "1"
+              },
+              "runtime_name": "OPT1_DHCP",
+              "status": "Online",
+              "status_code": "FOUND",
+              "uuid": "OPT1_DHCP"
+            }
+          }
+        },
+        "status": "UNVERIFIED_DYNAMIC_PERSISTENCE",
+        "warnings": [
+          {
+            "gateway": "WAN_DHCP",
+            "message": "Gateway is DHCP/dynamic. API schema exposes monitor fields, but persistence after DHCP/gateway refresh is not verified by read-only checks.",
+            "type": "unverified_dynamic_persistence"
+          },
+          {
+            "gateway": "OPT1_DHCP",
+            "message": "Gateway is DHCP/dynamic. API schema exposes monitor fields, but persistence after DHCP/gateway refresh is not verified by read-only checks.",
+            "type": "unverified_dynamic_persistence"
+          }
+        ],
+        "write_sequence_design": [
+          "snapshot",
+          "set_gateway",
+          "reconfigure",
+          "read_back",
+          "verify",
+          "rollback_if_safe"
+        ]
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/routing/settings/search_gateway",
+        "Documented OPNsense endpoint used: /api/routing/settings/get_gateway",
+        "Documented OPNsense endpoint used: /api/routing/settings/get_gateway/{uuid_or_name}"
+      ]
+    },
+    "message": "Gateway monitor IP plan generated; no writes performed.",
+    "module": "06_gateway_monitor_ips",
+    "status": "DRY_RUN"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "api_paths": {
+          "add_subnet": "/api/kea/dhcpv4/addSubnet",
+          "delete_subnet": "/api/kea/dhcpv4/delSubnet/{uuid}",
+          "get": "/api/kea/dhcpv4/get",
+          "get_subnet_template": "/api/kea/dhcpv4/getSubnet",
+          "reconfigure": "/api/kea/service/reconfigure",
+          "search_subnet": "/api/kea/dhcpv4/searchSubnet",
+          "set_general": "/api/kea/dhcpv4/set",
+          "set_subnet": "/api/kea/dhcpv4/setSubnet/{uuid}"
+        },
+        "backend": "kea",
+        "changes": [
+          {
+            "current": "0",
+            "desired": "1",
+            "field": "enabled",
+            "payload_scope": "dhcpv4.general"
+          },
+          {
+            "current": [],
+            "desired_contains": "lan",
+            "field": "interfaces",
+            "payload_scope": "dhcpv4.general.interfaces"
+          },
+          {
+            "current": "4000",
+            "desired": "31536000",
+            "field": "valid_lifetime",
+            "payload_scope": "dhcpv4.general.valid_lifetime"
+          },
+          {
+            "decision": "CREATE",
+            "desired_subnet": "192.168.1.0/24",
+            "field": "subnet4",
+            "payload_scope": "subnet4"
+          }
+        ],
+        "conflicts": [],
+        "controlled_write_test": {
+          "reason": "No isolated non-production DHCP interface/subnet is configured for schema write lifecycle testing. LAN is production management path.",
+          "status": "UNSAFE_TO_CREATE_TEST_KEA_SUBNET"
+        },
+        "current_state": {
+          "backend": "kea",
+          "enabled": "0",
+          "interfaces": [],
+          "matching_subnet": "",
+          "matching_subnet_uuid": "",
+          "subnet_count": 0,
+          "valid_lifetime": "4000"
+        },
+        "desired_state": {
+          "backend": "kea",
+          "default_lease_time": "31536000",
+          "dns_servers": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "4.2.2.2"
+          ],
+          "enabled": "1",
+          "gateway": "192.168.1.1",
+          "interfaces": [
+            "lan"
+          ],
+          "max_lease_time": "31536001",
+          "range_end": "192.168.1.250",
+          "range_start": "192.168.1.220",
+          "subnet": "192.168.1.0/24"
+        },
+        "payloads": {
+          "add_subnet": {
+            "subnet4": {
+              "allocator": {
+                "": {
+                  "selected": 1,
+                  "value": "Default"
+                },
+                "flq": {
+                  "selected": 0,
+                  "value": "Free Lease Queue"
+                },
+                "iterative": {
+                  "selected": 0,
+                  "value": "Iterative"
+                },
+                "random": {
+                  "selected": 0,
+                  "value": "Random"
+                }
+              },
+              "ddns_conflict_resolution_mode": {
+                "": {
+                  "selected": 1,
+                  "value": "check-with-dhcid (default)"
+                },
+                "check-exists-with-dhcid": {
+                  "selected": 0,
+                  "value": "check-exists-with-dhcid"
+                },
+                "no-check-with-dhcid": {
+                  "selected": 0,
+                  "value": "no-check-with-dhcid"
+                },
+                "no-check-without-dhcid": {
+                  "selected": 0,
+                  "value": "no-check-without-dhcid"
+                }
+              },
+              "ddns_dns_port": "",
+              "ddns_dns_server": "",
+              "ddns_domain_key_algorithm": "<redacted>",
+              "ddns_domain_key_name": "<redacted>",
+              "ddns_domain_key_secret": "<redacted>",
+              "ddns_forward_zone": "",
+              "ddns_override_client_update": "0",
+              "ddns_override_no_update": "0",
+              "ddns_qualifying_suffix": "",
+              "ddns_reverse_zone": "",
+              "ddns_update_on_renew": "0",
+              "description": "LAN",
+              "match-client-id": "1",
+              "next_server": "",
+              "option": [],
+              "option_data": {
+                "boot_file_name": "",
+                "classless_static_route": "",
+                "domain_name": "localdomain",
+                "domain_name_servers": {
+                  "": {
+                    "selected": 0,
+                    "value": ""
+                  },
+                  "4.2.2.2": {
+                    "selected": 1,
+                    "value": "4.2.2.2"
+                  },
+                  "8.8.4.4": {
+                    "selected": 1,
+                    "value": "8.8.4.4"
+                  },
+                  "8.8.8.8": {
+                    "selected": 1,
+                    "value": "8.8.8.8"
+                  }
+                },
+                "domain_search": {
+                  "": {
+                    "selected": 1,
+                    "value": ""
+                  }
+                },
+                "ntp_servers": {
+                  "": {
+                    "selected": 1,
+                    "value": ""
+                  }
+                },
+                "routers": {
+                  "": {
+                    "selected": 0,
+                    "value": ""
+                  },
+                  "192.168.1.1": {
+                    "selected": 1,
+                    "value": "192.168.1.1"
+                  }
+                },
+                "static_routes": "",
+                "tftp_server_name": "",
+                "time_servers": {
+                  "": {
+                    "selected": 1,
+                    "value": ""
+                  }
+                },
+                "v4_dnr": "",
+                "v6_only_preferred": ""
+              },
+              "option_data_autocollect": "0",
+              "pools": "192.168.1.220-192.168.1.250",
+              "subnet": "192.168.1.0/24",
+              "valid_lifetime": "31536000"
+            }
+          },
+          "set_general": {
+            "dhcpv4": {
+              "general": {
+                "compatibility": {
+                  "exclude-first-last-24": {
+                    "selected": 0,
+                    "value": "exclude-first-last-24"
+                  },
+                  "ignore-dhcp-server-identifier": {
+                    "selected": 0,
+                    "value": "ignore-dhcp-server-identifier"
+                  },
+                  "ignore-rai-link-selection": {
+                    "selected": 0,
+                    "value": "ignore-rai-link-selection"
+                  },
+                  "lenient-option-parsing": {
+                    "selected": 0,
+                    "value": "lenient-option-parsing"
+                  }
+                },
+                "decline_probation_period": "",
+                "dhcp_socket_type": {
+                  "raw": {
+                    "selected": 1,
+                    "value": "raw"
+                  },
+                  "udp": {
+                    "selected": 0,
+                    "value": "udp"
+                  }
+                },
+                "enabled": "1",
+                "fwrules": "1",
+                "interfaces": {
+                  "lan": {
+                    "selected": 1,
+                    "value": "LAN"
+                  },
+                  "opt1": {
+                    "selected": 0,
+                    "value": "OPT1"
+                  },
+                  "wan": {
+                    "selected": 0,
+                    "value": "WAN"
+                  }
+                },
+                "manual_config": "0",
+                "service_sockets_max_retries": "",
+                "service_sockets_retry_wait_time": "",
+                "valid_lifetime": "31536000"
+              }
+            }
+          }
+        },
+        "rollback_plan": {
+          "general": "restore captured dhcpv4.general payload and reconfigure after explicit approval",
+          "subnet_create": "delete only a subnet UUID created by the same approved run after UUID/subnet/name verification",
+          "subnet_update": "restore captured subnet4 payload for the verified UUID"
+        },
+        "schema": {
+          "has_required_subnet_fields": true,
+          "option_data_fields": [
+            "boot_file_name",
+            "classless_static_route",
+            "domain_name",
+            "domain_name_servers",
+            "domain_search",
+            "ntp_servers",
+            "routers",
+            "static_routes",
+            "tftp_server_name",
+            "time_servers",
+            "v4_dnr",
+            "v6_only_preferred"
+          ],
+          "subnet4_fields": [
+            "allocator",
+            "ddns_conflict_resolution_mode",
+            "ddns_dns_port",
+            "ddns_dns_server",
+            "ddns_domain_key_algorithm",
+            "ddns_domain_key_name",
+            "ddns_domain_key_secret",
+            "ddns_forward_zone",
+            "ddns_override_client_update",
+            "ddns_override_no_update",
+            "ddns_qualifying_suffix",
+            "ddns_reverse_zone",
+            "ddns_update_on_renew",
+            "description",
+            "match-client-id",
+            "next_server",
+            "option",
+            "option_data",
+            "option_data_autocollect",
+            "pools",
+            "subnet",
+            "valid_lifetime"
+          ]
+        },
+        "status": "DRY_RUN_READY",
+        "warnings": [
+          {
+            "interface": "lan",
+            "message": "Kea has no DHCPv4 subnet/pool yet; dry-run plans a create operation using the verified subnet4 template.",
+            "type": "missing_kea_subnet"
+          },
+          {
+            "message": "OPNsense Kea exposes general/subnet valid_lifetime; pfSense deftime/maxtime cannot be represented as two separate fields in the verified Kea model.",
+            "type": "kea_lifetime_mapping"
+          }
+        ]
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/get",
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/getSubnet",
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/searchSubnet"
+      ]
+    },
+    "message": "DHCP server plan generated; no writes performed.",
+    "module": "09_dhcp_server",
+    "status": "DRY_RUN"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "api_paths": {
+          "add": "/api/kea/dhcpv4/addReservation",
+          "delete": "/api/kea/dhcpv4/delReservation/{uuid}",
+          "get_template": "/api/kea/dhcpv4/getReservation",
+          "reconfigure": "/api/kea/service/reconfigure",
+          "search_reservation": "/api/kea/dhcpv4/searchReservation",
+          "search_subnet": "/api/kea/dhcpv4/searchSubnet",
+          "set": "/api/kea/dhcpv4/setReservation/{uuid}"
+        },
+        "conflicts": [
+          {
+            "ipaddr": "10.0.0.20",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:22:4d:ad:bd:03",
+            "sno": "20",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.21",
+            "lan_network": "192.168.1.0/24",
+            "mac": "2c:4d:54:d7:0d:c2",
+            "sno": "21",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.25",
+            "lan_network": "192.168.1.0/24",
+            "mac": "2c:4d:54:55:d0:12",
+            "sno": "25",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.26",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:27:0e:34:fe:e4",
+            "sno": "26",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.30",
+            "lan_network": "192.168.1.0/24",
+            "mac": "4a:1c:c8:80:dd:7d",
+            "sno": "30",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.31",
+            "lan_network": "192.168.1.0/24",
+            "mac": "32:39:37:39:62:62",
+            "sno": "31",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.32",
+            "lan_network": "192.168.1.0/24",
+            "mac": "b2:39:f0:c3:0c:88",
+            "sno": "32",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.33",
+            "lan_network": "192.168.1.0/24",
+            "mac": "d2:76:aa:d6:ab:67",
+            "sno": "33",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.34",
+            "lan_network": "192.168.1.0/24",
+            "mac": "ae:13:42:e7:15:b0",
+            "sno": "34",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.35",
+            "lan_network": "192.168.1.0/24",
+            "mac": "92:2c:89:d1:1e:cc",
+            "sno": "35",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.50",
+            "lan_network": "192.168.1.0/24",
+            "mac": "ec:a8:6b:fb:6d:50",
+            "sno": "50",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.60",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:15:58:ea:80:64",
+            "sno": "60",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.110",
+            "lan_network": "192.168.1.0/24",
+            "mac": "34:e6:d7:70:55:85",
+            "sno": "110",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.111",
+            "lan_network": "192.168.1.0/24",
+            "mac": "6a:72:97:78:45:d3",
+            "sno": "111",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.112",
+            "lan_network": "192.168.1.0/24",
+            "mac": "c0:ee:fb:13:34:0f",
+            "sno": "112",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.113",
+            "lan_network": "192.168.1.0/24",
+            "mac": "b0:6e:bf:bc:b3:46",
+            "sno": "113",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.114",
+            "lan_network": "192.168.1.0/24",
+            "mac": "38:a4:ed:c4:fa:1b",
+            "sno": "114",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.129",
+            "lan_network": "192.168.1.0/24",
+            "mac": "5c:d9:98:05:ee:eb",
+            "sno": "129",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.130",
+            "lan_network": "192.168.1.0/24",
+            "mac": "20:e6:17:02:3e:8c",
+            "sno": "130",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.131",
+            "lan_network": "192.168.1.0/24",
+            "mac": "50:3e:aa:66:c7:a4",
+            "sno": "131",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.132",
+            "lan_network": "192.168.1.0/24",
+            "mac": "50:3e:aa:87:d2:98",
+            "sno": "132",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.133",
+            "lan_network": "192.168.1.0/24",
+            "mac": "50:3e:aa:7d:15:2c",
+            "sno": "133",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.134",
+            "lan_network": "192.168.1.0/24",
+            "mac": "50:3e:aa:4a:65:4a",
+            "sno": "134",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.136",
+            "lan_network": "192.168.1.0/24",
+            "mac": "fc:75:16:04:1b:4f",
+            "sno": "136",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.142",
+            "lan_network": "192.168.1.0/24",
+            "mac": "ec:8c:9a:b5:f8:19",
+            "sno": "142",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.143",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:e6:20:20:29:9e",
+            "sno": "143",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.145",
+            "lan_network": "192.168.1.0/24",
+            "mac": "28:56:5a:41:f0:9f",
+            "sno": "145",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.146",
+            "lan_network": "192.168.1.0/24",
+            "mac": "c4:0b:cb:5e:29:0b",
+            "sno": "146",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.147",
+            "lan_network": "192.168.1.0/24",
+            "mac": "2c:2b:f9:e9:37:96",
+            "sno": "147",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.149",
+            "lan_network": "192.168.1.0/24",
+            "mac": "ac:c3:3a:cd:23:4a",
+            "sno": "149",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.150",
+            "lan_network": "192.168.1.0/24",
+            "mac": "b0:83:fe:93:3b:07",
+            "sno": "150",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.151",
+            "lan_network": "192.168.1.0/24",
+            "mac": "50:3a:aa:65:77:0c",
+            "sno": "151",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.152",
+            "lan_network": "192.168.1.0/24",
+            "mac": "86:fb:94:79:f7:cf",
+            "sno": "152",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.153",
+            "lan_network": "192.168.1.0/24",
+            "mac": "58:94:6b:66:5b:38",
+            "sno": "153",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.154",
+            "lan_network": "192.168.1.0/24",
+            "mac": "60:eb:69:9a:4a:80",
+            "sno": "154",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.160",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:17:31:93:e6:4d",
+            "sno": "160",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.161",
+            "lan_network": "192.168.1.0/24",
+            "mac": "80:ce:b9:d6:66:99",
+            "sno": "161",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.162",
+            "lan_network": "192.168.1.0/24",
+            "mac": "38:60:77:55:50:c4",
+            "sno": "162",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.163",
+            "lan_network": "192.168.1.0/24",
+            "mac": "70:b7:aa:99:6f:1f",
+            "sno": "163",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.164",
+            "lan_network": "192.168.1.0/24",
+            "mac": "5c:1c:b9:92:28:f1",
+            "sno": "164",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.165",
+            "lan_network": "192.168.1.0/24",
+            "mac": "fc:01:7c:72:ee:61",
+            "sno": "165",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.166",
+            "lan_network": "192.168.1.0/24",
+            "mac": "54:48:10:a8:f3:f7",
+            "sno": "166",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.167",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:1c:c0:59:67:93",
+            "sno": "167",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.168",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:1c:c0:ae:e7:32",
+            "sno": "168",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.170",
+            "lan_network": "192.168.1.0/24",
+            "mac": "f4:6d:04:dc:ce:cd",
+            "sno": "170",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.171",
+            "lan_network": "192.168.1.0/24",
+            "mac": "44:04:44:f3:2e:46",
+            "sno": "171",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.174",
+            "lan_network": "192.168.1.0/24",
+            "mac": "80:ce:b9:d4:27:45",
+            "sno": "174",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.175",
+            "lan_network": "192.168.1.0/24",
+            "mac": "28:56:5a:42:3f:01",
+            "sno": "175",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.176",
+            "lan_network": "192.168.1.0/24",
+            "mac": "98:40:bb:0a:c1:52",
+            "sno": "176",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.179",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:19:d1:88:f0:3b",
+            "sno": "179",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.180",
+            "lan_network": "192.168.1.0/24",
+            "mac": "34:78:d7:86:cf:28",
+            "sno": "180",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.181",
+            "lan_network": "192.168.1.0/24",
+            "mac": "f4:8e:38:93:b1:b8",
+            "sno": "181",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.184",
+            "lan_network": "192.168.1.0/24",
+            "mac": "f4:8e:38:93:b2:f8",
+            "sno": "184",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.185",
+            "lan_network": "192.168.1.0/24",
+            "mac": "40:49:0f:2e:32:ed",
+            "sno": "185",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.186",
+            "lan_network": "192.168.1.0/24",
+            "mac": "54:27:58:f3:d9:bb",
+            "sno": "186",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.187",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:27:0e:02:b7:57",
+            "sno": "187",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.188",
+            "lan_network": "192.168.1.0/24",
+            "mac": "54:48:10:a9:c4:2a",
+            "sno": "188",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.189",
+            "lan_network": "192.168.1.0/24",
+            "mac": "fc:01:7c:6f:5a:4f",
+            "sno": "189",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.191",
+            "lan_network": "192.168.1.0/24",
+            "mac": "de:40:a4:48:14:bf",
+            "sno": "191",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.192",
+            "lan_network": "192.168.1.0/24",
+            "mac": "8c:be:be:36:14:cf",
+            "sno": "192",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.193",
+            "lan_network": "192.168.1.0/24",
+            "mac": "7c:05:07:71:e4:0d",
+            "sno": "193",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.194",
+            "lan_network": "192.168.1.0/24",
+            "mac": "f4:8e:38:93:b1:b5",
+            "sno": "194",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.195",
+            "lan_network": "192.168.1.0/24",
+            "mac": "40:49:0f:2e:87:09",
+            "sno": "195",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.196",
+            "lan_network": "192.168.1.0/24",
+            "mac": "ec:d0:9f:57:35:dd",
+            "sno": "196",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.197",
+            "lan_network": "192.168.1.0/24",
+            "mac": "b0:83:fe:93:3b:0c",
+            "sno": "197",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.198",
+            "lan_network": "192.168.1.0/24",
+            "mac": "80:ce:b9:af:9c:f5",
+            "sno": "198",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.199",
+            "lan_network": "192.168.1.0/24",
+            "mac": "bc:2f:3d:ac:ef:fd",
+            "sno": "199",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.200",
+            "lan_network": "192.168.1.0/24",
+            "mac": "60:67:20:b1:fe:ae",
+            "sno": "200",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.201",
+            "lan_network": "192.168.1.0/24",
+            "mac": "38:ea:a7:87:78:b3",
+            "sno": "201",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.202",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:26:c6:91:24:2c",
+            "sno": "202",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "ipaddr": "10.0.0.203",
+            "lan_network": "192.168.1.0/24",
+            "mac": "00:27:13:6b:37:8a",
+            "sno": "203",
+            "type": "mapping_outside_lan_subnet"
+          },
+          {
+            "interface": "lan",
+            "message": "Cannot map reservations without a verified Kea subnet UUID.",
+            "type": "missing_kea_subnet"
+          }
+        ],
+        "current_count": 0,
+        "desired_count": 71,
+        "diff": [
+          {
+            "decision": "CREATE",
+            "hostname": "proxmoxA",
+            "ipaddr": "10.0.0.20",
+            "mac": "00:22:4d:ad:bd:03",
+            "payload": {
+              "reservation": {
+                "client_id": "proxmoxA",
+                "description": "proxmoxA",
+                "hostname": "proxmoxA",
+                "hw_address": "00:22:4d:ad:bd:03",
+                "ip_address": "10.0.0.20",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "proxmoxj",
+            "ipaddr": "10.0.0.21",
+            "mac": "2c:4d:54:d7:0d:c2",
+            "payload": {
+              "reservation": {
+                "client_id": "proxmoxj",
+                "description": "proxmoxj",
+                "hostname": "proxmoxj",
+                "hw_address": "2c:4d:54:d7:0d:c2",
+                "ip_address": "10.0.0.21",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Legend",
+            "ipaddr": "10.0.0.25",
+            "mac": "2c:4d:54:55:d0:12",
+            "payload": {
+              "reservation": {
+                "client_id": "Legend",
+                "description": "Legend",
+                "hostname": "Legend",
+                "hw_address": "2c:4d:54:55:d0:12",
+                "ip_address": "10.0.0.25",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Tulip",
+            "ipaddr": "10.0.0.26",
+            "mac": "00:27:0e:34:fe:e4",
+            "payload": {
+              "reservation": {
+                "client_id": "Tulip",
+                "description": "Tulip",
+                "hostname": "Tulip",
+                "hw_address": "00:27:0e:34:fe:e4",
+                "ip_address": "10.0.0.26",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "xamppserver",
+            "ipaddr": "10.0.0.30",
+            "mac": "4a:1c:c8:80:dd:7d",
+            "payload": {
+              "reservation": {
+                "client_id": "xammpserver",
+                "description": "",
+                "hostname": "xamppserver",
+                "hw_address": "4a:1c:c8:80:dd:7d",
+                "ip_address": "10.0.0.30",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "install4j",
+            "ipaddr": "10.0.0.31",
+            "mac": "32:39:37:39:62:62",
+            "payload": {
+              "reservation": {
+                "client_id": "install4j",
+                "description": "",
+                "hostname": "install4j",
+                "hw_address": "32:39:37:39:62:62",
+                "ip_address": "10.0.0.31",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.32",
+            "mac": "b2:39:f0:c3:0c:88",
+            "payload": {
+              "reservation": {
+                "client_id": "klutaxtesting",
+                "description": "",
+                "hostname": "",
+                "hw_address": "b2:39:f0:c3:0c:88",
+                "ip_address": "10.0.0.32",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "proxmoxVM",
+            "ipaddr": "10.0.0.33",
+            "mac": "d2:76:aa:d6:ab:67",
+            "payload": {
+              "reservation": {
+                "client_id": "downloader",
+                "description": "",
+                "hostname": "proxmoxVM",
+                "hw_address": "d2:76:aa:d6:ab:67",
+                "ip_address": "10.0.0.33",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "acsoft",
+            "ipaddr": "10.0.0.34",
+            "mac": "ae:13:42:e7:15:b0",
+            "payload": {
+              "reservation": {
+                "client_id": "accsoftwaretesting",
+                "description": "",
+                "hostname": "acsoft",
+                "hw_address": "ae:13:42:e7:15:b0",
+                "ip_address": "10.0.0.34",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "gitlab",
+            "ipaddr": "10.0.0.35",
+            "mac": "92:2c:89:d1:1e:cc",
+            "payload": {
+              "reservation": {
+                "client_id": "gitlab",
+                "description": "",
+                "hostname": "gitlab",
+                "hw_address": "92:2c:89:d1:1e:cc",
+                "ip_address": "10.0.0.35",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Flourish",
+            "ipaddr": "10.0.0.50",
+            "mac": "ec:a8:6b:fb:6d:50",
+            "payload": {
+              "reservation": {
+                "client_id": "Flourish",
+                "description": "Flourish",
+                "hostname": "Flourish",
+                "hw_address": "ec:a8:6b:fb:6d:50",
+                "ip_address": "10.0.0.50",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "HemSecPc",
+            "ipaddr": "10.0.0.60",
+            "mac": "00:15:58:ea:80:64",
+            "payload": {
+              "reservation": {
+                "client_id": "HemSecPc",
+                "description": "HemSecPc",
+                "hostname": "HemSecPc",
+                "hw_address": "00:15:58:ea:80:64",
+                "ip_address": "10.0.0.60",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "AnandDell7",
+            "ipaddr": "10.0.0.110",
+            "mac": "34:e6:d7:70:55:85",
+            "payload": {
+              "reservation": {
+                "client_id": "Anand sir (Dell Latitude E7450 on LAN (Laptop)",
+                "description": "Anand sir (Dell Latitude E7450 on LAN (Laptop)",
+                "hostname": "AnandDell7",
+                "hw_address": "34:e6:d7:70:55:85",
+                "ip_address": "10.0.0.110",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.111",
+            "mac": "6a:72:97:78:45:d3",
+            "payload": {
+              "reservation": {
+                "client_id": "Anand sir (Dell Latitude E7450 on WiFi (Laptop)",
+                "description": "Anand sir (Dell Latitude E7450 on WiFi (Laptop)",
+                "hostname": "",
+                "hw_address": "6a:72:97:78:45:d3",
+                "ip_address": "10.0.0.111",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.112",
+            "mac": "c0:ee:fb:13:34:0f",
+            "payload": {
+              "reservation": {
+                "client_id": "Anand sir OnePlus_6 (Mobile)",
+                "description": "Anand sir OnePlus_6 (Mobile)",
+                "hostname": "",
+                "hw_address": "c0:ee:fb:13:34:0f",
+                "ip_address": "10.0.0.112",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "CEO-PC1",
+            "ipaddr": "10.0.0.113",
+            "mac": "b0:6e:bf:bc:b3:46",
+            "payload": {
+              "reservation": {
+                "client_id": "Anand Sir Desktop (CEO-PC1)",
+                "description": "Anand Sir Desktop (CEO-PC1)",
+                "hostname": "CEO-PC1",
+                "hw_address": "b0:6e:bf:bc:b3:46",
+                "ip_address": "10.0.0.113",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.114",
+            "mac": "38:a4:ed:c4:fa:1b",
+            "payload": {
+              "reservation": {
+                "client_id": "Anand Sir MI Note 3 (Mobile)",
+                "description": "Anand Sir MI Note 3 (Mobile)",
+                "hostname": "",
+                "hw_address": "38:a4:ed:c4:fa:1b",
+                "ip_address": "10.0.0.114",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.129",
+            "mac": "5c:d9:98:05:ee:eb",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_1",
+                "description": "WiFi Adapters_1",
+                "hostname": "",
+                "hw_address": "5c:d9:98:05:ee:eb",
+                "ip_address": "10.0.0.129",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.130",
+            "mac": "20:e6:17:02:3e:8c",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_2",
+                "description": "WiFi Adapters_2",
+                "hostname": "",
+                "hw_address": "20:e6:17:02:3e:8c",
+                "ip_address": "10.0.0.130",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.131",
+            "mac": "50:3e:aa:66:c7:a4",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_3",
+                "description": "WiFi Adapters_3",
+                "hostname": "",
+                "hw_address": "50:3e:aa:66:c7:a4",
+                "ip_address": "10.0.0.131",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.132",
+            "mac": "50:3e:aa:87:d2:98",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_4",
+                "description": "WiFi Adapters_4",
+                "hostname": "",
+                "hw_address": "50:3e:aa:87:d2:98",
+                "ip_address": "10.0.0.132",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.133",
+            "mac": "50:3e:aa:7d:15:2c",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_5",
+                "description": "WiFi Adapters_5",
+                "hostname": "",
+                "hw_address": "50:3e:aa:7d:15:2c",
+                "ip_address": "10.0.0.133",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.134",
+            "mac": "50:3e:aa:4a:65:4a",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_6",
+                "description": "WiFi Adapters_6",
+                "hostname": "",
+                "hw_address": "50:3e:aa:4a:65:4a",
+                "ip_address": "10.0.0.134",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.136",
+            "mac": "fc:75:16:04:1b:4f",
+            "payload": {
+              "reservation": {
+                "client_id": "WiFi Adapters_8",
+                "description": "WiFi Adapters_8",
+                "hostname": "",
+                "hw_address": "fc:75:16:04:1b:4f",
+                "ip_address": "10.0.0.136",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.142",
+            "mac": "ec:8c:9a:b5:f8:19",
+            "payload": {
+              "reservation": {
+                "client_id": "Nari Sir New Mobile",
+                "description": "Nari Sir New Mobile",
+                "hostname": "",
+                "hw_address": "ec:8c:9a:b5:f8:19",
+                "ip_address": "10.0.0.142",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Nari-PC",
+            "ipaddr": "10.0.0.143",
+            "mac": "00:e6:20:20:29:9e",
+            "payload": {
+              "reservation": {
+                "client_id": "Nari Sir Laptop",
+                "description": "Nari Sir Laptop",
+                "hostname": "Nari-PC",
+                "hw_address": "00:e6:20:20:29:9e",
+                "ip_address": "10.0.0.143",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.145",
+            "mac": "28:56:5a:41:f0:9f",
+            "payload": {
+              "reservation": {
+                "client_id": "pragati mam Other Devices_1",
+                "description": "pragati mam Other Devices_1",
+                "hostname": "",
+                "hw_address": "28:56:5a:41:f0:9f",
+                "ip_address": "10.0.0.145",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "RedmiNote4",
+            "ipaddr": "10.0.0.146",
+            "mac": "c4:0b:cb:5e:29:0b",
+            "payload": {
+              "reservation": {
+                "client_id": "pragati mam (RedmiNote4)",
+                "description": "pragati mam (RedmiNote4)",
+                "hostname": "RedmiNote4",
+                "hw_address": "c4:0b:cb:5e:29:0b",
+                "ip_address": "10.0.0.146",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "LGwebOSTV",
+            "ipaddr": "10.0.0.147",
+            "mac": "2c:2b:f9:e9:37:96",
+            "payload": {
+              "reservation": {
+                "client_id": "LGwebOSTV",
+                "description": "Home LGwebOSTV",
+                "hostname": "LGwebOSTV",
+                "hw_address": "2c:2b:f9:e9:37:96",
+                "ip_address": "10.0.0.147",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.149",
+            "mac": "ac:c3:3a:cd:23:4a",
+            "payload": {
+              "reservation": {
+                "client_id": "Laxmi Mam (GalaxyJ5Prime)",
+                "description": "Laxmi Mam (GalaxyJ5Prime)",
+                "hostname": "",
+                "hw_address": "ac:c3:3a:cd:23:4a",
+                "ip_address": "10.0.0.149",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Vijay",
+            "ipaddr": "10.0.0.150",
+            "mac": "b0:83:fe:93:3b:07",
+            "payload": {
+              "reservation": {
+                "client_id": "Vijay (Vostro 3900(2) (Dell LAN)",
+                "description": "Vijay (Vostro 3900(2) (Dell LAN)",
+                "hostname": "Vijay",
+                "hw_address": "b0:83:fe:93:3b:07",
+                "ip_address": "10.0.0.150",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VijayWifi",
+            "ipaddr": "10.0.0.151",
+            "mac": "50:3a:aa:65:77:0c",
+            "payload": {
+              "reservation": {
+                "client_id": "Vijay (Vostro 3900(2) (Dell WiFi)",
+                "description": "Vijay (Vostro 3900(2) (Dell WiFi)",
+                "hostname": "VijayWifi",
+                "hw_address": "50:3a:aa:65:77:0c",
+                "ip_address": "10.0.0.151",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "OnePlus6T",
+            "ipaddr": "10.0.0.152",
+            "mac": "86:fb:94:79:f7:cf",
+            "payload": {
+              "reservation": {
+                "client_id": "Vijay Jis (OnePlus6T)",
+                "description": "Vijay Jis (OnePlus6T)",
+                "hostname": "OnePlus6T",
+                "hw_address": "86:fb:94:79:f7:cf",
+                "ip_address": "10.0.0.152",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "StaffLap2Wifi",
+            "ipaddr": "10.0.0.153",
+            "mac": "58:94:6b:66:5b:38",
+            "payload": {
+              "reservation": {
+                "client_id": "Vijay (Lenovo L412 (Laptop_WiFi)",
+                "description": "Vijay (Lenovo L412 (Laptop_WiFi)",
+                "hostname": "StaffLap2Wifi",
+                "hw_address": "58:94:6b:66:5b:38",
+                "ip_address": "10.0.0.153",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "StaffLap2",
+            "ipaddr": "10.0.0.154",
+            "mac": "60:eb:69:9a:4a:80",
+            "payload": {
+              "reservation": {
+                "client_id": "Vijay (Lenovo L412 (Laptop_LAN)",
+                "description": "Vijay (Lenovo L412 (Laptop_LAN)",
+                "hostname": "StaffLap2",
+                "hw_address": "60:eb:69:9a:4a:80",
+                "ip_address": "10.0.0.154",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "CHETAN",
+            "ipaddr": "10.0.0.160",
+            "mac": "00:17:31:93:e6:4d",
+            "payload": {
+              "reservation": {
+                "client_id": "Chetan Ji ( Desktop Pc)",
+                "description": "Chetan Ji ( Desktop Pc)",
+                "hostname": "CHETAN",
+                "hw_address": "00:17:31:93:e6:4d",
+                "ip_address": "10.0.0.160",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.161",
+            "mac": "80:ce:b9:d6:66:99",
+            "payload": {
+              "reservation": {
+                "client_id": "Chetan Ji ( Mobile)",
+                "description": "Chetan Ji ( Mobile)",
+                "hostname": "",
+                "hw_address": "80:ce:b9:d6:66:99",
+                "ip_address": "10.0.0.161",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VIKRAM",
+            "ipaddr": "10.0.0.162",
+            "mac": "38:60:77:55:50:c4",
+            "payload": {
+              "reservation": {
+                "client_id": "Vikram Ji (Desktop Pc)",
+                "description": "Vikram Ji (Desktop Pc)",
+                "hostname": "VIKRAM",
+                "hw_address": "38:60:77:55:50:c4",
+                "ip_address": "10.0.0.162",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.163",
+            "mac": "70:b7:aa:99:6f:1f",
+            "payload": {
+              "reservation": {
+                "client_id": "Vikram Ji (Mobile_1)",
+                "description": "Vikram Ji (Mobile_1)",
+                "hostname": "",
+                "hw_address": "70:b7:aa:99:6f:1f",
+                "ip_address": "10.0.0.163",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.164",
+            "mac": "5c:1c:b9:92:28:f1",
+            "payload": {
+              "reservation": {
+                "client_id": "Vikram Ji (Mobile_2)",
+                "description": "Vikram Ji (Mobile_2)",
+                "hostname": "",
+                "hw_address": "5c:1c:b9:92:28:f1",
+                "ip_address": "10.0.0.164",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VikramLapWifi",
+            "ipaddr": "10.0.0.165",
+            "mac": "fc:01:7c:72:ee:61",
+            "payload": {
+              "reservation": {
+                "client_id": "Vikram Ji (Laptop_WiFi)",
+                "description": "Vikram Ji (Laptop_WiFi)",
+                "hostname": "VikramLapWifi",
+                "hw_address": "fc:01:7c:72:ee:61",
+                "ip_address": "10.0.0.165",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VikramLap",
+            "ipaddr": "10.0.0.166",
+            "mac": "54:48:10:a8:f3:f7",
+            "payload": {
+              "reservation": {
+                "client_id": "Vikram Ji (Laptop_LAN)",
+                "description": "Vikram Ji (Laptop_LAN)",
+                "hostname": "VikramLap",
+                "hw_address": "54:48:10:a8:f3:f7",
+                "ip_address": "10.0.0.166",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Aditya",
+            "ipaddr": "10.0.0.167",
+            "mac": "00:1c:c0:59:67:93",
+            "payload": {
+              "reservation": {
+                "client_id": "Aditya Ji (Desktop Pc)",
+                "description": "Aditya Ji (Desktop Pc)",
+                "hostname": "Aditya",
+                "hw_address": "00:1c:c0:59:67:93",
+                "ip_address": "10.0.0.167",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Prem",
+            "ipaddr": "10.0.0.168",
+            "mac": "00:1c:c0:ae:e7:32",
+            "payload": {
+              "reservation": {
+                "client_id": "Prem Ji (Desktop Pc)",
+                "description": "Prem Ji (Desktop Pc)",
+                "hostname": "Prem",
+                "hw_address": "00:1c:c0:ae:e7:32",
+                "ip_address": "10.0.0.168",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "RECEPTION",
+            "ipaddr": "10.0.0.170",
+            "mac": "f4:6d:04:dc:ce:cd",
+            "payload": {
+              "reservation": {
+                "client_id": "Reception PC",
+                "description": "Reception PC",
+                "hostname": "RECEPTION",
+                "hw_address": "f4:6d:04:dc:ce:cd",
+                "ip_address": "10.0.0.170",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "OPPO",
+            "ipaddr": "10.0.0.171",
+            "mac": "44:04:44:f3:2e:46",
+            "payload": {
+              "reservation": {
+                "client_id": "Reception (OPPO A37f(mobile)",
+                "description": "Reception (OPPO A37f(mobile)",
+                "hostname": "OPPO",
+                "hw_address": "44:04:44:f3:2e:46",
+                "ip_address": "10.0.0.171",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.174",
+            "mac": "80:ce:b9:d4:27:45",
+            "payload": {
+              "reservation": {
+                "client_id": "Ramesh Ji (Mobile)",
+                "description": "Ramesh Ji (Mobile)",
+                "hostname": "",
+                "hw_address": "80:ce:b9:d4:27:45",
+                "ip_address": "10.0.0.174",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "RameshLapWifi",
+            "ipaddr": "10.0.0.175",
+            "mac": "28:56:5a:42:3f:01",
+            "payload": {
+              "reservation": {
+                "client_id": "Ramesh Ji (Laptop_Wifi)",
+                "description": "Ramesh Ji (Laptop_Wifi)",
+                "hostname": "RameshLapWifi",
+                "hw_address": "28:56:5a:42:3f:01",
+                "ip_address": "10.0.0.175",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "RameshLap",
+            "ipaddr": "10.0.0.176",
+            "mac": "98:40:bb:0a:c1:52",
+            "payload": {
+              "reservation": {
+                "client_id": "Ramesh Ji (Laptop_LAN)",
+                "description": "Ramesh Ji (Laptop_LAN)",
+                "hostname": "RameshLap",
+                "hw_address": "98:40:bb:0a:c1:52",
+                "ip_address": "10.0.0.176",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Sorav",
+            "ipaddr": "10.0.0.179",
+            "mac": "00:19:d1:88:f0:3b",
+            "payload": {
+              "reservation": {
+                "client_id": "Sorav Ji (Desktop PC)",
+                "description": "Sorav Ji (Desktop PC)",
+                "hostname": "Sorav",
+                "hw_address": "00:19:d1:88:f0:3b",
+                "ip_address": "10.0.0.179",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.180",
+            "mac": "34:78:d7:86:cf:28",
+            "payload": {
+              "reservation": {
+                "client_id": "Hari Ji (Mobile)",
+                "description": "Hari Ji (Mobile)",
+                "hostname": "",
+                "hw_address": "34:78:d7:86:cf:28",
+                "ip_address": "10.0.0.180",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Hari",
+            "ipaddr": "10.0.0.181",
+            "mac": "f4:8e:38:93:b1:b8",
+            "payload": {
+              "reservation": {
+                "client_id": "Hari Ji (Desktop PC)",
+                "description": "Hari Ji (Desktop PC)",
+                "hostname": "Hari",
+                "hw_address": "f4:8e:38:93:b1:b8",
+                "ip_address": "10.0.0.181",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Santosh",
+            "ipaddr": "10.0.0.184",
+            "mac": "f4:8e:38:93:b2:f8",
+            "payload": {
+              "reservation": {
+                "client_id": "Santosh Ji (Desktop PC)",
+                "description": "Santosh Ji (Desktop PC)",
+                "hostname": "Santosh",
+                "hw_address": "f4:8e:38:93:b2:f8",
+                "ip_address": "10.0.0.184",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "SantoshWifi",
+            "ipaddr": "10.0.0.185",
+            "mac": "40:49:0f:2e:32:ed",
+            "payload": {
+              "reservation": {
+                "client_id": "Santosh Ji (Desktop PC_WiFi)",
+                "description": "Santosh Ji (Desktop PC_WiFi)",
+                "hostname": "SantoshWifi",
+                "hw_address": "40:49:0f:2e:32:ed",
+                "ip_address": "10.0.0.185",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.186",
+            "mac": "54:27:58:f3:d9:bb",
+            "payload": {
+              "reservation": {
+                "client_id": "Santosh JI (Lenovo K3note)",
+                "description": "Santosh JI (Lenovo K3note)",
+                "hostname": "",
+                "hw_address": "54:27:58:f3:d9:bb",
+                "ip_address": "10.0.0.186",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Vishal",
+            "ipaddr": "10.0.0.187",
+            "mac": "00:27:0e:02:b7:57",
+            "payload": {
+              "reservation": {
+                "client_id": "Vishal JI (Desktop Pc)",
+                "description": "Vishal JI (Desktop Pc)",
+                "hostname": "Vishal",
+                "hw_address": "00:27:0e:02:b7:57",
+                "ip_address": "10.0.0.187",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VishalLap",
+            "ipaddr": "10.0.0.188",
+            "mac": "54:48:10:a9:c4:2a",
+            "payload": {
+              "reservation": {
+                "client_id": "Vishal Jis (Laptop_LAN)",
+                "description": "Vishal Jis (Laptop_LAN)",
+                "hostname": "VishalLap",
+                "hw_address": "54:48:10:a9:c4:2a",
+                "ip_address": "10.0.0.188",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VishalLapWifi",
+            "ipaddr": "10.0.0.189",
+            "mac": "fc:01:7c:6f:5a:4f",
+            "payload": {
+              "reservation": {
+                "client_id": "Vishal Jis (Laptop_WiFi)",
+                "description": "Vishal Jis (Laptop_WiFi)",
+                "hostname": "VishalLapWifi",
+                "hw_address": "fc:01:7c:6f:5a:4f",
+                "ip_address": "10.0.0.189",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.191",
+            "mac": "de:40:a4:48:14:bf",
+            "payload": {
+              "reservation": {
+                "client_id": "TestWindows In Proxmox",
+                "description": "TestWindows In Proxmox",
+                "hostname": "",
+                "hw_address": "de:40:a4:48:14:bf",
+                "ip_address": "10.0.0.191",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.192",
+            "mac": "8c:be:be:36:14:cf",
+            "payload": {
+              "reservation": {
+                "client_id": "Zuber Ji (Mobile MAX)",
+                "description": "Zuber Ji (Mobile MAX)",
+                "hostname": "",
+                "hw_address": "8c:be:be:36:14:cf",
+                "ip_address": "10.0.0.192",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Juber",
+            "ipaddr": "10.0.0.193",
+            "mac": "7c:05:07:71:e4:0d",
+            "payload": {
+              "reservation": {
+                "client_id": "Juber Ji (Desktop Pc)",
+                "description": "Juber Ji (Desktop Pc)",
+                "hostname": "Juber",
+                "hw_address": "7c:05:07:71:e4:0d",
+                "ip_address": "10.0.0.193",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Richa",
+            "ipaddr": "10.0.0.194",
+            "mac": "f4:8e:38:93:b1:b5",
+            "payload": {
+              "reservation": {
+                "client_id": "Richa Mam (Desktop LAN)",
+                "description": "Richa Mam (Desktop LAN)",
+                "hostname": "Richa",
+                "hw_address": "f4:8e:38:93:b1:b5",
+                "ip_address": "10.0.0.194",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "RichaWifi",
+            "ipaddr": "10.0.0.195",
+            "mac": "40:49:0f:2e:87:09",
+            "payload": {
+              "reservation": {
+                "client_id": "Richa Mam (Desktop WiFi)",
+                "description": "Richa Mam (Desktop WiFi)",
+                "hostname": "RichaWifi",
+                "hw_address": "40:49:0f:2e:87:09",
+                "ip_address": "10.0.0.195",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.196",
+            "mac": "ec:d0:9f:57:35:dd",
+            "payload": {
+              "reservation": {
+                "client_id": "Richa Mam (mobile)",
+                "description": "Richa Mam (mobile)",
+                "hostname": "",
+                "hw_address": "ec:d0:9f:57:35:dd",
+                "ip_address": "10.0.0.196",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "Admin",
+            "ipaddr": "10.0.0.197",
+            "mac": "b0:83:fe:93:3b:0c",
+            "payload": {
+              "reservation": {
+                "client_id": "Harish Verma Sir (Desktop)",
+                "description": "Harish Verma Sir (Desktop)",
+                "hostname": "Admin",
+                "hw_address": "b0:83:fe:93:3b:0c",
+                "ip_address": "10.0.0.197",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.198",
+            "mac": "80:ce:b9:af:9c:f5",
+            "payload": {
+              "reservation": {
+                "client_id": "Harish Verma Sir (Mobile)",
+                "description": "Harish Verma Sir (Mobile)",
+                "hostname": "",
+                "hw_address": "80:ce:b9:af:9c:f5",
+                "ip_address": "10.0.0.198",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "",
+            "ipaddr": "10.0.0.199",
+            "mac": "bc:2f:3d:ac:ef:fd",
+            "payload": {
+              "reservation": {
+                "client_id": "Ankit Jis (Mobile Vivo)",
+                "description": "Ankit Jis (Mobile Vivo)",
+                "hostname": "",
+                "hw_address": "bc:2f:3d:ac:ef:fd",
+                "ip_address": "10.0.0.199",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VirendraLapWifi",
+            "ipaddr": "10.0.0.200",
+            "mac": "60:67:20:b1:fe:ae",
+            "payload": {
+              "reservation": {
+                "client_id": "Virendra Jis (Laptop_WiFi)",
+                "description": "Virendra Jis (Laptop_WiFi)",
+                "hostname": "VirendraLapWifi",
+                "hw_address": "60:67:20:b1:fe:ae",
+                "ip_address": "10.0.0.200",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "VirendraLap",
+            "ipaddr": "10.0.0.201",
+            "mac": "38:ea:a7:87:78:b3",
+            "payload": {
+              "reservation": {
+                "client_id": "Virendra Jis (Laptop_LAN)",
+                "description": "Virendra Jis (Laptop_LAN)",
+                "hostname": "VirendraLap",
+                "hw_address": "38:ea:a7:87:78:b3",
+                "ip_address": "10.0.0.201",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "StaffLapWifi",
+            "ipaddr": "10.0.0.202",
+            "mac": "00:26:c6:91:24:2c",
+            "payload": {
+              "reservation": {
+                "client_id": "Staff (Laptop_WiFi)",
+                "description": "Staff (Laptop_WiFi)",
+                "hostname": "StaffLapWifi",
+                "hw_address": "00:26:c6:91:24:2c",
+                "ip_address": "10.0.0.202",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "hostname": "StaffLap",
+            "ipaddr": "10.0.0.203",
+            "mac": "00:27:13:6b:37:8a",
+            "payload": {
+              "reservation": {
+                "client_id": "Staff (Laptop_LAN)",
+                "description": "Staff (Laptop_LAN)",
+                "hostname": "StaffLap",
+                "hw_address": "00:27:13:6b:37:8a",
+                "ip_address": "10.0.0.203",
+                "subnet": "<subnet_uuid>"
+              }
+            }
+          }
+        ],
+        "rollback_plan": "delete newly-created reservations only by verified UUID/MAC; restore captured rows for approved updates",
+        "status": "BLOCKED_DEPENDENCY",
+        "subnet_count": 0
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/searchSubnet",
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/searchReservation",
+        "Documented OPNsense endpoint used: /api/kea/dhcpv4/getReservation"
+      ]
+    },
+    "message": "DHCP static mapping plan generated; no writes performed.",
+    "module": "10_dhcp_static_mappings",
+    "status": "BLOCKED_DEPENDENCY"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "api_paths": {
+          "get": "/api/unbound/settings/get",
+          "reconfigure": "/api/unbound/service/reconfigure",
+          "set": "/api/unbound/settings/set"
+        },
+        "changes": [
+          {
+            "current": [],
+            "desired": [
+              "lan"
+            ],
+            "field": "active_interface"
+          },
+          {
+            "current": [],
+            "desired": [
+              "lan",
+              "opt1",
+              "wan"
+            ],
+            "field": "outgoing_interface"
+          },
+          {
+            "current": "0",
+            "desired": "1",
+            "field": "regdhcp"
+          },
+          {
+            "current": "0",
+            "desired": "1",
+            "field": "regdhcpstatic"
+          }
+        ],
+        "conflicts": [],
+        "current_state": {
+          "active_interface": [],
+          "enabled": "1",
+          "forwarding": "UNSUPPORTED_BY_SCHEMA",
+          "outgoing_interface": [],
+          "regdhcp": "0",
+          "regdhcpstatic": "0"
+        },
+        "desired_state": {
+          "active_interface": [
+            "lan"
+          ],
+          "enabled": "1",
+          "outgoing_interface": [
+            "lan",
+            "opt1",
+            "wan"
+          ],
+          "regdhcp": "1",
+          "regdhcpstatic": "1"
+        },
+        "payload": {
+          "unbound": {
+            "acls": {
+              "acl": [],
+              "default_action": {
+                "allow": {
+                  "selected": 1,
+                  "value": "Allow"
+                },
+                "deny": {
+                  "selected": 0,
+                  "value": "Deny"
+                },
+                "refuse": {
+                  "selected": 0,
+                  "value": "Refuse"
+                }
+              }
+            },
+            "advanced": {
+              "aggressivensec": "1",
+              "belownxdomain": "1",
+              "cachemaxnegativettl": "",
+              "cachemaxttl": "",
+              "cacheminttl": "",
+              "discardtimeout": "",
+              "dnssecstripped": "0",
+              "extendedstatistics": "0",
+              "hideidentity": "0",
+              "hideversion": "0",
+              "incomingnumtcp": "",
+              "infracachenumhosts": "",
+              "infrahostttl": "",
+              "infrakeepprobing": "0",
+              "insecuredomain": {
+                "": {
+                  "selected": 1,
+                  "value": ""
+                }
+              },
+              "jostletimeout": "",
+              "loglocalactions": "0",
+              "logqueries": "0",
+              "logreplies": "0",
+              "logservfail": "0",
+              "logtagqueryreply": "0",
+              "logverbosity": [
+                {
+                  "selected": 0,
+                  "value": "Level 0"
+                },
+                {
+                  "selected": 1,
+                  "value": "Level 1 (Default)"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 2"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 3"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 4"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 5"
+                }
+              ],
+              "msgcachesize": "",
+              "numqueriesperthread": "",
+              "outgoingnumtcp": "",
+              "outgoingrange": "",
+              "prefetch": "0",
+              "prefetchkey": "<redacted>",
+              "privateaddress": {
+                "0.0.0.0/8": {
+                  "selected": 1,
+                  "value": "0.0.0.0/8"
+                },
+                "10.0.0.0/8": {
+                  "selected": 1,
+                  "value": "10.0.0.0/8"
+                },
+                "100.64.0.0/10": {
+                  "selected": 1,
+                  "value": "100.64.0.0/10"
+                },
+                "169.254.0.0/16": {
+                  "selected": 1,
+                  "value": "169.254.0.0/16"
+                },
+                "172.16.0.0/12": {
+                  "selected": 1,
+                  "value": "172.16.0.0/12"
+                },
+                "192.0.2.0/24": {
+                  "selected": 1,
+                  "value": "192.0.2.0/24"
+                },
+                "192.168.0.0/16": {
+                  "selected": 1,
+                  "value": "192.168.0.0/16"
+                },
+                "198.18.0.0/15": {
+                  "selected": 1,
+                  "value": "198.18.0.0/15"
+                },
+                "198.51.100.0/24": {
+                  "selected": 1,
+                  "value": "198.51.100.0/24"
+                },
+                "2001:db8::/32": {
+                  "selected": 1,
+                  "value": "2001:db8::/32"
+                },
+                "203.0.113.0/24": {
+                  "selected": 1,
+                  "value": "203.0.113.0/24"
+                },
+                "233.252.0.0/24": {
+                  "selected": 1,
+                  "value": "233.252.0.0/24"
+                },
+                "::1/128": {
+                  "selected": 1,
+                  "value": "::1/128"
+                },
+                "fc00::/8": {
+                  "selected": 1,
+                  "value": "fc00::/8"
+                },
+                "fd00::/8": {
+                  "selected": 1,
+                  "value": "fd00::/8"
+                },
+                "fe80::/10": {
+                  "selected": 1,
+                  "value": "fe80::/10"
+                }
+              },
+              "privatedomain": {
+                "": {
+                  "selected": 1,
+                  "value": ""
+                }
+              },
+              "qnameminstrict": "0",
+              "rrsetcachesize": "",
+              "serveexpired": "0",
+              "serveexpiredclienttimeout": "",
+              "serveexpiredreplyttl": "",
+              "serveexpiredttl": "",
+              "serveexpiredttlreset": "0",
+              "unwantedreplythreshold": "",
+              "valloglevel": [
+                {
+                  "selected": 1,
+                  "value": "Level 0 (Default)"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 1"
+                },
+                {
+                  "selected": 0,
+                  "value": "Level 2"
+                }
+              ]
+            },
+            "aliases": {
+              "alias": []
+            },
+            "dnsbl": {
+              "blocklist": []
+            },
+            "dots": {
+              "dot": {
+                "3110db64-2d25-4dad-bfb1-fb581dd017c1": {
+                  "description": "Forward default domain to Dnsmasq DHCP",
+                  "domain": "internal",
+                  "enabled": "1",
+                  "forward_first": "0",
+                  "forward_tcp_upstream": "0",
+                  "port": "53053",
+                  "server": "127.0.0.1",
+                  "type": {
+                    "dot": {
+                      "selected": 0,
+                      "value": "DNS over TLS"
+                    },
+                    "forward": {
+                      "selected": 1,
+                      "value": "Forward"
+                    }
+                  },
+                  "verify": ""
+                }
+              }
+            },
+            "forwarding": {
+              "enabled": "0"
+            },
+            "general": {
+              "active_interface": {
+                "lan": {
+                  "selected": 1,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 0,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 0,
+                  "value": "WAN"
+                }
+              },
+              "cacheflush": "0",
+              "dns64": "0",
+              "dns64prefix": "",
+              "dnssec": "0",
+              "enable_wpad": "0",
+              "enabled": "1",
+              "local_zone_type": {
+                "always_nxdomain": {
+                  "selected": 0,
+                  "value": "always_nxdomain"
+                },
+                "always_refuse": {
+                  "selected": 0,
+                  "value": "always_refuse"
+                },
+                "always_transparent": {
+                  "selected": 0,
+                  "value": "always_transparent"
+                },
+                "deny": {
+                  "selected": 0,
+                  "value": "deny"
+                },
+                "inform": {
+                  "selected": 0,
+                  "value": "inform"
+                },
+                "inform_deny": {
+                  "selected": 0,
+                  "value": "inform_deny"
+                },
+                "nodefault": {
+                  "selected": 0,
+                  "value": "nodefault"
+                },
+                "refuse": {
+                  "selected": 0,
+                  "value": "refuse"
+                },
+                "static": {
+                  "selected": 0,
+                  "value": "static"
+                },
+                "transparent": {
+                  "selected": 1,
+                  "value": "transparent"
+                },
+                "typetransparent": {
+                  "selected": 0,
+                  "value": "typetransparent"
+                }
+              },
+              "noarecords": "0",
+              "noreglladdr6": "0",
+              "noregrecords": "0",
+              "outgoing_interface": {
+                "lan": {
+                  "selected": 1,
+                  "value": "LAN"
+                },
+                "opt1": {
+                  "selected": 1,
+                  "value": "OPT1"
+                },
+                "wan": {
+                  "selected": 1,
+                  "value": "WAN"
+                }
+              },
+              "port": "53",
+              "regdhcp": "1",
+              "regdhcpdomain": "",
+              "regdhcpstatic": "1",
+              "safesearch": "0",
+              "stats": "0",
+              "txtsupport": "0"
+            },
+            "hosts": {
+              "host": []
+            }
+          }
+        },
+        "rollback_plan": "restore captured pre-write unbound payload, then reconfigure, after explicit write approval",
+        "status": "DRY_RUN_READY",
+        "warnings": [
+          {
+            "message": "pfSense forwarding checkbox has no matching field in live OPNsense Unbound general schema.",
+            "type": "legacy_forwarding_not_in_schema"
+          }
+        ]
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/unbound/settings/get"
+      ]
+    },
+    "message": "DNS Resolver plan generated; no writes performed.",
+    "module": "07_dns_resolver",
+    "status": "DRY_RUN"
+  },
+  {
+    "changed": false,
+    "details": {
+      "plan": {
+        "api_paths": {
+          "add": "/api/unbound/settings/addHostOverride",
+          "delete": "/api/unbound/settings/delHostOverride/{uuid}",
+          "get_template": "/api/unbound/settings/getHostOverride",
+          "reconfigure": "/api/unbound/service/reconfigure",
+          "search": "/api/unbound/settings/searchHostOverride",
+          "set": "/api/unbound/settings/setHostOverride/{uuid}"
+        },
+        "conflicts": [],
+        "current_count": 0,
+        "desired_count": 3,
+        "diff": [
+          {
+            "decision": "CREATE",
+            "desired_server": "192.168.200.25",
+            "identity": "office.example.com",
+            "payload": {
+              "host": {
+                "addptr": "1",
+                "aliases": "",
+                "description": "",
+                "domain": "example.com",
+                "enabled": "1",
+                "hostname": "officejpr",
+                "mx": "",
+                "mxprio": "",
+                "rr": "A",
+                "server": "192.168.200.25",
+                "ttl": ""
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "desired_server": "192.168.200.215",
+            "identity": "monitor.office.example.com",
+            "payload": {
+              "host": {
+                "addptr": "1",
+                "aliases": "",
+                "description": "",
+                "domain": "office.example.com",
+                "enabled": "1",
+                "hostname": "monitor",
+                "mx": "",
+                "mxprio": "",
+                "rr": "A",
+                "server": "192.168.200.215",
+                "ttl": ""
+              }
+            }
+          },
+          {
+            "decision": "CREATE",
+            "desired_server": "192.168.200.30",
+            "identity": "test.office.example.com",
+            "payload": {
+              "host": {
+                "addptr": "1",
+                "aliases": "",
+                "description": "",
+                "domain": "office.example.com",
+                "enabled": "1",
+                "hostname": "test",
+                "mx": "",
+                "mxprio": "",
+                "rr": "A",
+                "server": "192.168.200.30",
+                "ttl": ""
+              }
+            }
+          }
+        ],
+        "rollback_plan": "delete only newly-created host overrides by verified UUID/identity; restore captured pre-write payload for updates after approval",
+        "status": "DRY_RUN_READY"
+      },
+      "verified_endpoints": [
+        "Documented OPNsense endpoint used: /api/unbound/settings/searchHostOverride",
+        "Documented OPNsense endpoint used: /api/unbound/settings/getHostOverride"
+      ]
+    },
+    "message": "DNS override plan generated; no writes performed.",
+    "module": "08_dns_overrides",
+    "status": "DRY_RUN"
+  }
+]

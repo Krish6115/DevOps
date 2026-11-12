@@ -1,0 +1,1957 @@
+{
+  "initial_setup": {
+    "data": {
+      "wizard": {
+        "deployment_type": {
+          "dhcp_dns_registration": "1",
+          "maxthreads": "0",
+          "multiwan": "1"
+        },
+        "dns_servers": {
+          "": {
+            "selected": 1,
+            "value": ""
+          }
+        },
+        "dnsallowoverride": "1",
+        "domain": "internal",
+        "hostname": "OPNsense",
+        "interfaces": {
+          "lan": {
+            "configure_dhcp": "1",
+            "disable": "0",
+            "ipaddr": "192.168.1.1/24"
+          },
+          "wan": {
+            "blockbogons": "1",
+            "blockpriv": "1",
+            "dhcphostname": "",
+            "disable": "0",
+            "gateway": "",
+            "ipaddr": "",
+            "ipv4_type": {
+              "dhcp": {
+                "selected": 1,
+                "value": "DHCP"
+              },
+              "pppoe": {
+                "selected": 0,
+                "value": "PPPoE"
+              },
+              "static": {
+                "selected": 0,
+                "value": "Static"
+              }
+            },
+            "mss": "",
+            "mtu": "",
+            "pppoe_password": "<redacted>",
+            "pppoe_provider": "",
+            "pppoe_username": "",
+            "spoofmac": ""
+          }
+        },
+        "language": {
+          "cs_CZ": {
+            "selected": 0,
+            "value": "Czech"
+          },
+          "de_DE": {
+            "selected": 0,
+            "value": "German"
+          },
+          "el_GR": {
+            "selected": 0,
+            "value": "Greek"
+          },
+          "en_US": {
+            "selected": 1,
+            "value": "English"
+          },
+          "es_ES": {
+            "selected": 0,
+            "value": "Spanish"
+          },
+          "fa_IR": {
+            "selected": 0,
+            "value": "Persian"
+          },
+          "fr_FR": {
+            "selected": 0,
+            "value": "French"
+          },
+          "it_IT": {
+            "selected": 0,
+            "value": "Italian"
+          },
+          "ja_JP": {
+            "selected": 0,
+            "value": "Japanese"
+          },
+          "ko_KR": {
+            "selected": 0,
+            "value": "Korean"
+          },
+          "no_NO": {
+            "selected": 0,
+            "value": "Norwegian"
+          },
+          "pl_PL": {
+            "selected": 0,
+            "value": "Polish"
+          },
+          "pt_BR": {
+            "selected": 0,
+            "value": "Portuguese (Brazil)"
+          },
+          "pt_PT": {
+            "selected": 0,
+            "value": "Portuguese (Portugal)"
+          },
+          "ru_RU": {
+            "selected": 0,
+            "value": "Russian"
+          },
+          "tr_TR": {
+            "selected": 0,
+            "value": "Turkish"
+          },
+          "uk_UA": {
+            "selected": 0,
+            "value": "Ukrainian"
+          },
+          "zh_CN": {
+            "selected": 0,
+            "value": "Chinese (Simplified)"
+          },
+          "zh_TW": {
+            "selected": 0,
+            "value": "Chinese (Traditional)"
+          }
+        },
+        "password": "<redacted>",
+        "password_confirm": "<redacted>",
+        "timezone": {
+          "Africa/Abidjan": {
+            "selected": 0,
+            "value": "Africa/Abidjan"
+          },
+          "Africa/Accra": {
+            "selected": 0,
+            "value": "Africa/Accra"
+          },
+          "Africa/Addis_Ababa": {
+            "selected": 0,
+            "value": "Africa/Addis_Ababa"
+          },
+          "Africa/Algiers": {
+            "selected": 0,
+            "value": "Africa/Algiers"
+          },
+          "Africa/Asmara": {
+            "selected": 0,
+            "value": "Africa/Asmara"
+          },
+          "Africa/Bamako": {
+            "selected": 0,
+            "value": "Africa/Bamako"
+          },
+          "Africa/Bangui": {
+            "selected": 0,
+            "value": "Africa/Bangui"
+          },
+          "Africa/Banjul": {
+            "selected": 0,
+            "value": "Africa/Banjul"
+          },
+          "Africa/Bissau": {
+            "selected": 0,
+            "value": "Africa/Bissau"
+          },
+          "Africa/Blantyre": {
+            "selected": 0,
+            "value": "Africa/Blantyre"
+          },
+          "Africa/Brazzaville": {
+            "selected": 0,
+            "value": "Africa/Brazzaville"
+          },
+          "Africa/Bujumbura": {
+            "selected": 0,
+            "value": "Africa/Bujumbura"
+          },
+          "Africa/Cairo": {
+            "selected": 0,
+            "value": "Africa/Cairo"
+          },
+          "Africa/Casablanca": {
+            "selected": 0,
+            "value": "Africa/Casablanca"
+          },
+          "Africa/Ceuta": {
+            "selected": 0,
+            "value": "Africa/Ceuta"
+          },
+          "Africa/Conakry": {
+            "selected": 0,
+            "value": "Africa/Conakry"
+          },
+          "Africa/Dakar": {
+            "selected": 0,
+            "value": "Africa/Dakar"
+          },
+          "Africa/Dar_es_Salaam": {
+            "selected": 0,
+            "value": "Africa/Dar_es_Salaam"
+          },
+          "Africa/Djibouti": {
+            "selected": 0,
+            "value": "Africa/Djibouti"
+          },
+          "Africa/Douala": {
+            "selected": 0,
+            "value": "Africa/Douala"
+          },
+          "Africa/El_Aaiun": {
+            "selected": 0,
+            "value": "Africa/El_Aaiun"
+          },
+          "Africa/Freetown": {
+            "selected": 0,
+            "value": "Africa/Freetown"
+          },
+          "Africa/Gaborone": {
+            "selected": 0,
+            "value": "Africa/Gaborone"
+          },
+          "Africa/Harare": {
+            "selected": 0,
+            "value": "Africa/Harare"
+          },
+          "Africa/Johannesburg": {
+            "selected": 0,
+            "value": "Africa/Johannesburg"
+          },
+          "Africa/Juba": {
+            "selected": 0,
+            "value": "Africa/Juba"
+          },
+          "Africa/Kampala": {
+            "selected": 0,
+            "value": "Africa/Kampala"
+          },
+          "Africa/Khartoum": {
+            "selected": 0,
+            "value": "Africa/Khartoum"
+          },
+          "Africa/Kigali": {
+            "selected": 0,
+            "value": "Africa/Kigali"
+          },
+          "Africa/Kinshasa": {
+            "selected": 0,
+            "value": "Africa/Kinshasa"
+          },
+          "Africa/Lagos": {
+            "selected": 0,
+            "value": "Africa/Lagos"
+          },
+          "Africa/Libreville": {
+            "selected": 0,
+            "value": "Africa/Libreville"
+          },
+          "Africa/Lome": {
+            "selected": 0,
+            "value": "Africa/Lome"
+          },
+          "Africa/Luanda": {
+            "selected": 0,
+            "value": "Africa/Luanda"
+          },
+          "Africa/Lubumbashi": {
+            "selected": 0,
+            "value": "Africa/Lubumbashi"
+          },
+          "Africa/Lusaka": {
+            "selected": 0,
+            "value": "Africa/Lusaka"
+          },
+          "Africa/Malabo": {
+            "selected": 0,
+            "value": "Africa/Malabo"
+          },
+          "Africa/Maputo": {
+            "selected": 0,
+            "value": "Africa/Maputo"
+          },
+          "Africa/Maseru": {
+            "selected": 0,
+            "value": "Africa/Maseru"
+          },
+          "Africa/Mbabane": {
+            "selected": 0,
+            "value": "Africa/Mbabane"
+          },
+          "Africa/Mogadishu": {
+            "selected": 0,
+            "value": "Africa/Mogadishu"
+          },
+          "Africa/Monrovia": {
+            "selected": 0,
+            "value": "Africa/Monrovia"
+          },
+          "Africa/Nairobi": {
+            "selected": 0,
+            "value": "Africa/Nairobi"
+          },
+          "Africa/Ndjamena": {
+            "selected": 0,
+            "value": "Africa/Ndjamena"
+          },
+          "Africa/Niamey": {
+            "selected": 0,
+            "value": "Africa/Niamey"
+          },
+          "Africa/Nouakchott": {
+            "selected": 0,
+            "value": "Africa/Nouakchott"
+          },
+          "Africa/Ouagadougou": {
+            "selected": 0,
+            "value": "Africa/Ouagadougou"
+          },
+          "Africa/Porto-Novo": {
+            "selected": 0,
+            "value": "Africa/Porto-Novo"
+          },
+          "Africa/Sao_Tome": {
+            "selected": 0,
+            "value": "Africa/Sao_Tome"
+          },
+          "Africa/Tripoli": {
+            "selected": 0,
+            "value": "Africa/Tripoli"
+          },
+          "Africa/Tunis": {
+            "selected": 0,
+            "value": "Africa/Tunis"
+          },
+          "Africa/Windhoek": {
+            "selected": 0,
+            "value": "Africa/Windhoek"
+          },
+          "America/Adak": {
+            "selected": 0,
+            "value": "America/Adak"
+          },
+          "America/Anchorage": {
+            "selected": 0,
+            "value": "America/Anchorage"
+          },
+          "America/Anguilla": {
+            "selected": 0,
+            "value": "America/Anguilla"
+          },
+          "America/Antigua": {
+            "selected": 0,
+            "value": "America/Antigua"
+          },
+          "America/Araguaina": {
+            "selected": 0,
+            "value": "America/Araguaina"
+          },
+          "America/Argentina/Buenos_Aires": {
+            "selected": 0,
+            "value": "America/Argentina/Buenos_Aires"
+          },
+          "America/Argentina/Catamarca": {
+            "selected": 0,
+            "value": "America/Argentina/Catamarca"
+          },
+          "America/Argentina/Cordoba": {
+            "selected": 0,
+            "value": "America/Argentina/Cordoba"
+          },
+          "America/Argentina/Jujuy": {
+            "selected": 0,
+            "value": "America/Argentina/Jujuy"
+          },
+          "America/Argentina/La_Rioja": {
+            "selected": 0,
+            "value": "America/Argentina/La_Rioja"
+          },
+          "America/Argentina/Mendoza": {
+            "selected": 0,
+            "value": "America/Argentina/Mendoza"
+          },
+          "America/Argentina/Rio_Gallegos": {
+            "selected": 0,
+            "value": "America/Argentina/Rio_Gallegos"
+          },
+          "America/Argentina/Salta": {
+            "selected": 0,
+            "value": "America/Argentina/Salta"
+          },
+          "America/Argentina/San_Juan": {
+            "selected": 0,
+            "value": "America/Argentina/San_Juan"
+          },
+          "America/Argentina/San_Luis": {
+            "selected": 0,
+            "value": "America/Argentina/San_Luis"
+          },
+          "America/Argentina/Tucuman": {
+            "selected": 0,
+            "value": "America/Argentina/Tucuman"
+          },
+          "America/Argentina/Ushuaia": {
+            "selected": 0,
+            "value": "America/Argentina/Ushuaia"
+          },
+          "America/Aruba": {
+            "selected": 0,
+            "value": "America/Aruba"
+          },
+          "America/Asuncion": {
+            "selected": 0,
+            "value": "America/Asuncion"
+          },
+          "America/Atikokan": {
+            "selected": 0,
+            "value": "America/Atikokan"
+          },
+          "America/Bahia": {
+            "selected": 0,
+            "value": "America/Bahia"
+          },
+          "America/Bahia_Banderas": {
+            "selected": 0,
+            "value": "America/Bahia_Banderas"
+          },
+          "America/Barbados": {
+            "selected": 0,
+            "value": "America/Barbados"
+          },
+          "America/Belem": {
+            "selected": 0,
+            "value": "America/Belem"
+          },
+          "America/Belize": {
+            "selected": 0,
+            "value": "America/Belize"
+          },
+          "America/Blanc-Sablon": {
+            "selected": 0,
+            "value": "America/Blanc-Sablon"
+          },
+          "America/Boa_Vista": {
+            "selected": 0,
+            "value": "America/Boa_Vista"
+          },
+          "America/Bogota": {
+            "selected": 0,
+            "value": "America/Bogota"
+          },
+          "America/Boise": {
+            "selected": 0,
+            "value": "America/Boise"
+          },
+          "America/Cambridge_Bay": {
+            "selected": 0,
+            "value": "America/Cambridge_Bay"
+          },
+          "America/Campo_Grande": {
+            "selected": 0,
+            "value": "America/Campo_Grande"
+          },
+          "America/Cancun": {
+            "selected": 0,
+            "value": "America/Cancun"
+          },
+          "America/Caracas": {
+            "selected": 0,
+            "value": "America/Caracas"
+          },
+          "America/Cayenne": {
+            "selected": 0,
+            "value": "America/Cayenne"
+          },
+          "America/Cayman": {
+            "selected": 0,
+            "value": "America/Cayman"
+          },
+          "America/Chicago": {
+            "selected": 0,
+            "value": "America/Chicago"
+          },
+          "America/Chihuahua": {
+            "selected": 0,
+            "value": "America/Chihuahua"
+          },
+          "America/Ciudad_Juarez": {
+            "selected": 0,
+            "value": "America/Ciudad_Juarez"
+          },
+          "America/Costa_Rica": {
+            "selected": 0,
+            "value": "America/Costa_Rica"
+          },
+          "America/Coyhaique": {
+            "selected": 0,
+            "value": "America/Coyhaique"
+          },
+          "America/Creston": {
+            "selected": 0,
+            "value": "America/Creston"
+          },
+          "America/Cuiaba": {
+            "selected": 0,
+            "value": "America/Cuiaba"
+          },
+          "America/Curacao": {
+            "selected": 0,
+            "value": "America/Curacao"
+          },
+          "America/Danmarkshavn": {
+            "selected": 0,
+            "value": "America/Danmarkshavn"
+          },
+          "America/Dawson": {
+            "selected": 0,
+            "value": "America/Dawson"
+          },
+          "America/Dawson_Creek": {
+            "selected": 0,
+            "value": "America/Dawson_Creek"
+          },
+          "America/Denver": {
+            "selected": 0,
+            "value": "America/Denver"
+          },
+          "America/Detroit": {
+            "selected": 0,
+            "value": "America/Detroit"
+          },
+          "America/Dominica": {
+            "selected": 0,
+            "value": "America/Dominica"
+          },
+          "America/Edmonton": {
+            "selected": 0,
+            "value": "America/Edmonton"
+          },
+          "America/Eirunepe": {
+            "selected": 0,
+            "value": "America/Eirunepe"
+          },
+          "America/El_Salvador": {
+            "selected": 0,
+            "value": "America/El_Salvador"
+          },
+          "America/Fort_Nelson": {
+            "selected": 0,
+            "value": "America/Fort_Nelson"
+          },
+          "America/Fortaleza": {
+            "selected": 0,
+            "value": "America/Fortaleza"
+          },
+          "America/Glace_Bay": {
+            "selected": 0,
+            "value": "America/Glace_Bay"
+          },
+          "America/Goose_Bay": {
+            "selected": 0,
+            "value": "America/Goose_Bay"
+          },
+          "America/Grand_Turk": {
+            "selected": 0,
+            "value": "America/Grand_Turk"
+          },
+          "America/Grenada": {
+            "selected": 0,
+            "value": "America/Grenada"
+          },
+          "America/Guadeloupe": {
+            "selected": 0,
+            "value": "America/Guadeloupe"
+          },
+          "America/Guatemala": {
+            "selected": 0,
+            "value": "America/Guatemala"
+          },
+          "America/Guayaquil": {
+            "selected": 0,
+            "value": "America/Guayaquil"
+          },
+          "America/Guyana": {
+            "selected": 0,
+            "value": "America/Guyana"
+          },
+          "America/Halifax": {
+            "selected": 0,
+            "value": "America/Halifax"
+          },
+          "America/Havana": {
+            "selected": 0,
+            "value": "America/Havana"
+          },
+          "America/Hermosillo": {
+            "selected": 0,
+            "value": "America/Hermosillo"
+          },
+          "America/Indiana/Indianapolis": {
+            "selected": 0,
+            "value": "America/Indiana/Indianapolis"
+          },
+          "America/Indiana/Knox": {
+            "selected": 0,
+            "value": "America/Indiana/Knox"
+          },
+          "America/Indiana/Marengo": {
+            "selected": 0,
+            "value": "America/Indiana/Marengo"
+          },
+          "America/Indiana/Petersburg": {
+            "selected": 0,
+            "value": "America/Indiana/Petersburg"
+          },
+          "America/Indiana/Tell_City": {
+            "selected": 0,
+            "value": "America/Indiana/Tell_City"
+          },
+          "America/Indiana/Vevay": {
+            "selected": 0,
+            "value": "America/Indiana/Vevay"
+          },
+          "America/Indiana/Vincennes": {
+            "selected": 0,
+            "value": "America/Indiana/Vincennes"
+          },
+          "America/Indiana/Winamac": {
+            "selected": 0,
+            "value": "America/Indiana/Winamac"
+          },
+          "America/Inuvik": {
+            "selected": 0,
+            "value": "America/Inuvik"
+          },
+          "America/Iqaluit": {
+            "selected": 0,
+            "value": "America/Iqaluit"
+          },
+          "America/Jamaica": {
+            "selected": 0,
+            "value": "America/Jamaica"
+          },
+          "America/Juneau": {
+            "selected": 0,
+            "value": "America/Juneau"
+          },
+          "America/Kentucky/Louisville": {
+            "selected": 0,
+            "value": "America/Kentucky/Louisville"
+          },
+          "America/Kentucky/Monticello": {
+            "selected": 0,
+            "value": "America/Kentucky/Monticello"
+          },
+          "America/Kralendijk": {
+            "selected": 0,
+            "value": "America/Kralendijk"
+          },
+          "America/La_Paz": {
+            "selected": 0,
+            "value": "America/La_Paz"
+          },
+          "America/Lima": {
+            "selected": 0,
+            "value": "America/Lima"
+          },
+          "America/Los_Angeles": {
+            "selected": 0,
+            "value": "America/Los_Angeles"
+          },
+          "America/Lower_Princes": {
+            "selected": 0,
+            "value": "America/Lower_Princes"
+          },
+          "America/Maceio": {
+            "selected": 0,
+            "value": "America/Maceio"
+          },
+          "America/Managua": {
+            "selected": 0,
+            "value": "America/Managua"
+          },
+          "America/Manaus": {
+            "selected": 0,
+            "value": "America/Manaus"
+          },
+          "America/Marigot": {
+            "selected": 0,
+            "value": "America/Marigot"
+          },
+          "America/Martinique": {
+            "selected": 0,
+            "value": "America/Martinique"
+          },
+          "America/Matamoros": {
+            "selected": 0,
+            "value": "America/Matamoros"
+          },
+          "America/Mazatlan": {
+            "selected": 0,
+            "value": "America/Mazatlan"
+          },
+          "America/Menominee": {
+            "selected": 0,
+            "value": "America/Menominee"
+          },
+          "America/Merida": {
+            "selected": 0,
+            "value": "America/Merida"
+          },
+          "America/Metlakatla": {
+            "selected": 0,
+            "value": "America/Metlakatla"
+          },
+          "America/Mexico_City": {
+            "selected": 0,
+            "value": "America/Mexico_City"
+          },
+          "America/Miquelon": {
+            "selected": 0,
+            "value": "America/Miquelon"
+          },
+          "America/Moncton": {
+            "selected": 0,
+            "value": "America/Moncton"
+          },
+          "America/Monterrey": {
+            "selected": 0,
+            "value": "America/Monterrey"
+          },
+          "America/Montevideo": {
+            "selected": 0,
+            "value": "America/Montevideo"
+          },
+          "America/Montserrat": {
+            "selected": 0,
+            "value": "America/Montserrat"
+          },
+          "America/Nassau": {
+            "selected": 0,
+            "value": "America/Nassau"
+          },
+          "America/New_York": {
+            "selected": 0,
+            "value": "America/New_York"
+          },
+          "America/Nome": {
+            "selected": 0,
+            "value": "America/Nome"
+          },
+          "America/Noronha": {
+            "selected": 0,
+            "value": "America/Noronha"
+          },
+          "America/North_Dakota/Beulah": {
+            "selected": 0,
+            "value": "America/North_Dakota/Beulah"
+          },
+          "America/North_Dakota/Center": {
+            "selected": 0,
+            "value": "America/North_Dakota/Center"
+          },
+          "America/North_Dakota/New_Salem": {
+            "selected": 0,
+            "value": "America/North_Dakota/New_Salem"
+          },
+          "America/Nuuk": {
+            "selected": 0,
+            "value": "America/Nuuk"
+          },
+          "America/Ojinaga": {
+            "selected": 0,
+            "value": "America/Ojinaga"
+          },
+          "America/Panama": {
+            "selected": 0,
+            "value": "America/Panama"
+          },
+          "America/Paramaribo": {
+            "selected": 0,
+            "value": "America/Paramaribo"
+          },
+          "America/Phoenix": {
+            "selected": 0,
+            "value": "America/Phoenix"
+          },
+          "America/Port-au-Prince": {
+            "selected": 0,
+            "value": "America/Port-au-Prince"
+          },
+          "America/Port_of_Spain": {
+            "selected": 0,
+            "value": "America/Port_of_Spain"
+          },
+          "America/Porto_Velho": {
+            "selected": 0,
+            "value": "America/Porto_Velho"
+          },
+          "America/Puerto_Rico": {
+            "selected": 0,
+            "value": "America/Puerto_Rico"
+          },
+          "America/Punta_Arenas": {
+            "selected": 0,
+            "value": "America/Punta_Arenas"
+          },
+          "America/Rankin_Inlet": {
+            "selected": 0,
+            "value": "America/Rankin_Inlet"
+          },
+          "America/Recife": {
+            "selected": 0,
+            "value": "America/Recife"
+          },
+          "America/Regina": {
+            "selected": 0,
+            "value": "America/Regina"
+          },
+          "America/Resolute": {
+            "selected": 0,
+            "value": "America/Resolute"
+          },
+          "America/Rio_Branco": {
+            "selected": 0,
+            "value": "America/Rio_Branco"
+          },
+          "America/Santarem": {
+            "selected": 0,
+            "value": "America/Santarem"
+          },
+          "America/Santiago": {
+            "selected": 0,
+            "value": "America/Santiago"
+          },
+          "America/Santo_Domingo": {
+            "selected": 0,
+            "value": "America/Santo_Domingo"
+          },
+          "America/Sao_Paulo": {
+            "selected": 0,
+            "value": "America/Sao_Paulo"
+          },
+          "America/Scoresbysund": {
+            "selected": 0,
+            "value": "America/Scoresbysund"
+          },
+          "America/Sitka": {
+            "selected": 0,
+            "value": "America/Sitka"
+          },
+          "America/St_Barthelemy": {
+            "selected": 0,
+            "value": "America/St_Barthelemy"
+          },
+          "America/St_Johns": {
+            "selected": 0,
+            "value": "America/St_Johns"
+          },
+          "America/St_Kitts": {
+            "selected": 0,
+            "value": "America/St_Kitts"
+          },
+          "America/St_Lucia": {
+            "selected": 0,
+            "value": "America/St_Lucia"
+          },
+          "America/St_Thomas": {
+            "selected": 0,
+            "value": "America/St_Thomas"
+          },
+          "America/St_Vincent": {
+            "selected": 0,
+            "value": "America/St_Vincent"
+          },
+          "America/Swift_Current": {
+            "selected": 0,
+            "value": "America/Swift_Current"
+          },
+          "America/Tegucigalpa": {
+            "selected": 0,
+            "value": "America/Tegucigalpa"
+          },
+          "America/Thule": {
+            "selected": 0,
+            "value": "America/Thule"
+          },
+          "America/Tijuana": {
+            "selected": 0,
+            "value": "America/Tijuana"
+          },
+          "America/Toronto": {
+            "selected": 0,
+            "value": "America/Toronto"
+          },
+          "America/Tortola": {
+            "selected": 0,
+            "value": "America/Tortola"
+          },
+          "America/Vancouver": {
+            "selected": 0,
+            "value": "America/Vancouver"
+          },
+          "America/Whitehorse": {
+            "selected": 0,
+            "value": "America/Whitehorse"
+          },
+          "America/Winnipeg": {
+            "selected": 0,
+            "value": "America/Winnipeg"
+          },
+          "America/Yakutat": {
+            "selected": 0,
+            "value": "America/Yakutat"
+          },
+          "Antarctica/Casey": {
+            "selected": 0,
+            "value": "Antarctica/Casey"
+          },
+          "Antarctica/Davis": {
+            "selected": 0,
+            "value": "Antarctica/Davis"
+          },
+          "Antarctica/DumontDUrville": {
+            "selected": 0,
+            "value": "Antarctica/DumontDUrville"
+          },
+          "Antarctica/Macquarie": {
+            "selected": 0,
+            "value": "Antarctica/Macquarie"
+          },
+          "Antarctica/Mawson": {
+            "selected": 0,
+            "value": "Antarctica/Mawson"
+          },
+          "Antarctica/McMurdo": {
+            "selected": 0,
+            "value": "Antarctica/McMurdo"
+          },
+          "Antarctica/Palmer": {
+            "selected": 0,
+            "value": "Antarctica/Palmer"
+          },
+          "Antarctica/Rothera": {
+            "selected": 0,
+            "value": "Antarctica/Rothera"
+          },
+          "Antarctica/Syowa": {
+            "selected": 0,
+            "value": "Antarctica/Syowa"
+          },
+          "Antarctica/Troll": {
+            "selected": 0,
+            "value": "Antarctica/Troll"
+          },
+          "Antarctica/Vostok": {
+            "selected": 0,
+            "value": "Antarctica/Vostok"
+          },
+          "Arctic/Longyearbyen": {
+            "selected": 0,
+            "value": "Arctic/Longyearbyen"
+          },
+          "Asia/Aden": {
+            "selected": 0,
+            "value": "Asia/Aden"
+          },
+          "Asia/Almaty": {
+            "selected": 0,
+            "value": "Asia/Almaty"
+          },
+          "Asia/Amman": {
+            "selected": 0,
+            "value": "Asia/Amman"
+          },
+          "Asia/Anadyr": {
+            "selected": 0,
+            "value": "Asia/Anadyr"
+          },
+          "Asia/Aqtau": {
+            "selected": 0,
+            "value": "Asia/Aqtau"
+          },
+          "Asia/Aqtobe": {
+            "selected": 0,
+            "value": "Asia/Aqtobe"
+          },
+          "Asia/Ashgabat": {
+            "selected": 0,
+            "value": "Asia/Ashgabat"
+          },
+          "Asia/Atyrau": {
+            "selected": 0,
+            "value": "Asia/Atyrau"
+          },
+          "Asia/Baghdad": {
+            "selected": 0,
+            "value": "Asia/Baghdad"
+          },
+          "Asia/Bahrain": {
+            "selected": 0,
+            "value": "Asia/Bahrain"
+          },
+          "Asia/Baku": {
+            "selected": 0,
+            "value": "Asia/Baku"
+          },
+          "Asia/Bangkok": {
+            "selected": 0,
+            "value": "Asia/Bangkok"
+          },
+          "Asia/Barnaul": {
+            "selected": 0,
+            "value": "Asia/Barnaul"
+          },
+          "Asia/Beirut": {
+            "selected": 0,
+            "value": "Asia/Beirut"
+          },
+          "Asia/Bishkek": {
+            "selected": 0,
+            "value": "Asia/Bishkek"
+          },
+          "Asia/Brunei": {
+            "selected": 0,
+            "value": "Asia/Brunei"
+          },
+          "Asia/Chita": {
+            "selected": 0,
+            "value": "Asia/Chita"
+          },
+          "Asia/Colombo": {
+            "selected": 0,
+            "value": "Asia/Colombo"
+          },
+          "Asia/Damascus": {
+            "selected": 0,
+            "value": "Asia/Damascus"
+          },
+          "Asia/Dhaka": {
+            "selected": 0,
+            "value": "Asia/Dhaka"
+          },
+          "Asia/Dili": {
+            "selected": 0,
+            "value": "Asia/Dili"
+          },
+          "Asia/Dubai": {
+            "selected": 0,
+            "value": "Asia/Dubai"
+          },
+          "Asia/Dushanbe": {
+            "selected": 0,
+            "value": "Asia/Dushanbe"
+          },
+          "Asia/Famagusta": {
+            "selected": 0,
+            "value": "Asia/Famagusta"
+          },
+          "Asia/Gaza": {
+            "selected": 0,
+            "value": "Asia/Gaza"
+          },
+          "Asia/Hebron": {
+            "selected": 0,
+            "value": "Asia/Hebron"
+          },
+          "Asia/Ho_Chi_Minh": {
+            "selected": 0,
+            "value": "Asia/Ho_Chi_Minh"
+          },
+          "Asia/Hong_Kong": {
+            "selected": 0,
+            "value": "Asia/Hong_Kong"
+          },
+          "Asia/Hovd": {
+            "selected": 0,
+            "value": "Asia/Hovd"
+          },
+          "Asia/Irkutsk": {
+            "selected": 0,
+            "value": "Asia/Irkutsk"
+          },
+          "Asia/Jakarta": {
+            "selected": 0,
+            "value": "Asia/Jakarta"
+          },
+          "Asia/Jayapura": {
+            "selected": 0,
+            "value": "Asia/Jayapura"
+          },
+          "Asia/Jerusalem": {
+            "selected": 0,
+            "value": "Asia/Jerusalem"
+          },
+          "Asia/Kabul": {
+            "selected": 0,
+            "value": "Asia/Kabul"
+          },
+          "Asia/Kamchatka": {
+            "selected": 0,
+            "value": "Asia/Kamchatka"
+          },
+          "Asia/Karachi": {
+            "selected": 0,
+            "value": "Asia/Karachi"
+          },
+          "Asia/Kathmandu": {
+            "selected": 0,
+            "value": "Asia/Kathmandu"
+          },
+          "Asia/Khandyga": {
+            "selected": 0,
+            "value": "Asia/Khandyga"
+          },
+          "Asia/Kolkata": {
+            "selected": 1,
+            "value": "Asia/Kolkata"
+          },
+          "Asia/Krasnoyarsk": {
+            "selected": 0,
+            "value": "Asia/Krasnoyarsk"
+          },
+          "Asia/Kuala_Lumpur": {
+            "selected": 0,
+            "value": "Asia/Kuala_Lumpur"
+          },
+          "Asia/Kuching": {
+            "selected": 0,
+            "value": "Asia/Kuching"
+          },
+          "Asia/Kuwait": {
+            "selected": 0,
+            "value": "Asia/Kuwait"
+          },
+          "Asia/Macau": {
+            "selected": 0,
+            "value": "Asia/Macau"
+          },
+          "Asia/Magadan": {
+            "selected": 0,
+            "value": "Asia/Magadan"
+          },
+          "Asia/Makassar": {
+            "selected": 0,
+            "value": "Asia/Makassar"
+          },
+          "Asia/Manila": {
+            "selected": 0,
+            "value": "Asia/Manila"
+          },
+          "Asia/Muscat": {
+            "selected": 0,
+            "value": "Asia/Muscat"
+          },
+          "Asia/Nicosia": {
+            "selected": 0,
+            "value": "Asia/Nicosia"
+          },
+          "Asia/Novokuznetsk": {
+            "selected": 0,
+            "value": "Asia/Novokuznetsk"
+          },
+          "Asia/Novosibirsk": {
+            "selected": 0,
+            "value": "Asia/Novosibirsk"
+          },
+          "Asia/Omsk": {
+            "selected": 0,
+            "value": "Asia/Omsk"
+          },
+          "Asia/Oral": {
+            "selected": 0,
+            "value": "Asia/Oral"
+          },
+          "Asia/Phnom_Penh": {
+            "selected": 0,
+            "value": "Asia/Phnom_Penh"
+          },
+          "Asia/Pontianak": {
+            "selected": 0,
+            "value": "Asia/Pontianak"
+          },
+          "Asia/Pyongyang": {
+            "selected": 0,
+            "value": "Asia/Pyongyang"
+          },
+          "Asia/Qatar": {
+            "selected": 0,
+            "value": "Asia/Qatar"
+          },
+          "Asia/Qostanay": {
+            "selected": 0,
+            "value": "Asia/Qostanay"
+          },
+          "Asia/Qyzylorda": {
+            "selected": 0,
+            "value": "Asia/Qyzylorda"
+          },
+          "Asia/Riyadh": {
+            "selected": 0,
+            "value": "Asia/Riyadh"
+          },
+          "Asia/Sakhalin": {
+            "selected": 0,
+            "value": "Asia/Sakhalin"
+          },
+          "Asia/Samarkand": {
+            "selected": 0,
+            "value": "Asia/Samarkand"
+          },
+          "Asia/Seoul": {
+            "selected": 0,
+            "value": "Asia/Seoul"
+          },
+          "Asia/Shanghai": {
+            "selected": 0,
+            "value": "Asia/Shanghai"
+          },
+          "Asia/Singapore": {
+            "selected": 0,
+            "value": "Asia/Singapore"
+          },
+          "Asia/Srednekolymsk": {
+            "selected": 0,
+            "value": "Asia/Srednekolymsk"
+          },
+          "Asia/Taipei": {
+            "selected": 0,
+            "value": "Asia/Taipei"
+          },
+          "Asia/Tashkent": {
+            "selected": 0,
+            "value": "Asia/Tashkent"
+          },
+          "Asia/Tbilisi": {
+            "selected": 0,
+            "value": "Asia/Tbilisi"
+          },
+          "Asia/Tehran": {
+            "selected": 0,
+            "value": "Asia/Tehran"
+          },
+          "Asia/Thimphu": {
+            "selected": 0,
+            "value": "Asia/Thimphu"
+          },
+          "Asia/Tokyo": {
+            "selected": 0,
+            "value": "Asia/Tokyo"
+          },
+          "Asia/Tomsk": {
+            "selected": 0,
+            "value": "Asia/Tomsk"
+          },
+          "Asia/Ulaanbaatar": {
+            "selected": 0,
+            "value": "Asia/Ulaanbaatar"
+          },
+          "Asia/Urumqi": {
+            "selected": 0,
+            "value": "Asia/Urumqi"
+          },
+          "Asia/Ust-Nera": {
+            "selected": 0,
+            "value": "Asia/Ust-Nera"
+          },
+          "Asia/Vientiane": {
+            "selected": 0,
+            "value": "Asia/Vientiane"
+          },
+          "Asia/Vladivostok": {
+            "selected": 0,
+            "value": "Asia/Vladivostok"
+          },
+          "Asia/Yakutsk": {
+            "selected": 0,
+            "value": "Asia/Yakutsk"
+          },
+          "Asia/Yangon": {
+            "selected": 0,
+            "value": "Asia/Yangon"
+          },
+          "Asia/Yekaterinburg": {
+            "selected": 0,
+            "value": "Asia/Yekaterinburg"
+          },
+          "Asia/Yerevan": {
+            "selected": 0,
+            "value": "Asia/Yerevan"
+          },
+          "Atlantic/Azores": {
+            "selected": 0,
+            "value": "Atlantic/Azores"
+          },
+          "Atlantic/Bermuda": {
+            "selected": 0,
+            "value": "Atlantic/Bermuda"
+          },
+          "Atlantic/Canary": {
+            "selected": 0,
+            "value": "Atlantic/Canary"
+          },
+          "Atlantic/Cape_Verde": {
+            "selected": 0,
+            "value": "Atlantic/Cape_Verde"
+          },
+          "Atlantic/Faroe": {
+            "selected": 0,
+            "value": "Atlantic/Faroe"
+          },
+          "Atlantic/Madeira": {
+            "selected": 0,
+            "value": "Atlantic/Madeira"
+          },
+          "Atlantic/Reykjavik": {
+            "selected": 0,
+            "value": "Atlantic/Reykjavik"
+          },
+          "Atlantic/South_Georgia": {
+            "selected": 0,
+            "value": "Atlantic/South_Georgia"
+          },
+          "Atlantic/St_Helena": {
+            "selected": 0,
+            "value": "Atlantic/St_Helena"
+          },
+          "Atlantic/Stanley": {
+            "selected": 0,
+            "value": "Atlantic/Stanley"
+          },
+          "Australia/Adelaide": {
+            "selected": 0,
+            "value": "Australia/Adelaide"
+          },
+          "Australia/Brisbane": {
+            "selected": 0,
+            "value": "Australia/Brisbane"
+          },
+          "Australia/Broken_Hill": {
+            "selected": 0,
+            "value": "Australia/Broken_Hill"
+          },
+          "Australia/Darwin": {
+            "selected": 0,
+            "value": "Australia/Darwin"
+          },
+          "Australia/Eucla": {
+            "selected": 0,
+            "value": "Australia/Eucla"
+          },
+          "Australia/Hobart": {
+            "selected": 0,
+            "value": "Australia/Hobart"
+          },
+          "Australia/Lindeman": {
+            "selected": 0,
+            "value": "Australia/Lindeman"
+          },
+          "Australia/Lord_Howe": {
+            "selected": 0,
+            "value": "Australia/Lord_Howe"
+          },
+          "Australia/Melbourne": {
+            "selected": 0,
+            "value": "Australia/Melbourne"
+          },
+          "Australia/Perth": {
+            "selected": 0,
+            "value": "Australia/Perth"
+          },
+          "Australia/Sydney": {
+            "selected": 0,
+            "value": "Australia/Sydney"
+          },
+          "Etc/GMT": {
+            "selected": 0,
+            "value": "Etc/GMT"
+          },
+          "Etc/GMT+0": {
+            "selected": 0,
+            "value": "Etc/GMT+0"
+          },
+          "Etc/GMT+1": {
+            "selected": 0,
+            "value": "Etc/GMT+1"
+          },
+          "Etc/GMT+10": {
+            "selected": 0,
+            "value": "Etc/GMT+10"
+          },
+          "Etc/GMT+11": {
+            "selected": 0,
+            "value": "Etc/GMT+11"
+          },
+          "Etc/GMT+12": {
+            "selected": 0,
+            "value": "Etc/GMT+12"
+          },
+          "Etc/GMT+2": {
+            "selected": 0,
+            "value": "Etc/GMT+2"
+          },
+          "Etc/GMT+3": {
+            "selected": 0,
+            "value": "Etc/GMT+3"
+          },
+          "Etc/GMT+4": {
+            "selected": 0,
+            "value": "Etc/GMT+4"
+          },
+          "Etc/GMT+5": {
+            "selected": 0,
+            "value": "Etc/GMT+5"
+          },
+          "Etc/GMT+6": {
+            "selected": 0,
+            "value": "Etc/GMT+6"
+          },
+          "Etc/GMT+7": {
+            "selected": 0,
+            "value": "Etc/GMT+7"
+          },
+          "Etc/GMT+8": {
+            "selected": 0,
+            "value": "Etc/GMT+8"
+          },
+          "Etc/GMT+9": {
+            "selected": 0,
+            "value": "Etc/GMT+9"
+          },
+          "Etc/GMT-0": {
+            "selected": 0,
+            "value": "Etc/GMT-0"
+          },
+          "Etc/GMT-1": {
+            "selected": 0,
+            "value": "Etc/GMT-1"
+          },
+          "Etc/GMT-10": {
+            "selected": 0,
+            "value": "Etc/GMT-10"
+          },
+          "Etc/GMT-11": {
+            "selected": 0,
+            "value": "Etc/GMT-11"
+          },
+          "Etc/GMT-12": {
+            "selected": 0,
+            "value": "Etc/GMT-12"
+          },
+          "Etc/GMT-13": {
+            "selected": 0,
+            "value": "Etc/GMT-13"
+          },
+          "Etc/GMT-14": {
+            "selected": 0,
+            "value": "Etc/GMT-14"
+          },
+          "Etc/GMT-2": {
+            "selected": 0,
+            "value": "Etc/GMT-2"
+          },
+          "Etc/GMT-3": {
+            "selected": 0,
+            "value": "Etc/GMT-3"
+          },
+          "Etc/GMT-4": {
+            "selected": 0,
+            "value": "Etc/GMT-4"
+          },
+          "Etc/GMT-5": {
+            "selected": 0,
+            "value": "Etc/GMT-5"
+          },
+          "Etc/GMT-6": {
+            "selected": 0,
+            "value": "Etc/GMT-6"
+          },
+          "Etc/GMT-7": {
+            "selected": 0,
+            "value": "Etc/GMT-7"
+          },
+          "Etc/GMT-8": {
+            "selected": 0,
+            "value": "Etc/GMT-8"
+          },
+          "Etc/GMT-9": {
+            "selected": 0,
+            "value": "Etc/GMT-9"
+          },
+          "Etc/GMT0": {
+            "selected": 0,
+            "value": "Etc/GMT0"
+          },
+          "Etc/Greenwich": {
+            "selected": 0,
+            "value": "Etc/Greenwich"
+          },
+          "Etc/UCT": {
+            "selected": 0,
+            "value": "Etc/UCT"
+          },
+          "Etc/UTC": {
+            "selected": 0,
+            "value": "Etc/UTC"
+          },
+          "Etc/Universal": {
+            "selected": 0,
+            "value": "Etc/Universal"
+          },
+          "Etc/Zulu": {
+            "selected": 0,
+            "value": "Etc/Zulu"
+          },
+          "Europe/Amsterdam": {
+            "selected": 0,
+            "value": "Europe/Amsterdam"
+          },
+          "Europe/Andorra": {
+            "selected": 0,
+            "value": "Europe/Andorra"
+          },
+          "Europe/Astrakhan": {
+            "selected": 0,
+            "value": "Europe/Astrakhan"
+          },
+          "Europe/Athens": {
+            "selected": 0,
+            "value": "Europe/Athens"
+          },
+          "Europe/Belgrade": {
+            "selected": 0,
+            "value": "Europe/Belgrade"
+          },
+          "Europe/Berlin": {
+            "selected": 0,
+            "value": "Europe/Berlin"
+          },
+          "Europe/Bratislava": {
+            "selected": 0,
+            "value": "Europe/Bratislava"
+          },
+          "Europe/Brussels": {
+            "selected": 0,
+            "value": "Europe/Brussels"
+          },
+          "Europe/Bucharest": {
+            "selected": 0,
+            "value": "Europe/Bucharest"
+          },
+          "Europe/Budapest": {
+            "selected": 0,
+            "value": "Europe/Budapest"
+          },
+          "Europe/Busingen": {
+            "selected": 0,
+            "value": "Europe/Busingen"
+          },
+          "Europe/Chisinau": {
+            "selected": 0,
+            "value": "Europe/Chisinau"
+          },
+          "Europe/Copenhagen": {
+            "selected": 0,
+            "value": "Europe/Copenhagen"
+          },
+          "Europe/Dublin": {
+            "selected": 0,
+            "value": "Europe/Dublin"
+          },
+          "Europe/Gibraltar": {
+            "selected": 0,
+            "value": "Europe/Gibraltar"
+          },
+          "Europe/Guernsey": {
+            "selected": 0,
+            "value": "Europe/Guernsey"
+          },
+          "Europe/Helsinki": {
+            "selected": 0,
+            "value": "Europe/Helsinki"
+          },
+          "Europe/Isle_of_Man": {
+            "selected": 0,
+            "value": "Europe/Isle_of_Man"
+          },
+          "Europe/Istanbul": {
+            "selected": 0,
+            "value": "Europe/Istanbul"
+          },
+          "Europe/Jersey": {
+            "selected": 0,
+            "value": "Europe/Jersey"
+          },
+          "Europe/Kaliningrad": {
+            "selected": 0,
+            "value": "Europe/Kaliningrad"
+          },
+          "Europe/Kirov": {
+            "selected": 0,
+            "value": "Europe/Kirov"
+          },
+          "Europe/Kyiv": {
+            "selected": 0,
+            "value": "Europe/Kyiv"
+          },
+          "Europe/Lisbon": {
+            "selected": 0,
+            "value": "Europe/Lisbon"
+          },
+          "Europe/Ljubljana": {
+            "selected": 0,
+            "value": "Europe/Ljubljana"
+          },
+          "Europe/London": {
+            "selected": 0,
+            "value": "Europe/London"
+          },
+          "Europe/Luxembourg": {
+            "selected": 0,
+            "value": "Europe/Luxembourg"
+          },
+          "Europe/Madrid": {
+            "selected": 0,
+            "value": "Europe/Madrid"
+          },
+          "Europe/Malta": {
+            "selected": 0,
+            "value": "Europe/Malta"
+          },
+          "Europe/Mariehamn": {
+            "selected": 0,
+            "value": "Europe/Mariehamn"
+          },
+          "Europe/Minsk": {
+            "selected": 0,
+            "value": "Europe/Minsk"
+          },
+          "Europe/Monaco": {
+            "selected": 0,
+            "value": "Europe/Monaco"
+          },
+          "Europe/Moscow": {
+            "selected": 0,
+            "value": "Europe/Moscow"
+          },
+          "Europe/Oslo": {
+            "selected": 0,
+            "value": "Europe/Oslo"
+          },
+          "Europe/Paris": {
+            "selected": 0,
+            "value": "Europe/Paris"
+          },
+          "Europe/Podgorica": {
+            "selected": 0,
+            "value": "Europe/Podgorica"
+          },
+          "Europe/Prague": {
+            "selected": 0,
+            "value": "Europe/Prague"
+          },
+          "Europe/Riga": {
+            "selected": 0,
+            "value": "Europe/Riga"
+          },
+          "Europe/Rome": {
+            "selected": 0,
+            "value": "Europe/Rome"
+          },
+          "Europe/Samara": {
+            "selected": 0,
+            "value": "Europe/Samara"
+          },
+          "Europe/San_Marino": {
+            "selected": 0,
+            "value": "Europe/San_Marino"
+          },
+          "Europe/Sarajevo": {
+            "selected": 0,
+            "value": "Europe/Sarajevo"
+          },
+          "Europe/Saratov": {
+            "selected": 0,
+            "value": "Europe/Saratov"
+          },
+          "Europe/Simferopol": {
+            "selected": 0,
+            "value": "Europe/Simferopol"
+          },
+          "Europe/Skopje": {
+            "selected": 0,
+            "value": "Europe/Skopje"
+          },
+          "Europe/Sofia": {
+            "selected": 0,
+            "value": "Europe/Sofia"
+          },
+          "Europe/Stockholm": {
+            "selected": 0,
+            "value": "Europe/Stockholm"
+          },
+          "Europe/Tallinn": {
+            "selected": 0,
+            "value": "Europe/Tallinn"
+          },
+          "Europe/Tirane": {
+            "selected": 0,
+            "value": "Europe/Tirane"
+          },
+          "Europe/Ulyanovsk": {
+            "selected": 0,
+            "value": "Europe/Ulyanovsk"
+          },
+          "Europe/Vaduz": {
+            "selected": 0,
+            "value": "Europe/Vaduz"
+          },
+          "Europe/Vatican": {
+            "selected": 0,
+            "value": "Europe/Vatican"
+          },
+          "Europe/Vienna": {
+            "selected": 0,
+            "value": "Europe/Vienna"
+          },
+          "Europe/Vilnius": {
+            "selected": 0,
+            "value": "Europe/Vilnius"
+          },
+          "Europe/Volgograd": {
+            "selected": 0,
+            "value": "Europe/Volgograd"
+          },
+          "Europe/Warsaw": {
+            "selected": 0,
+            "value": "Europe/Warsaw"
+          },
+          "Europe/Zagreb": {
+            "selected": 0,
+            "value": "Europe/Zagreb"
+          },
+          "Europe/Zurich": {
+            "selected": 0,
+            "value": "Europe/Zurich"
+          },
+          "Indian/Antananarivo": {
+            "selected": 0,
+            "value": "Indian/Antananarivo"
+          },
+          "Indian/Chagos": {
+            "selected": 0,
+            "value": "Indian/Chagos"
+          },
+          "Indian/Christmas": {
+            "selected": 0,
+            "value": "Indian/Christmas"
+          },
+          "Indian/Cocos": {
+            "selected": 0,
+            "value": "Indian/Cocos"
+          },
+          "Indian/Comoro": {
+            "selected": 0,
+            "value": "Indian/Comoro"
+          },
+          "Indian/Kerguelen": {
+            "selected": 0,
+            "value": "Indian/Kerguelen"
+          },
+          "Indian/Mahe": {
+            "selected": 0,
+            "value": "Indian/Mahe"
+          },
+          "Indian/Maldives": {
+            "selected": 0,
+            "value": "Indian/Maldives"
+          },
+          "Indian/Mauritius": {
+            "selected": 0,
+            "value": "Indian/Mauritius"
+          },
+          "Indian/Mayotte": {
+            "selected": 0,
+            "value": "Indian/Mayotte"
+          },
+          "Indian/Reunion": {
+            "selected": 0,
+            "value": "Indian/Reunion"
+          },
+          "Pacific/Apia": {
+            "selected": 0,
+            "value": "Pacific/Apia"
+          },
+          "Pacific/Auckland": {
+            "selected": 0,
+            "value": "Pacific/Auckland"
+          },
+          "Pacific/Bougainville": {
+            "selected": 0,
+            "value": "Pacific/Bougainville"
+          },
+          "Pacific/Chatham": {
+            "selected": 0,
+            "value": "Pacific/Chatham"
+          },
+          "Pacific/Chuuk": {
+            "selected": 0,
+            "value": "Pacific/Chuuk"
+          },
+          "Pacific/Easter": {
+            "selected": 0,
+            "value": "Pacific/Easter"
+          },
+          "Pacific/Efate": {
+            "selected": 0,
+            "value": "Pacific/Efate"
+          },
+          "Pacific/Fakaofo": {
+            "selected": 0,
+            "value": "Pacific/Fakaofo"
+          },
+          "Pacific/Fiji": {
+            "selected": 0,
+            "value": "Pacific/Fiji"
+          },
+          "Pacific/Funafuti": {
+            "selected": 0,
+            "value": "Pacific/Funafuti"
+          },
+          "Pacific/Galapagos": {
+            "selected": 0,
+            "value": "Pacific/Galapagos"
+          },
+          "Pacific/Gambier": {
+            "selected": 0,
+            "value": "Pacific/Gambier"
+          },
+          "Pacific/Guadalcanal": {
+            "selected": 0,
+            "value": "Pacific/Guadalcanal"
+          },
+          "Pacific/Guam": {
+            "selected": 0,
+            "value": "Pacific/Guam"
+          },
+          "Pacific/Honolulu": {
+            "selected": 0,
+            "value": "Pacific/Honolulu"
+          },
+          "Pacific/Kanton": {
+            "selected": 0,
+            "value": "Pacific/Kanton"
+          },
+          "Pacific/Kiritimati": {
+            "selected": 0,
+            "value": "Pacific/Kiritimati"
+          },
+          "Pacific/Kosrae": {
+            "selected": 0,
+            "value": "Pacific/Kosrae"
+          },
+          "Pacific/Kwajalein": {
+            "selected": 0,
+            "value": "Pacific/Kwajalein"
+          },
+          "Pacific/Majuro": {
+            "selected": 0,
+            "value": "Pacific/Majuro"
+          },
+          "Pacific/Marquesas": {
+            "selected": 0,
+            "value": "Pacific/Marquesas"
+          },
+          "Pacific/Midway": {
+            "selected": 0,
+            "value": "Pacific/Midway"
+          },
+          "Pacific/Nauru": {
+            "selected": 0,
+            "value": "Pacific/Nauru"
+          },
+          "Pacific/Niue": {
+            "selected": 0,
+            "value": "Pacific/Niue"
+          },
+          "Pacific/Norfolk": {
+            "selected": 0,
+            "value": "Pacific/Norfolk"
+          },
+          "Pacific/Noumea": {
+            "selected": 0,
+            "value": "Pacific/Noumea"
+          },
+          "Pacific/Pago_Pago": {
+            "selected": 0,
+            "value": "Pacific/Pago_Pago"
+          },
+          "Pacific/Palau": {
+            "selected": 0,
+            "value": "Pacific/Palau"
+          },
+          "Pacific/Pitcairn": {
+            "selected": 0,
+            "value": "Pacific/Pitcairn"
+          },
+          "Pacific/Pohnpei": {
+            "selected": 0,
+            "value": "Pacific/Pohnpei"
+          },
+          "Pacific/Port_Moresby": {
+            "selected": 0,
+            "value": "Pacific/Port_Moresby"
+          },
+          "Pacific/Rarotonga": {
+            "selected": 0,
+            "value": "Pacific/Rarotonga"
+          },
+          "Pacific/Saipan": {
+            "selected": 0,
+            "value": "Pacific/Saipan"
+          },
+          "Pacific/Tahiti": {
+            "selected": 0,
+            "value": "Pacific/Tahiti"
+          },
+          "Pacific/Tarawa": {
+            "selected": 0,
+            "value": "Pacific/Tarawa"
+          },
+          "Pacific/Tongatapu": {
+            "selected": 0,
+            "value": "Pacific/Tongatapu"
+          },
+          "Pacific/Wake": {
+            "selected": 0,
+            "value": "Pacific/Wake"
+          },
+          "Pacific/Wallis": {
+            "selected": 0,
+            "value": "Pacific/Wallis"
+          }
+        },
+        "unbound": {
+          "dnssec": "0",
+          "dnssecstripped": "0",
+          "enabled": "1"
+        }
+      }
+    },
+    "endpoint": "/api/core/initial_setup/get"
+  }
+}

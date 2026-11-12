@@ -1,0 +1,113 @@
+{
+  "/api/core/service/search": {
+    "total": 12,
+    "rowCount": 12,
+    "current": 1,
+    "rows": [
+      {
+        "id": "configd",
+        "locked": 1,
+        "running": 1,
+        "description": "Configd",
+        "name": "configd"
+      },
+      {
+        "id": "cron",
+        "locked": 0,
+        "running": 1,
+        "description": "Cron",
+        "name": "cron"
+      },
+      {
+        "id": "dnsmasq",
+        "locked": 0,
+        "running": 1,
+        "description": "Dnsmasq DNS/DHCP",
+        "name": "dnsmasq"
+      },
+      {
+        "id": "hostwatch",
+        "locked": 0,
+        "running": 1,
+        "description": "Hostwatch",
+        "name": "hostwatch"
+      },
+      {
+        "id": "login",
+        "locked": 1,
+        "running": 1,
+        "description": "Users and Groups",
+        "name": "login"
+      },
+      {
+        "id": "ntpd",
+        "locked": 0,
+        "running": 1,
+        "description": "Ntpd",
+        "name": "ntpd"
+      },
+      {
+        "id": "pf",
+        "locked": 1,
+        "running": 1,
+        "description": "Packet Filter",
+        "name": "pf"
+      },
+      {
+        "id": "routing",
+        "locked": 1,
+        "running": 1,
+        "description": "System routing",
+        "name": "routing"
+      },
+      {
+        "id": "sysctl",
+        "locked": 1,
+        "running": 1,
+        "description": "System tunables",
+        "name": "sysctl"
+      },
+      {
+        "id": "syslog-ng",
+        "locked": 0,
+        "running": 1,
+        "description": "Syslog-ng",
+        "name": "syslog-ng"
+      },
+      {
+        "id": "unbound",
+        "locked": 0,
+        "running": 1,
+        "description": "Unbound",
+        "name": "unbound"
+      },
+      {
+        "id": "webgui",
+        "locked": 1,
+        "running": 1,
+        "description": "Web GUI",
+        "name": "webgui"
+      }
+    ]
+  },
+  "/api/core/service/status": {
+    "error": "OPNsense API HTTP error 404 for /api/core/service/status"
+  },
+  "/api/core/service/status/dhcpd": {
+    "error": "OPNsense API HTTP error 404 for /api/core/service/status/dhcpd"
+  },
+  "/api/core/service/status/kea": {
+    "error": "OPNsense API HTTP error 404 for /api/core/service/status/kea"
+  },
+  "/api/core/service/status/unbound": {
+    "error": "OPNsense API HTTP error 404 for /api/core/service/status/unbound"
+  },
+  "/api/kea/service/status": {
+    "status": "disabled",
+    "widget": {
+      "caption_restart": "Restart",
+      "caption_start": "Start",
+      "caption_stop": "Stop"
+    }
+  }
+}

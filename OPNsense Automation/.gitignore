@@ -1,0 +1,37 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backups & recovery archives
+backups/
+*.sha256
+*.xml
+
+# Workbooks & binary spreadsheets
+*.xls
+*.xlsx
+
+# Active runtime logs & debug files
+logs/*.log
+logs/*.log.*
+geckodriver.log
+*.tmp
+
+# Secrets & environment
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

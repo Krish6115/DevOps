@@ -1,0 +1,786 @@
+{
+  "/api/dhcpv4/settings/get": {
+    "error": "OPNsense API HTTP error 404 for /api/dhcpv4/settings/get",
+    "ok": false
+  },
+  "/api/dhcpv4/settings/searchLease": {
+    "error": "OPNsense API HTTP error 404 for /api/dhcpv4/settings/searchLease",
+    "ok": false
+  },
+  "/api/dnsmasq/settings/get": {
+    "ok": true,
+    "response": {
+      "dnsmasq": {
+        "add_mac": {
+          "": {
+            "selected": 1,
+            "value": "None"
+          },
+          "base64": {
+            "selected": 0,
+            "value": "base64"
+          },
+          "standard": {
+            "selected": 0,
+            "value": "standard"
+          },
+          "text": {
+            "selected": 0,
+            "value": "text"
+          }
+        },
+        "add_subnet": "0",
+        "cache_size": "",
+        "dhcp": {
+          "%domain": "internal",
+          "authoritative": "0",
+          "default_fw_rules": "1",
+          "domain": "",
+          "enable_ra": "1",
+          "fqdn": "1",
+          "host_ping": "1",
+          "lease_max": "",
+          "local": "1",
+          "log_dhcp": "0",
+          "log_quiet": "0",
+          "no_interface": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "opt1": {
+              "selected": 0,
+              "value": "OPT1"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "nosync": "0",
+          "reply_delay": ""
+        },
+        "dhcp_boot": [],
+        "dhcp_options": [],
+        "dhcp_ranges": {
+          "2ef8dfc9-a1a1-43c1-a754-b217335906d6": {
+            "constructor": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              },
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 0,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "description": "",
+            "domain": "",
+            "domain_type": {
+              "interface": {
+                "selected": 0,
+                "value": "Interface"
+              },
+              "range": {
+                "selected": 1,
+                "value": "Range"
+              }
+            },
+            "end_addr": "::2000",
+            "interface": {
+              "": {
+                "selected": 0,
+                "value": "Any"
+              },
+              "lan": {
+                "selected": 1,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 0,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "lease_time": "",
+            "mode": {
+              "static": {
+                "selected": 0,
+                "value": "static"
+              }
+            },
+            "nosync": "0",
+            "prefix_len": "",
+            "ra_interval": "",
+            "ra_mode": {
+              "off-link": {
+                "selected": 0,
+                "value": "off-link"
+              },
+              "ra-advrouter": {
+                "selected": 0,
+                "value": "ra-advrouter"
+              },
+              "ra-names": {
+                "selected": 0,
+                "value": "ra-names"
+              },
+              "ra-only": {
+                "selected": 0,
+                "value": "ra-only"
+              },
+              "ra-stateless": {
+                "selected": 0,
+                "value": "ra-stateless"
+              },
+              "slaac": {
+                "selected": 1,
+                "value": "slaac"
+              }
+            },
+            "ra_mtu": "",
+            "ra_priority": {
+              "": {
+                "selected": 1,
+                "value": "Normal"
+              },
+              "high": {
+                "selected": 0,
+                "value": "High"
+              },
+              "low": {
+                "selected": 0,
+                "value": "Low"
+              }
+            },
+            "ra_router_lifetime": "",
+            "set_tag": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              }
+            },
+            "start_addr": "::1000",
+            "subnet_mask": ""
+          },
+          "d5b717aa-6f8b-403f-b434-31b0213bf7a5": {
+            "constructor": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              },
+              "lan": {
+                "selected": 0,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 0,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "description": "",
+            "domain": "",
+            "domain_type": {
+              "interface": {
+                "selected": 0,
+                "value": "Interface"
+              },
+              "range": {
+                "selected": 1,
+                "value": "Range"
+              }
+            },
+            "end_addr": "192.168.1.245",
+            "interface": {
+              "": {
+                "selected": 0,
+                "value": "Any"
+              },
+              "lan": {
+                "selected": 1,
+                "value": "LAN"
+              },
+              "opt1": {
+                "selected": 0,
+                "value": "OPT1"
+              },
+              "wan": {
+                "selected": 0,
+                "value": "WAN"
+              }
+            },
+            "lease_time": "",
+            "mode": {
+              "static": {
+                "selected": 0,
+                "value": "static"
+              }
+            },
+            "nosync": "0",
+            "prefix_len": "",
+            "ra_interval": "",
+            "ra_mode": {
+              "off-link": {
+                "selected": 0,
+                "value": "off-link"
+              },
+              "ra-advrouter": {
+                "selected": 0,
+                "value": "ra-advrouter"
+              },
+              "ra-names": {
+                "selected": 0,
+                "value": "ra-names"
+              },
+              "ra-only": {
+                "selected": 0,
+                "value": "ra-only"
+              },
+              "ra-stateless": {
+                "selected": 0,
+                "value": "ra-stateless"
+              },
+              "slaac": {
+                "selected": 0,
+                "value": "slaac"
+              }
+            },
+            "ra_mtu": "",
+            "ra_priority": {
+              "": {
+                "selected": 1,
+                "value": "Normal"
+              },
+              "high": {
+                "selected": 0,
+                "value": "High"
+              },
+              "low": {
+                "selected": 0,
+                "value": "Low"
+              }
+            },
+            "ra_router_lifetime": "",
+            "set_tag": {
+              "": {
+                "selected": 1,
+                "value": "None"
+              }
+            },
+            "start_addr": "192.168.1.41",
+            "subnet_mask": ""
+          }
+        },
+        "dhcp_tags": [],
+        "dhcpfirst": "0",
+        "dns_forward_max": "",
+        "dns_port": "53053",
+        "dnssec": "0",
+        "domain_needed": "0",
+        "domainoverrides": [],
+        "enable": "1",
+        "hosts": [],
+        "interface": {
+          "lan": {
+            "selected": 1,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "local_ttl": "",
+        "log_queries": "0",
+        "no_hosts": "0",
+        "no_ident": "1",
+        "no_private_reverse": "0",
+        "no_resolv": "0",
+        "port": "53053",
+        "regdhcp": "0",
+        "regdhcpdomain": "",
+        "regdhcpstatic": "0",
+        "strict_order": "0",
+        "strictbind": "0",
+        "strip_subnet": "0"
+      }
+    }
+  },
+  "/api/dnsmasq/settings/searchDomainOverride": {
+    "error": "OPNsense API HTTP error 404 for /api/dnsmasq/settings/searchDomainOverride",
+    "ok": false
+  },
+  "/api/dnsmasq/settings/searchHostOverride": {
+    "error": "OPNsense API HTTP error 404 for /api/dnsmasq/settings/searchHostOverride",
+    "ok": false
+  },
+  "/api/kea/dhcpv4/get": {
+    "ok": true,
+    "response": {
+      "dhcpv4": {
+        "general": {
+          "compatibility": {
+            "exclude-first-last-24": {
+              "selected": 0,
+              "value": "exclude-first-last-24"
+            },
+            "ignore-dhcp-server-identifier": {
+              "selected": 0,
+              "value": "ignore-dhcp-server-identifier"
+            },
+            "ignore-rai-link-selection": {
+              "selected": 0,
+              "value": "ignore-rai-link-selection"
+            },
+            "lenient-option-parsing": {
+              "selected": 0,
+              "value": "lenient-option-parsing"
+            }
+          },
+          "decline_probation_period": "",
+          "dhcp_socket_type": {
+            "raw": {
+              "selected": 1,
+              "value": "raw"
+            },
+            "udp": {
+              "selected": 0,
+              "value": "udp"
+            }
+          },
+          "enabled": "0",
+          "fwrules": "1",
+          "interfaces": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "opt1": {
+              "selected": 0,
+              "value": "OPT1"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "manual_config": "0",
+          "service_sockets_max_retries": "",
+          "service_sockets_retry_wait_time": "",
+          "valid_lifetime": "4000"
+        },
+        "ha": {
+          "%this_server_name": "OPNsense",
+          "enabled": "0",
+          "max_unacked_clients": "2",
+          "this_server_name": ""
+        },
+        "lexpire": {
+          "flush_reclaimed_timer_wait_time": "",
+          "hold_reclaimed_time": "",
+          "max_reclaim_leases": "",
+          "max_reclaim_time": "",
+          "reclaim_timer_wait_time": "",
+          "unwarned_reclaim_cycles": ""
+        }
+      }
+    }
+  },
+  "/api/kea/dhcpv4/searchReservation": {
+    "ok": true,
+    "response": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    }
+  },
+  "/api/kea/dhcpv4/searchSubnet": {
+    "ok": true,
+    "response": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    }
+  },
+  "/api/unbound/settings/get": {
+    "ok": true,
+    "response": {
+      "unbound": {
+        "acls": {
+          "acl": [],
+          "default_action": {
+            "allow": {
+              "selected": 1,
+              "value": "Allow"
+            },
+            "deny": {
+              "selected": 0,
+              "value": "Deny"
+            },
+            "refuse": {
+              "selected": 0,
+              "value": "Refuse"
+            }
+          }
+        },
+        "advanced": {
+          "aggressivensec": "1",
+          "belownxdomain": "1",
+          "cachemaxnegativettl": "",
+          "cachemaxttl": "",
+          "cacheminttl": "",
+          "discardtimeout": "",
+          "dnssecstripped": "0",
+          "extendedstatistics": "0",
+          "hideidentity": "0",
+          "hideversion": "0",
+          "incomingnumtcp": "",
+          "infracachenumhosts": "",
+          "infrahostttl": "",
+          "infrakeepprobing": "0",
+          "insecuredomain": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "jostletimeout": "",
+          "loglocalactions": "0",
+          "logqueries": "0",
+          "logreplies": "0",
+          "logservfail": "0",
+          "logtagqueryreply": "0",
+          "logverbosity": [
+            {
+              "selected": 0,
+              "value": "Level 0"
+            },
+            {
+              "selected": 1,
+              "value": "Level 1 (Default)"
+            },
+            {
+              "selected": 0,
+              "value": "Level 2"
+            },
+            {
+              "selected": 0,
+              "value": "Level 3"
+            },
+            {
+              "selected": 0,
+              "value": "Level 4"
+            },
+            {
+              "selected": 0,
+              "value": "Level 5"
+            }
+          ],
+          "msgcachesize": "",
+          "numqueriesperthread": "",
+          "outgoingnumtcp": "",
+          "outgoingrange": "",
+          "prefetch": "0",
+          "prefetchkey": "<redacted>",
+          "privateaddress": {
+            "0.0.0.0/8": {
+              "selected": 1,
+              "value": "0.0.0.0/8"
+            },
+            "10.0.0.0/8": {
+              "selected": 1,
+              "value": "10.0.0.0/8"
+            },
+            "100.64.0.0/10": {
+              "selected": 1,
+              "value": "100.64.0.0/10"
+            },
+            "169.254.0.0/16": {
+              "selected": 1,
+              "value": "169.254.0.0/16"
+            },
+            "172.16.0.0/12": {
+              "selected": 1,
+              "value": "172.16.0.0/12"
+            },
+            "192.0.2.0/24": {
+              "selected": 1,
+              "value": "192.0.2.0/24"
+            },
+            "192.168.0.0/16": {
+              "selected": 1,
+              "value": "192.168.0.0/16"
+            },
+            "198.18.0.0/15": {
+              "selected": 1,
+              "value": "198.18.0.0/15"
+            },
+            "198.51.100.0/24": {
+              "selected": 1,
+              "value": "198.51.100.0/24"
+            },
+            "2001:db8::/32": {
+              "selected": 1,
+              "value": "2001:db8::/32"
+            },
+            "203.0.113.0/24": {
+              "selected": 1,
+              "value": "203.0.113.0/24"
+            },
+            "233.252.0.0/24": {
+              "selected": 1,
+              "value": "233.252.0.0/24"
+            },
+            "::1/128": {
+              "selected": 1,
+              "value": "::1/128"
+            },
+            "fc00::/8": {
+              "selected": 1,
+              "value": "fc00::/8"
+            },
+            "fd00::/8": {
+              "selected": 1,
+              "value": "fd00::/8"
+            },
+            "fe80::/10": {
+              "selected": 1,
+              "value": "fe80::/10"
+            }
+          },
+          "privatedomain": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "qnameminstrict": "0",
+          "rrsetcachesize": "",
+          "serveexpired": "0",
+          "serveexpiredclienttimeout": "",
+          "serveexpiredreplyttl": "",
+          "serveexpiredttl": "",
+          "serveexpiredttlreset": "0",
+          "unwantedreplythreshold": "",
+          "valloglevel": [
+            {
+              "selected": 1,
+              "value": "Level 0 (Default)"
+            },
+            {
+              "selected": 0,
+              "value": "Level 1"
+            },
+            {
+              "selected": 0,
+              "value": "Level 2"
+            }
+          ]
+        },
+        "aliases": {
+          "alias": []
+        },
+        "dnsbl": {
+          "blocklist": []
+        },
+        "dots": {
+          "dot": {
+            "3110db64-2d25-4dad-bfb1-fb581dd017c1": {
+              "description": "Forward default domain to Dnsmasq DHCP",
+              "domain": "internal",
+              "enabled": "1",
+              "forward_first": "0",
+              "forward_tcp_upstream": "0",
+              "port": "53053",
+              "server": "127.0.0.1",
+              "type": {
+                "dot": {
+                  "selected": 0,
+                  "value": "DNS over TLS"
+                },
+                "forward": {
+                  "selected": 1,
+                  "value": "Forward"
+                }
+              },
+              "verify": ""
+            }
+          }
+        },
+        "forwarding": {
+          "enabled": "0"
+        },
+        "general": {
+          "active_interface": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "opt1": {
+              "selected": 0,
+              "value": "OPT1"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "cacheflush": "0",
+          "dns64": "0",
+          "dns64prefix": "",
+          "dnssec": "0",
+          "enable_wpad": "0",
+          "enabled": "1",
+          "local_zone_type": {
+            "always_nxdomain": {
+              "selected": 0,
+              "value": "always_nxdomain"
+            },
+            "always_refuse": {
+              "selected": 0,
+              "value": "always_refuse"
+            },
+            "always_transparent": {
+              "selected": 0,
+              "value": "always_transparent"
+            },
+            "deny": {
+              "selected": 0,
+              "value": "deny"
+            },
+            "inform": {
+              "selected": 0,
+              "value": "inform"
+            },
+            "inform_deny": {
+              "selected": 0,
+              "value": "inform_deny"
+            },
+            "nodefault": {
+              "selected": 0,
+              "value": "nodefault"
+            },
+            "refuse": {
+              "selected": 0,
+              "value": "refuse"
+            },
+            "static": {
+              "selected": 0,
+              "value": "static"
+            },
+            "transparent": {
+              "selected": 1,
+              "value": "transparent"
+            },
+            "typetransparent": {
+              "selected": 0,
+              "value": "typetransparent"
+            }
+          },
+          "noarecords": "0",
+          "noreglladdr6": "0",
+          "noregrecords": "0",
+          "outgoing_interface": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "opt1": {
+              "selected": 0,
+              "value": "OPT1"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "port": "53",
+          "regdhcp": "0",
+          "regdhcpdomain": "",
+          "regdhcpstatic": "0",
+          "safesearch": "0",
+          "stats": "0",
+          "txtsupport": "0"
+        },
+        "hosts": {
+          "host": []
+        }
+      }
+    }
+  },
+  "/api/unbound/settings/getHostOverride": {
+    "ok": true,
+    "response": {
+      "host": {
+        "addptr": "1",
+        "aliases": {
+          "": {
+            "selected": 1,
+            "value": ""
+          }
+        },
+        "description": "",
+        "domain": "",
+        "enabled": "1",
+        "hostname": "",
+        "mx": "",
+        "mxprio": "",
+        "rr": {
+          "A": {
+            "selected": 1,
+            "value": "A (IPv4 address)"
+          },
+          "AAAA": {
+            "selected": 0,
+            "value": "AAAA (IPv6 address)"
+          },
+          "MX": {
+            "selected": 0,
+            "value": "MX (mail server)"
+          },
+          "TXT": {
+            "selected": 0,
+            "value": "TXT (text)"
+          }
+        },
+        "server": "",
+        "ttl": "",
+        "txtdata": ""
+      }
+    }
+  },
+  "/api/unbound/settings/searchDomainOverride": {
+    "ok": true,
+    "response": {}
+  },
+  "/api/unbound/settings/searchHostOverride": {
+    "ok": true,
+    "response": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    }
+  }
+}

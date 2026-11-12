@@ -1,0 +1,2912 @@
+{
+  "/api/kea/dhcpv4/get": {
+    "data": {
+      "dhcpv4": {
+        "general": {
+          "compatibility": {
+            "exclude-first-last-24": {
+              "selected": 0,
+              "value": "exclude-first-last-24"
+            },
+            "ignore-dhcp-server-identifier": {
+              "selected": 0,
+              "value": "ignore-dhcp-server-identifier"
+            },
+            "ignore-rai-link-selection": {
+              "selected": 0,
+              "value": "ignore-rai-link-selection"
+            },
+            "lenient-option-parsing": {
+              "selected": 0,
+              "value": "lenient-option-parsing"
+            }
+          },
+          "decline_probation_period": "",
+          "dhcp_socket_type": {
+            "raw": {
+              "selected": 1,
+              "value": "raw"
+            },
+            "udp": {
+              "selected": 0,
+              "value": "udp"
+            }
+          },
+          "enabled": "0",
+          "fwrules": "1",
+          "interfaces": {
+            "lan": {
+              "selected": 0,
+              "value": "LAN"
+            },
+            "opt1": {
+              "selected": 0,
+              "value": "OPT1"
+            },
+            "wan": {
+              "selected": 0,
+              "value": "WAN"
+            }
+          },
+          "manual_config": "0",
+          "service_sockets_max_retries": "",
+          "service_sockets_retry_wait_time": "",
+          "valid_lifetime": "4000"
+        },
+        "ha": {
+          "%this_server_name": "OPNsense",
+          "enabled": "0",
+          "max_unacked_clients": "2",
+          "this_server_name": ""
+        },
+        "lexpire": {
+          "flush_reclaimed_timer_wait_time": "",
+          "hold_reclaimed_time": "",
+          "max_reclaim_leases": "",
+          "max_reclaim_time": "",
+          "reclaim_timer_wait_time": "",
+          "unwarned_reclaim_cycles": ""
+        }
+      }
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/getOption": {
+    "data": {
+      "option": {
+        "code": {
+          "1": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet mask [1]"
+          },
+          "10": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "impress server [10]"
+          },
+          "100": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pcode [100]"
+          },
+          "101": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "tcode [101]"
+          },
+          "102": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [102]"
+          },
+          "103": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [103]"
+          },
+          "104": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [104]"
+          },
+          "105": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [105]"
+          },
+          "106": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [106]"
+          },
+          "107": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [107]"
+          },
+          "108": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ipv6-only preferred [108]"
+          },
+          "109": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_dhcp4o6_s46_saddr [109]"
+          },
+          "11": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rlp server [11]"
+          },
+          "110": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [110]"
+          },
+          "111": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [111]"
+          },
+          "112": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netinfo address [112]"
+          },
+          "113": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netinfo tag [113]"
+          },
+          "114": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp captive-portal [114]"
+          },
+          "115": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [115]"
+          },
+          "116": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "auto-config [116]"
+          },
+          "117": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "name service search [117]"
+          },
+          "118": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet selection option [118]"
+          },
+          "119": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain search [119]"
+          },
+          "12": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "hostname [12]"
+          },
+          "120": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "sip servers dhcp option [120]"
+          },
+          "121": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "classless static route option [121]"
+          },
+          "122": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ccc [122]"
+          },
+          "123": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoconf option [123]"
+          },
+          "124": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "v-i vendor class [124]"
+          },
+          "125": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "v-i vendor-specific information [125]"
+          },
+          "126": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [126]"
+          },
+          "127": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [127]"
+          },
+          "128": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "tftp server ip address (for ip phone software load) [128]"
+          },
+          "129": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "call server ip address [129]"
+          },
+          "13": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "boot file size [13]"
+          },
+          "130": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "discrimination string (to identify vendor) [130]"
+          },
+          "131": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "remote statistics server ip address [131]"
+          },
+          "132": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ieee 802.1q vlan id [132]"
+          },
+          "133": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ieee 802.1d/p layer 2 priority [133]"
+          },
+          "134": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "diffserv code point (dscp) for voip signalling and media streams [134]"
+          },
+          "135": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "http proxy for phone-specific applications [135]"
+          },
+          "136": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_pana_agent [136]"
+          },
+          "137": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_lost [137]"
+          },
+          "138": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_capwap_ac_v4 [138]"
+          },
+          "139": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_address-mos [139]"
+          },
+          "14": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "merit dump file [14]"
+          },
+          "140": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_fqdn-mos [140]"
+          },
+          "141": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "sip ua configuration service domains [141]"
+          },
+          "142": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_address-andsf [142]"
+          },
+          "143": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_sztp_redirect [143]"
+          },
+          "144": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoloc [144]"
+          },
+          "145": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "forcerenew_nonce_capable [145]"
+          },
+          "146": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rdnss selection [146]"
+          },
+          "147": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dots_ri [147]"
+          },
+          "148": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dots_address [148]"
+          },
+          "149": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [149]"
+          },
+          "15": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain name [15]"
+          },
+          "150": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "grub configuration path name [150]"
+          },
+          "151": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "status-code [151]"
+          },
+          "152": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "base-time [152]"
+          },
+          "153": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "start-time-of-state [153]"
+          },
+          "154": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "query-start-time [154]"
+          },
+          "155": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "query-end-time [155]"
+          },
+          "156": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp-state [156]"
+          },
+          "157": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "data-source [157]"
+          },
+          "158": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_pcp_server [158]"
+          },
+          "159": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_portparams [159]"
+          },
+          "16": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "swap server [16]"
+          },
+          "160": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [160]"
+          },
+          "161": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_mud_url_v4 [161]"
+          },
+          "162": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dnr [162]"
+          },
+          "163": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [163]"
+          },
+          "164": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [164]"
+          },
+          "165": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [165]"
+          },
+          "166": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [166]"
+          },
+          "167": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [167]"
+          },
+          "168": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [168]"
+          },
+          "169": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [169]"
+          },
+          "17": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "root path [17]"
+          },
+          "170": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [170]"
+          },
+          "171": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [171]"
+          },
+          "172": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [172]"
+          },
+          "173": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [173]"
+          },
+          "174": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [174]"
+          },
+          "175": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "etherboot (tentatively assigned - 2005-06-23) [175]"
+          },
+          "176": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ip telephone (tentatively assigned - 2005-06-23) [176]"
+          },
+          "177": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "packetcable and cablehome (replaced by 122) [177]"
+          },
+          "178": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [178]"
+          },
+          "179": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [179]"
+          },
+          "18": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "extension file [18]"
+          },
+          "180": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [180]"
+          },
+          "181": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [181]"
+          },
+          "182": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [182]"
+          },
+          "183": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [183]"
+          },
+          "184": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [184]"
+          },
+          "185": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [185]"
+          },
+          "186": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [186]"
+          },
+          "187": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [187]"
+          },
+          "188": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [188]"
+          },
+          "189": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [189]"
+          },
+          "19": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "forward on/off [19]"
+          },
+          "190": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [190]"
+          },
+          "191": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [191]"
+          },
+          "192": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [192]"
+          },
+          "193": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [193]"
+          },
+          "194": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [194]"
+          },
+          "195": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [195]"
+          },
+          "196": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [196]"
+          },
+          "197": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [197]"
+          },
+          "198": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [198]"
+          },
+          "199": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [199]"
+          },
+          "2": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "time offset [2]"
+          },
+          "20": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "srcrte on/off [20]"
+          },
+          "200": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [200]"
+          },
+          "201": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [201]"
+          },
+          "202": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [202]"
+          },
+          "203": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [203]"
+          },
+          "204": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [204]"
+          },
+          "205": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [205]"
+          },
+          "206": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [206]"
+          },
+          "207": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [207]"
+          },
+          "208": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pxelinux magic [208]"
+          },
+          "209": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "configuration file [209]"
+          },
+          "21": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "policy filter [21]"
+          },
+          "210": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "path prefix [210]"
+          },
+          "211": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reboot time [211]"
+          },
+          "212": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_6rd [212]"
+          },
+          "213": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_access_domain [213]"
+          },
+          "214": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [214]"
+          },
+          "215": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [215]"
+          },
+          "216": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [216]"
+          },
+          "217": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [217]"
+          },
+          "218": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [218]"
+          },
+          "219": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [219]"
+          },
+          "22": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "max dg assembly [22]"
+          },
+          "220": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet allocation option [220]"
+          },
+          "221": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "virtual subnet selection (vss) option [221]"
+          },
+          "222": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [222]"
+          },
+          "223": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [223]"
+          },
+          "224": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [224]"
+          },
+          "225": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [225]"
+          },
+          "226": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [226]"
+          },
+          "227": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [227]"
+          },
+          "228": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [228]"
+          },
+          "229": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [229]"
+          },
+          "23": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "default ip ttl [23]"
+          },
+          "230": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [230]"
+          },
+          "231": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [231]"
+          },
+          "232": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [232]"
+          },
+          "233": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [233]"
+          },
+          "234": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [234]"
+          },
+          "235": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [235]"
+          },
+          "236": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [236]"
+          },
+          "237": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [237]"
+          },
+          "238": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [238]"
+          },
+          "239": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [239]"
+          },
+          "24": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu timeout [24]"
+          },
+          "240": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [240]"
+          },
+          "241": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [241]"
+          },
+          "242": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [242]"
+          },
+          "243": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [243]"
+          },
+          "244": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [244]"
+          },
+          "245": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [245]"
+          },
+          "246": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [246]"
+          },
+          "247": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [247]"
+          },
+          "248": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [248]"
+          },
+          "249": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [249]"
+          },
+          "25": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu plateau [25]"
+          },
+          "250": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [250]"
+          },
+          "251": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [251]"
+          },
+          "252": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [252]"
+          },
+          "253": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [253]"
+          },
+          "254": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [254]"
+          },
+          "26": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu interface [26]"
+          },
+          "27": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu subnet [27]"
+          },
+          "28": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "broadcast address [28]"
+          },
+          "29": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mask discovery [29]"
+          },
+          "3": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router [3]"
+          },
+          "30": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mask supplier [30]"
+          },
+          "31": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router discovery [31]"
+          },
+          "32": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router request [32]"
+          },
+          "33": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "static route [33]"
+          },
+          "34": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "trailers [34]"
+          },
+          "35": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "arp timeout [35]"
+          },
+          "36": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ethernet [36]"
+          },
+          "37": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "default tcp ttl [37]"
+          },
+          "38": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "keepalive time [38]"
+          },
+          "39": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "keepalive data [39]"
+          },
+          "4": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "time server [4]"
+          },
+          "40": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis domain [40]"
+          },
+          "41": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis servers [41]"
+          },
+          "42": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ntp servers [42]"
+          },
+          "43": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "vendor specific [43]"
+          },
+          "44": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios name srv [44]"
+          },
+          "45": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios dist srv [45]"
+          },
+          "46": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios node type [46]"
+          },
+          "47": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios scope [47]"
+          },
+          "48": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "x window font [48]"
+          },
+          "49": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "x window manager [49]"
+          },
+          "5": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "name server [5]"
+          },
+          "50": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "address request [50]"
+          },
+          "51": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "address time [51]"
+          },
+          "52": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "overload [52]"
+          },
+          "53": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp msg type [53]"
+          },
+          "54": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp server id [54]"
+          },
+          "55": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "parameter list [55]"
+          },
+          "56": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp message [56]"
+          },
+          "57": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp max msg size [57]"
+          },
+          "58": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "renewal time [58]"
+          },
+          "59": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rebinding time [59]"
+          },
+          "6": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain server [6]"
+          },
+          "60": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "class id [60]"
+          },
+          "61": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client id [61]"
+          },
+          "62": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netware/ip domain [62]"
+          },
+          "63": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netware/ip option [63]"
+          },
+          "64": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis-domain-name [64]"
+          },
+          "65": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis-server-addr [65]"
+          },
+          "66": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "server-name [66]"
+          },
+          "67": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bootfile-name [67]"
+          },
+          "68": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "home-agent-addrs [68]"
+          },
+          "69": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "smtp-server [69]"
+          },
+          "7": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "log server [7]"
+          },
+          "70": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pop3-server [70]"
+          },
+          "71": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nntp-server [71]"
+          },
+          "72": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "www-server [72]"
+          },
+          "73": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "finger-server [73]"
+          },
+          "74": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "irc-server [74]"
+          },
+          "75": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "streettalk-server [75]"
+          },
+          "76": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "stda-server [76]"
+          },
+          "77": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "user-class [77]"
+          },
+          "78": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "directory agent [78]"
+          },
+          "79": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "service scope [79]"
+          },
+          "8": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "quotes server [8]"
+          },
+          "80": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rapid commit [80]"
+          },
+          "81": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client fqdn [81]"
+          },
+          "82": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "relay agent information [82]"
+          },
+          "83": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "isns [83]"
+          },
+          "84": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [84]"
+          },
+          "85": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds servers [85]"
+          },
+          "86": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds tree name [86]"
+          },
+          "87": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds context [87]"
+          },
+          "88": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bcmcs controller domain name list [88]"
+          },
+          "89": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bcmcs controller ipv4 address option [89]"
+          },
+          "9": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "lpr server [9]"
+          },
+          "90": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "authentication [90]"
+          },
+          "91": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client-last-transaction-time option [91]"
+          },
+          "92": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "associated-ip option [92]"
+          },
+          "93": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client system [93]"
+          },
+          "94": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client ndi [94]"
+          },
+          "95": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ldap [95]"
+          },
+          "96": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [96]"
+          },
+          "97": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "uuid/guid [97]"
+          },
+          "98": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "user-auth [98]"
+          },
+          "99": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoconf_civic [99]"
+          }
+        },
+        "data": "",
+        "description": "",
+        "encoding": {
+          "boolean": {
+            "selected": 0,
+            "value": "Boolean"
+          },
+          "fqdn": {
+            "selected": 0,
+            "value": "FQDN"
+          },
+          "hex": {
+            "selected": 1,
+            "value": "Hex"
+          },
+          "int32": {
+            "selected": 0,
+            "value": "Int32"
+          },
+          "ipv4-address": {
+            "selected": 0,
+            "value": "IPv4 address"
+          },
+          "ipv6-address": {
+            "selected": 0,
+            "value": "IPv6 address"
+          },
+          "string": {
+            "selected": 0,
+            "value": "String"
+          },
+          "uint16": {
+            "selected": 0,
+            "value": "Uint16"
+          },
+          "uint32": {
+            "selected": 0,
+            "value": "Uint32"
+          },
+          "uint8": {
+            "selected": 0,
+            "value": "Uint8"
+          }
+        },
+        "force": "0",
+        "match_code": {
+          "": {
+            "selected": 1,
+            "value": "None"
+          },
+          "1": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet mask [1]"
+          },
+          "10": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "impress server [10]"
+          },
+          "100": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pcode [100]"
+          },
+          "101": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "tcode [101]"
+          },
+          "102": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [102]"
+          },
+          "103": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [103]"
+          },
+          "104": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [104]"
+          },
+          "105": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [105]"
+          },
+          "106": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [106]"
+          },
+          "107": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [107]"
+          },
+          "108": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ipv6-only preferred [108]"
+          },
+          "109": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_dhcp4o6_s46_saddr [109]"
+          },
+          "11": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rlp server [11]"
+          },
+          "110": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [110]"
+          },
+          "111": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [111]"
+          },
+          "112": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netinfo address [112]"
+          },
+          "113": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netinfo tag [113]"
+          },
+          "114": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp captive-portal [114]"
+          },
+          "115": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [115]"
+          },
+          "116": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "auto-config [116]"
+          },
+          "117": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "name service search [117]"
+          },
+          "118": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet selection option [118]"
+          },
+          "119": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain search [119]"
+          },
+          "12": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "hostname [12]"
+          },
+          "120": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "sip servers dhcp option [120]"
+          },
+          "121": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "classless static route option [121]"
+          },
+          "122": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ccc [122]"
+          },
+          "123": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoconf option [123]"
+          },
+          "124": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "v-i vendor class [124]"
+          },
+          "125": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "v-i vendor-specific information [125]"
+          },
+          "126": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [126]"
+          },
+          "127": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [127]"
+          },
+          "128": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "tftp server ip address (for ip phone software load) [128]"
+          },
+          "129": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "call server ip address [129]"
+          },
+          "13": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "boot file size [13]"
+          },
+          "130": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "discrimination string (to identify vendor) [130]"
+          },
+          "131": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "remote statistics server ip address [131]"
+          },
+          "132": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ieee 802.1q vlan id [132]"
+          },
+          "133": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ieee 802.1d/p layer 2 priority [133]"
+          },
+          "134": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "diffserv code point (dscp) for voip signalling and media streams [134]"
+          },
+          "135": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "http proxy for phone-specific applications [135]"
+          },
+          "136": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_pana_agent [136]"
+          },
+          "137": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_lost [137]"
+          },
+          "138": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_capwap_ac_v4 [138]"
+          },
+          "139": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_address-mos [139]"
+          },
+          "14": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "merit dump file [14]"
+          },
+          "140": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_fqdn-mos [140]"
+          },
+          "141": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "sip ua configuration service domains [141]"
+          },
+          "142": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option-ipv4_address-andsf [142]"
+          },
+          "143": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_sztp_redirect [143]"
+          },
+          "144": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoloc [144]"
+          },
+          "145": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "forcerenew_nonce_capable [145]"
+          },
+          "146": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rdnss selection [146]"
+          },
+          "147": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dots_ri [147]"
+          },
+          "148": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dots_address [148]"
+          },
+          "149": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [149]"
+          },
+          "15": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain name [15]"
+          },
+          "150": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "grub configuration path name [150]"
+          },
+          "151": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "status-code [151]"
+          },
+          "152": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "base-time [152]"
+          },
+          "153": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "start-time-of-state [153]"
+          },
+          "154": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "query-start-time [154]"
+          },
+          "155": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "query-end-time [155]"
+          },
+          "156": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp-state [156]"
+          },
+          "157": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "data-source [157]"
+          },
+          "158": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_pcp_server [158]"
+          },
+          "159": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_portparams [159]"
+          },
+          "16": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "swap server [16]"
+          },
+          "160": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [160]"
+          },
+          "161": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_mud_url_v4 [161]"
+          },
+          "162": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_dnr [162]"
+          },
+          "163": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [163]"
+          },
+          "164": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [164]"
+          },
+          "165": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [165]"
+          },
+          "166": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [166]"
+          },
+          "167": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [167]"
+          },
+          "168": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [168]"
+          },
+          "169": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [169]"
+          },
+          "17": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "root path [17]"
+          },
+          "170": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [170]"
+          },
+          "171": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [171]"
+          },
+          "172": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [172]"
+          },
+          "173": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [173]"
+          },
+          "174": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [174]"
+          },
+          "175": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "etherboot (tentatively assigned - 2005-06-23) [175]"
+          },
+          "176": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ip telephone (tentatively assigned - 2005-06-23) [176]"
+          },
+          "177": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "packetcable and cablehome (replaced by 122) [177]"
+          },
+          "178": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [178]"
+          },
+          "179": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [179]"
+          },
+          "18": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "extension file [18]"
+          },
+          "180": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [180]"
+          },
+          "181": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [181]"
+          },
+          "182": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [182]"
+          },
+          "183": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [183]"
+          },
+          "184": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [184]"
+          },
+          "185": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [185]"
+          },
+          "186": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [186]"
+          },
+          "187": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [187]"
+          },
+          "188": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [188]"
+          },
+          "189": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [189]"
+          },
+          "19": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "forward on/off [19]"
+          },
+          "190": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [190]"
+          },
+          "191": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [191]"
+          },
+          "192": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [192]"
+          },
+          "193": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [193]"
+          },
+          "194": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [194]"
+          },
+          "195": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [195]"
+          },
+          "196": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [196]"
+          },
+          "197": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [197]"
+          },
+          "198": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [198]"
+          },
+          "199": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [199]"
+          },
+          "2": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "time offset [2]"
+          },
+          "20": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "srcrte on/off [20]"
+          },
+          "200": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [200]"
+          },
+          "201": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [201]"
+          },
+          "202": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [202]"
+          },
+          "203": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [203]"
+          },
+          "204": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [204]"
+          },
+          "205": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [205]"
+          },
+          "206": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [206]"
+          },
+          "207": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [207]"
+          },
+          "208": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pxelinux magic [208]"
+          },
+          "209": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "configuration file [209]"
+          },
+          "21": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "policy filter [21]"
+          },
+          "210": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "path prefix [210]"
+          },
+          "211": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reboot time [211]"
+          },
+          "212": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_6rd [212]"
+          },
+          "213": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "option_v4_access_domain [213]"
+          },
+          "214": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [214]"
+          },
+          "215": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [215]"
+          },
+          "216": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [216]"
+          },
+          "217": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [217]"
+          },
+          "218": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [218]"
+          },
+          "219": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [219]"
+          },
+          "22": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "max dg assembly [22]"
+          },
+          "220": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "subnet allocation option [220]"
+          },
+          "221": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "virtual subnet selection (vss) option [221]"
+          },
+          "222": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [222]"
+          },
+          "223": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "unassigned [223]"
+          },
+          "224": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [224]"
+          },
+          "225": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [225]"
+          },
+          "226": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [226]"
+          },
+          "227": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [227]"
+          },
+          "228": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [228]"
+          },
+          "229": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [229]"
+          },
+          "23": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "default ip ttl [23]"
+          },
+          "230": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [230]"
+          },
+          "231": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [231]"
+          },
+          "232": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [232]"
+          },
+          "233": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [233]"
+          },
+          "234": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [234]"
+          },
+          "235": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [235]"
+          },
+          "236": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [236]"
+          },
+          "237": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [237]"
+          },
+          "238": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [238]"
+          },
+          "239": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [239]"
+          },
+          "24": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu timeout [24]"
+          },
+          "240": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [240]"
+          },
+          "241": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [241]"
+          },
+          "242": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [242]"
+          },
+          "243": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [243]"
+          },
+          "244": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [244]"
+          },
+          "245": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [245]"
+          },
+          "246": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [246]"
+          },
+          "247": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [247]"
+          },
+          "248": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [248]"
+          },
+          "249": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [249]"
+          },
+          "25": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu plateau [25]"
+          },
+          "250": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [250]"
+          },
+          "251": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [251]"
+          },
+          "252": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [252]"
+          },
+          "253": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [253]"
+          },
+          "254": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "reserved (private use) [254]"
+          },
+          "26": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu interface [26]"
+          },
+          "27": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mtu subnet [27]"
+          },
+          "28": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "broadcast address [28]"
+          },
+          "29": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mask discovery [29]"
+          },
+          "3": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router [3]"
+          },
+          "30": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "mask supplier [30]"
+          },
+          "31": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router discovery [31]"
+          },
+          "32": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "router request [32]"
+          },
+          "33": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "static route [33]"
+          },
+          "34": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "trailers [34]"
+          },
+          "35": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "arp timeout [35]"
+          },
+          "36": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ethernet [36]"
+          },
+          "37": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "default tcp ttl [37]"
+          },
+          "38": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "keepalive time [38]"
+          },
+          "39": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "keepalive data [39]"
+          },
+          "4": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "time server [4]"
+          },
+          "40": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis domain [40]"
+          },
+          "41": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis servers [41]"
+          },
+          "42": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ntp servers [42]"
+          },
+          "43": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "vendor specific [43]"
+          },
+          "44": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios name srv [44]"
+          },
+          "45": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios dist srv [45]"
+          },
+          "46": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios node type [46]"
+          },
+          "47": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netbios scope [47]"
+          },
+          "48": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "x window font [48]"
+          },
+          "49": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "x window manager [49]"
+          },
+          "5": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "name server [5]"
+          },
+          "50": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "address request [50]"
+          },
+          "51": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "address time [51]"
+          },
+          "52": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "overload [52]"
+          },
+          "53": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp msg type [53]"
+          },
+          "54": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp server id [54]"
+          },
+          "55": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "parameter list [55]"
+          },
+          "56": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp message [56]"
+          },
+          "57": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "dhcp max msg size [57]"
+          },
+          "58": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "renewal time [58]"
+          },
+          "59": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rebinding time [59]"
+          },
+          "6": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "domain server [6]"
+          },
+          "60": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "class id [60]"
+          },
+          "61": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client id [61]"
+          },
+          "62": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netware/ip domain [62]"
+          },
+          "63": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "netware/ip option [63]"
+          },
+          "64": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis-domain-name [64]"
+          },
+          "65": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nis-server-addr [65]"
+          },
+          "66": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "server-name [66]"
+          },
+          "67": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bootfile-name [67]"
+          },
+          "68": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "home-agent-addrs [68]"
+          },
+          "69": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "smtp-server [69]"
+          },
+          "7": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "log server [7]"
+          },
+          "70": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "pop3-server [70]"
+          },
+          "71": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nntp-server [71]"
+          },
+          "72": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "www-server [72]"
+          },
+          "73": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "finger-server [73]"
+          },
+          "74": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "irc-server [74]"
+          },
+          "75": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "streettalk-server [75]"
+          },
+          "76": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "stda-server [76]"
+          },
+          "77": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "user-class [77]"
+          },
+          "78": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "directory agent [78]"
+          },
+          "79": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "service scope [79]"
+          },
+          "8": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "quotes server [8]"
+          },
+          "80": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "rapid commit [80]"
+          },
+          "81": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client fqdn [81]"
+          },
+          "82": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "relay agent information [82]"
+          },
+          "83": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "isns [83]"
+          },
+          "84": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [84]"
+          },
+          "85": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds servers [85]"
+          },
+          "86": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds tree name [86]"
+          },
+          "87": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "nds context [87]"
+          },
+          "88": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bcmcs controller domain name list [88]"
+          },
+          "89": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "bcmcs controller ipv4 address option [89]"
+          },
+          "9": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "lpr server [9]"
+          },
+          "90": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "authentication [90]"
+          },
+          "91": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client-last-transaction-time option [91]"
+          },
+          "92": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "associated-ip option [92]"
+          },
+          "93": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client system [93]"
+          },
+          "94": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "client ndi [94]"
+          },
+          "95": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "ldap [95]"
+          },
+          "96": {
+            "optgroup": "Unassigned",
+            "selected": 0,
+            "value": "removed/unassigned [96]"
+          },
+          "97": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "uuid/guid [97]"
+          },
+          "98": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "user-auth [98]"
+          },
+          "99": {
+            "optgroup": "Assigned",
+            "selected": 0,
+            "value": "geoconf_civic [99]"
+          }
+        },
+        "match_data": "",
+        "match_encoding": {
+          "": {
+            "selected": 1,
+            "value": "None"
+          },
+          "boolean": {
+            "selected": 0,
+            "value": "Boolean"
+          },
+          "fqdn": {
+            "selected": 0,
+            "value": "FQDN"
+          },
+          "hex": {
+            "selected": 0,
+            "value": "Hex"
+          },
+          "int32": {
+            "selected": 0,
+            "value": "Int32"
+          },
+          "ipv4-address": {
+            "selected": 0,
+            "value": "IPv4 address"
+          },
+          "ipv6-address": {
+            "selected": 0,
+            "value": "IPv6 address"
+          },
+          "string": {
+            "selected": 0,
+            "value": "String"
+          },
+          "uint16": {
+            "selected": 0,
+            "value": "Uint16"
+          },
+          "uint32": {
+            "selected": 0,
+            "value": "Uint32"
+          },
+          "uint8": {
+            "selected": 0,
+            "value": "Uint8"
+          }
+        }
+      }
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/getReservation": {
+    "data": {
+      "reservation": {
+        "client_id": "",
+        "description": "",
+        "hostname": "",
+        "hw_address": "",
+        "ip_address": "",
+        "next_server": "",
+        "option": [],
+        "option_data": {
+          "boot_file_name": "",
+          "classless_static_route": "",
+          "domain_name": "",
+          "domain_name_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "domain_search": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "ntp_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "routers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "static_routes": "",
+          "tftp_server_name": "",
+          "time_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          }
+        },
+        "subnet": []
+      }
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/getSubnet": {
+    "data": {
+      "subnet4": {
+        "allocator": {
+          "": {
+            "selected": 1,
+            "value": "Default"
+          },
+          "flq": {
+            "selected": 0,
+            "value": "Free Lease Queue"
+          },
+          "iterative": {
+            "selected": 0,
+            "value": "Iterative"
+          },
+          "random": {
+            "selected": 0,
+            "value": "Random"
+          }
+        },
+        "ddns_conflict_resolution_mode": {
+          "": {
+            "selected": 1,
+            "value": "check-with-dhcid (default)"
+          },
+          "check-exists-with-dhcid": {
+            "selected": 0,
+            "value": "check-exists-with-dhcid"
+          },
+          "no-check-with-dhcid": {
+            "selected": 0,
+            "value": "no-check-with-dhcid"
+          },
+          "no-check-without-dhcid": {
+            "selected": 0,
+            "value": "no-check-without-dhcid"
+          }
+        },
+        "ddns_dns_port": "",
+        "ddns_dns_server": "",
+        "ddns_domain_key_algorithm": "<redacted>",
+        "ddns_domain_key_name": "<redacted>",
+        "ddns_domain_key_secret": "<redacted>",
+        "ddns_forward_zone": "",
+        "ddns_override_client_update": "0",
+        "ddns_override_no_update": "0",
+        "ddns_qualifying_suffix": "",
+        "ddns_reverse_zone": "",
+        "ddns_update_on_renew": "0",
+        "description": "",
+        "match-client-id": "1",
+        "next_server": "",
+        "option": [],
+        "option_data": {
+          "boot_file_name": "",
+          "classless_static_route": "",
+          "domain_name": "",
+          "domain_name_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "domain_search": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "ntp_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "routers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "static_routes": "",
+          "tftp_server_name": "",
+          "time_servers": {
+            "": {
+              "selected": 1,
+              "value": ""
+            }
+          },
+          "v4_dnr": "",
+          "v6_only_preferred": ""
+        },
+        "option_data_autocollect": "1",
+        "pools": "",
+        "subnet": "",
+        "valid_lifetime": ""
+      }
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/searchOption": {
+    "data": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/searchReservation": {
+    "data": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    },
+    "ok": true
+  },
+  "/api/kea/dhcpv4/searchSubnet": {
+    "data": {
+      "current": 1,
+      "rowCount": 0,
+      "rows": [],
+      "total": 0
+    },
+    "ok": true
+  },
+  "/api/kea/service/status": {
+    "data": {
+      "status": "disabled",
+      "widget": {
+        "caption_restart": "Restart",
+        "caption_start": "Start",
+        "caption_stop": "Stop"
+      }
+    },
+    "ok": true
+  }
+}

@@ -1,0 +1,1155 @@
+{
+  "gateway_OPT1_DHCP": {
+    "gateway_item": {
+      "data_length": "",
+      "defaultgw": "0",
+      "descr": "Interface OPT1_DHCP Gateway",
+      "disabled": "0",
+      "fargw": "0",
+      "force_down": "0",
+      "gateway": "",
+      "interface": {
+        "lan": {
+          "selected": 0,
+          "value": "LAN"
+        },
+        "opt1": {
+          "selected": 1,
+          "value": "OPT1"
+        },
+        "wan": {
+          "selected": 0,
+          "value": "WAN"
+        }
+      },
+      "interval": "",
+      "ipprotocol": {
+        "inet": {
+          "selected": 1,
+          "value": "IPv4"
+        },
+        "inet6": {
+          "selected": 0,
+          "value": "IPv6"
+        }
+      },
+      "latencyhigh": "",
+      "latencylow": "",
+      "loss_interval": "",
+      "losshigh": "",
+      "losslow": "",
+      "monitor": "",
+      "monitor_disable": "1",
+      "monitor_killstates": "0",
+      "monitor_killstates_priority": "0",
+      "monitor_noroute": "0",
+      "name": "OPT1_DHCP",
+      "nosync": "0",
+      "priority": "254",
+      "time_period": "",
+      "weight": "1"
+    }
+  },
+  "gateway_WAN_DHCP": {
+    "gateway_item": {
+      "data_length": "",
+      "defaultgw": "0",
+      "descr": "Interface WAN_DHCP Gateway",
+      "disabled": "0",
+      "fargw": "0",
+      "force_down": "0",
+      "gateway": "",
+      "interface": {
+        "lan": {
+          "selected": 0,
+          "value": "LAN"
+        },
+        "opt1": {
+          "selected": 0,
+          "value": "OPT1"
+        },
+        "wan": {
+          "selected": 1,
+          "value": "WAN"
+        }
+      },
+      "interval": "",
+      "ipprotocol": {
+        "inet": {
+          "selected": 1,
+          "value": "IPv4"
+        },
+        "inet6": {
+          "selected": 0,
+          "value": "IPv6"
+        }
+      },
+      "latencyhigh": "",
+      "latencylow": "",
+      "loss_interval": "",
+      "losshigh": "",
+      "losslow": "",
+      "monitor": "",
+      "monitor_disable": "1",
+      "monitor_killstates": "0",
+      "monitor_killstates_priority": "0",
+      "monitor_noroute": "0",
+      "name": "WAN_DHCP",
+      "nosync": "0",
+      "priority": "254",
+      "time_period": "",
+      "weight": "1"
+    }
+  },
+  "gateway_groups": {
+    "current": 1,
+    "rowCount": 2,
+    "rows": [
+      {
+        "%item": "WAN_DHCP - 192.168.0.1",
+        "%item2": "OPT1_DHCP - 192.168.0.1",
+        "%trigger": "Member Down",
+        "descr": "Managed by OPNsense automation Module 05",
+        "gateways": {
+          "1": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "WAN_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "2": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "OPT1_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "3": [],
+          "4": [],
+          "5": []
+        },
+        "item": "WAN_DHCP",
+        "item2": "OPT1_DHCP",
+        "item3": "",
+        "item4": "",
+        "item5": "",
+        "name": "100MTATA_Th_40MAIRTEL",
+        "poolopts": "",
+        "trigger": "down",
+        "uuid": "b49d9ff2-e97a-4f85-a779-c84801381f14"
+      },
+      {
+        "%item": "OPT1_DHCP - 192.168.0.1",
+        "%item2": "WAN_DHCP - 192.168.0.1",
+        "%trigger": "Member Down",
+        "descr": "Managed by OPNsense automation Module 05",
+        "gateways": {
+          "1": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "OPT1_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "2": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "WAN_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "3": [],
+          "4": [],
+          "5": []
+        },
+        "item": "OPT1_DHCP",
+        "item2": "WAN_DHCP",
+        "item3": "",
+        "item4": "",
+        "item5": "",
+        "name": "40MAIRTEL_Th_100MTATA",
+        "poolopts": "",
+        "trigger": "down",
+        "uuid": "fd4c6d29-5c0a-4eeb-b370-db8257cc6b2d"
+      }
+    ],
+    "total": 2
+  },
+  "gateways": {
+    "current": 1,
+    "rowCount": 4,
+    "rows": [
+      {
+        "defaultgw": true,
+        "delay": "~",
+        "descr": "Interface OPT1_GW Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway_interface": true,
+        "if": "vtnet2",
+        "interface": "opt1",
+        "interface_descr": "OPT1",
+        "ipprotocol": "inet6",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "OPT1_GW",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "OPT1_GW",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": true,
+        "delay": "~",
+        "descr": "Interface OPT1_DHCP Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway": "192.168.0.1",
+        "gateway_interface": false,
+        "if": "vtnet2",
+        "interface": "opt1",
+        "interface_descr": "OPT1",
+        "ipprotocol": "inet",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "OPT1_DHCP",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "OPT1_DHCP",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": false,
+        "delay": "~",
+        "descr": "Interface WAN_DHCP6 Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway_interface": false,
+        "if": "vtnet0",
+        "interface": "wan",
+        "interface_descr": "WAN",
+        "ipprotocol": "inet6",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "WAN_DHCP6",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "WAN_DHCP6",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": false,
+        "delay": "~",
+        "descr": "Interface WAN_DHCP Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway": "192.168.0.1",
+        "gateway_interface": false,
+        "if": "vtnet0",
+        "interface": "wan",
+        "interface_descr": "WAN",
+        "ipprotocol": "inet",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "WAN_DHCP",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "WAN_DHCP",
+        "virtual": true,
+        "weight": "1"
+      }
+    ],
+    "total": 4
+  },
+  "interface_settings": {
+    "duids": {
+      "current": "00:01:00:01:31:E9:04:35:BC:24:11:E5:37:B1",
+      "default": "XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX",
+      "en": "00:02:00:00:D2:6D:3C:8C:2D:1A:93:2B:65:A6",
+      "ll": "00:03:00:01:BC:24:11:D8:68:B3",
+      "llt": "00:01:00:01:32:31:B7:D1:BC:24:11:D8:68:B3",
+      "uuid": "00:04:48:23:19:3C:47:1B:D3:E2:F8:94:87:B4:1C:41:19:4D"
+    },
+    "settings": {
+      "dhcp6_debug": "0",
+      "dhcp6_duid": "",
+      "dhcp6_norelease": "0",
+      "dhcp6_ratimeout": "10",
+      "disablechecksumoffloading": "1",
+      "disableipv6": "0",
+      "disablelargereceiveoffloading": "1",
+      "disablesegmentationoffloading": "1",
+      "disablevlanhwfilter": [
+        {
+          "selected": 0,
+          "value": "Enable VLAN Hardware Filtering"
+        },
+        {
+          "selected": 0,
+          "value": "Disable VLAN Hardware Filtering"
+        },
+        {
+          "selected": 1,
+          "value": "Leave default"
+        }
+      ]
+    }
+  },
+  "interfaces": {
+    "current": 1,
+    "rowCount": 6,
+    "rows": [
+      {
+        "addr4": "192.168.49.41/16",
+        "addr6": "",
+        "capabilities": [
+          "vlan_mtu",
+          "vlan_hwfilter",
+          "linkstate",
+          "netmap",
+          "hwstats"
+        ],
+        "config": {
+          "blockbogons": "1",
+          "blockpriv": "1",
+          "descr": "",
+          "dhcp6-ia-pd-len": "0",
+          "dhcphostname": "",
+          "enable": "1",
+          "gateway": "",
+          "identifier": "wan",
+          "if": "vtnet0",
+          "ipaddr": "dhcp",
+          "ipaddrv6": "dhcp6",
+          "lock": "0",
+          "media": "",
+          "mediaopt": "",
+          "mss": "",
+          "mtu": "",
+          "spoofmac": "",
+          "subnet": ""
+        },
+        "description": "WAN",
+        "device": "vtnet0",
+        "enabled": true,
+        "flags": [
+          "up",
+          "broadcast",
+          "running",
+          "simplex",
+          "multicast",
+          "lower_up"
+        ],
+        "gateways": [
+          "192.168.0.1"
+        ],
+        "identifier": "wan",
+        "ifctl.nameserver": [
+          "8.8.4.4\n1.1.1.1"
+        ],
+        "ifctl.router": [
+          "192.168.0.1"
+        ],
+        "ipv4": [
+          {
+            "ipaddr": "192.168.49.41/16"
+          }
+        ],
+        "ipv6": [
+          {
+            "ipaddr": "fe80::be24:11ff:fee5:37b1/64"
+          }
+        ],
+        "is_physical": true,
+        "link_type": "dhcp",
+        "macaddr": "bc:24:11:e5:37:b1",
+        "macaddr_hw": "bc:24:11:e5:37:b1",
+        "media": "10Gbase-T <full-duplex>",
+        "media_raw": "Ethernet autoselect (10Gbase-T <full-duplex>)",
+        "mtu": "1500",
+        "nd6": {
+          "flags": [
+            "performnud",
+            "accept_rtadv",
+            "auto_linklocal"
+          ]
+        },
+        "options": [
+          "vlan_mtu",
+          "linkstate",
+          "hwstats"
+        ],
+        "routes": [
+          "default",
+          "1.1.1.1",
+          "8.8.4.4",
+          "fe80::%vtnet0/64"
+        ],
+        "status": "up",
+        "supported_media": [
+          "autoselect"
+        ],
+        "vlan_tag": null
+      },
+      {
+        "addr4": "192.168.1.1/24",
+        "addr6": "",
+        "capabilities": [
+          "vlan_mtu",
+          "vlan_hwfilter",
+          "linkstate",
+          "netmap",
+          "hwstats"
+        ],
+        "config": {
+          "blockbogons": "0",
+          "blockpriv": "0",
+          "descr": "",
+          "enable": "1",
+          "identifier": "lan",
+          "if": "vtnet1",
+          "ipaddr": "192.168.1.1",
+          "ipaddrv6": "idassoc6",
+          "lock": "0",
+          "subnet": "24",
+          "subnetv6": "64",
+          "track6-interface": "wan",
+          "track6-prefix-id": "0"
+        },
+        "description": "LAN",
+        "device": "vtnet1",
+        "enabled": true,
+        "flags": [
+          "up",
+          "broadcast",
+          "running",
+          "simplex",
+          "multicast",
+          "lower_up"
+        ],
+        "gateways": [],
+        "identifier": "lan",
+        "ipv4": [
+          {
+            "ipaddr": "192.168.1.1/24"
+          }
+        ],
+        "ipv6": [
+          {
+            "ipaddr": "fe80::be24:11ff:fef6:2ea9/64"
+          }
+        ],
+        "is_physical": true,
+        "link_type": "static",
+        "macaddr": "bc:24:11:f6:2e:a9",
+        "macaddr_hw": "bc:24:11:f6:2e:a9",
+        "media": "10Gbase-T <full-duplex>",
+        "media_raw": "Ethernet autoselect (10Gbase-T <full-duplex>)",
+        "mtu": "1500",
+        "nd6": {
+          "flags": [
+            "performnud",
+            "auto_linklocal"
+          ]
+        },
+        "options": [
+          "vlan_mtu",
+          "linkstate",
+          "hwstats"
+        ],
+        "routes": [
+          "192.168.1.0/24",
+          "fe80::%vtnet1/64"
+        ],
+        "status": "up",
+        "supported_media": [
+          "autoselect"
+        ],
+        "vlan_tag": null
+      },
+      {
+        "addr4": "192.168.49.43/16",
+        "addr6": "",
+        "capabilities": [
+          "vlan_mtu",
+          "vlan_hwfilter",
+          "linkstate",
+          "netmap",
+          "hwstats"
+        ],
+        "config": {
+          "adv_dhcp_config_advanced": "",
+          "adv_dhcp_config_file_override": "",
+          "adv_dhcp_config_file_override_path": "",
+          "adv_dhcp_option_modifiers": "",
+          "adv_dhcp_pt_backoff_cutoff": "",
+          "adv_dhcp_pt_initial_interval": "",
+          "adv_dhcp_pt_reboot": "",
+          "adv_dhcp_pt_retry": "",
+          "adv_dhcp_pt_select_timeout": "",
+          "adv_dhcp_pt_timeout": "",
+          "adv_dhcp_pt_values": "SavedCfg",
+          "adv_dhcp_request_options": "",
+          "adv_dhcp_required_options": "",
+          "adv_dhcp_send_options": "",
+          "alias-address": "",
+          "alias-subnet": "32",
+          "descr": "OPT1",
+          "dhcphostname": "",
+          "dhcprejectfrom": "",
+          "enable": "1",
+          "gateway_interface": "1",
+          "identifier": "opt1",
+          "if": "vtnet2",
+          "ipaddr": "dhcp",
+          "lock": "1",
+          "spoofmac": ""
+        },
+        "description": "OPT1",
+        "device": "vtnet2",
+        "enabled": true,
+        "flags": [
+          "up",
+          "broadcast",
+          "running",
+          "simplex",
+          "multicast",
+          "lower_up"
+        ],
+        "gateways": [
+          "192.168.0.1"
+        ],
+        "identifier": "opt1",
+        "ifctl.nameserver": [
+          "8.8.4.4\n1.1.1.1"
+        ],
+        "ifctl.router": [
+          "192.168.0.1"
+        ],
+        "ipv4": [
+          {
+            "ipaddr": "192.168.49.43/16"
+          }
+        ],
+        "is_physical": true,
+        "link_type": "dhcp",
+        "macaddr": "bc:24:11:50:e3:64",
+        "macaddr_hw": "bc:24:11:50:e3:64",
+        "media": "10Gbase-T <full-duplex>",
+        "media_raw": "Ethernet autoselect (10Gbase-T <full-duplex>)",
+        "mtu": "1500",
+        "nd6": {
+          "flags": [
+            "performnud",
+            "ifdisabled",
+            "auto_linklocal"
+          ]
+        },
+        "options": [
+          "vlan_mtu",
+          "linkstate",
+          "hwstats"
+        ],
+        "routes": [
+          "192.168.0.0/16"
+        ],
+        "status": "up",
+        "supported_media": [
+          "autoselect"
+        ],
+        "vlan_tag": null
+      },
+      {
+        "addr4": "127.0.0.1/8",
+        "addr6": "::1/128",
+        "capabilities": [
+          "rxcsum",
+          "txcsum",
+          "linkstate",
+          "rxcsum_ipv6",
+          "txcsum_ipv6"
+        ],
+        "config": {
+          "descr": "Loopback",
+          "enable": "1",
+          "identifier": "lo0",
+          "if": "lo0",
+          "internal_dynamic": "1",
+          "ipaddr": "127.0.0.1",
+          "ipaddrv6": "::1",
+          "subnet": "8",
+          "subnetv6": "128",
+          "type": "none",
+          "virtual": "1"
+        },
+        "description": "Loopback",
+        "device": "lo0",
+        "enabled": true,
+        "flags": [
+          "up",
+          "loopback",
+          "running",
+          "multicast",
+          "lower_up"
+        ],
+        "gateways": [],
+        "groups": [
+          "lo"
+        ],
+        "identifier": "lo0",
+        "ipv4": [
+          {
+            "ipaddr": "127.0.0.1/8"
+          }
+        ],
+        "ipv6": [
+          {
+            "ipaddr": "::1/128"
+          },
+          {
+            "ipaddr": "fe80::1/64"
+          }
+        ],
+        "is_physical": false,
+        "link_type": "static",
+        "macaddr": "00:00:00:00:00:00",
+        "mtu": "16384",
+        "nd6": {
+          "flags": [
+            "performnud",
+            "auto_linklocal"
+          ]
+        },
+        "options": [
+          "rxcsum",
+          "txcsum",
+          "linkstate",
+          "rxcsum_ipv6",
+          "txcsum_ipv6"
+        ],
+        "routes": [
+          "127.0.0.1",
+          "192.168.1.1",
+          "192.168.49.41",
+          "192.168.49.43",
+          "::1",
+          "fe80::be24:11ff:fee5:37b1%lo0",
+          "fe80::be24:11ff:fef6:2ea9%lo0",
+          "fe80::%lo0/64",
+          "fe80::1%lo0"
+        ],
+        "status": "up",
+        "supported_media": [],
+        "vlan_tag": null
+      },
+      {
+        "capabilities": [
+          "capabilities="
+        ],
+        "description": "Unassigned Interface",
+        "device": "enc0",
+        "flags": [],
+        "groups": [
+          "enc"
+        ],
+        "identifier": "",
+        "ipv4": [],
+        "ipv6": [],
+        "is_physical": false,
+        "macaddr": "00:00:00:00:00:00",
+        "mtu": "1536",
+        "nd6": {
+          "flags": [
+            "performnud",
+            "ifdisabled",
+            "auto_linklocal"
+          ]
+        },
+        "options": [
+          "options="
+        ],
+        "status": "down",
+        "supported_media": []
+      },
+      {
+        "capabilities": [
+          "capabilities="
+        ],
+        "description": "Unassigned Interface",
+        "device": "pflog0",
+        "flags": [],
+        "groups": [
+          "pflog"
+        ],
+        "identifier": "",
+        "ipv4": [],
+        "ipv6": [],
+        "is_physical": false,
+        "macaddr": "00:00:00:00:00:00",
+        "mtu": "33152",
+        "options": [
+          "options="
+        ],
+        "status": "down",
+        "supported_media": []
+      }
+    ],
+    "total": 6
+  },
+  "kea": {
+    "dhcpv4": {
+      "general": {
+        "compatibility": {
+          "exclude-first-last-24": {
+            "selected": 0,
+            "value": "exclude-first-last-24"
+          },
+          "ignore-dhcp-server-identifier": {
+            "selected": 0,
+            "value": "ignore-dhcp-server-identifier"
+          },
+          "ignore-rai-link-selection": {
+            "selected": 0,
+            "value": "ignore-rai-link-selection"
+          },
+          "lenient-option-parsing": {
+            "selected": 0,
+            "value": "lenient-option-parsing"
+          }
+        },
+        "decline_probation_period": "",
+        "dhcp_socket_type": {
+          "raw": {
+            "selected": 1,
+            "value": "raw"
+          },
+          "udp": {
+            "selected": 0,
+            "value": "udp"
+          }
+        },
+        "enabled": "0",
+        "fwrules": "1",
+        "interfaces": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "manual_config": "0",
+        "service_sockets_max_retries": "",
+        "service_sockets_retry_wait_time": "",
+        "valid_lifetime": "4000"
+      },
+      "ha": {
+        "%this_server_name": "OPNsense",
+        "enabled": "0",
+        "max_unacked_clients": "2",
+        "this_server_name": ""
+      },
+      "lexpire": {
+        "flush_reclaimed_timer_wait_time": "",
+        "hold_reclaimed_time": "",
+        "max_reclaim_leases": "",
+        "max_reclaim_time": "",
+        "reclaim_timer_wait_time": "",
+        "unwarned_reclaim_cycles": ""
+      }
+    }
+  },
+  "kea_reservations": {
+    "current": 1,
+    "rowCount": 0,
+    "rows": [],
+    "total": 0
+  },
+  "kea_service": {
+    "status": "disabled",
+    "widget": {
+      "caption_restart": "Restart",
+      "caption_start": "Start",
+      "caption_stop": "Stop"
+    }
+  },
+  "kea_subnets": {
+    "current": 1,
+    "rowCount": 0,
+    "rows": [],
+    "total": 0
+  },
+  "system": {
+    "metadata": {
+      "subsystems": [],
+      "system": {
+        "message": "No pending messages",
+        "status": 2,
+        "title": "System"
+      },
+      "translations": {
+        "dialogCloseButton": "Close",
+        "dialogTitle": "System Status"
+      }
+    }
+  },
+  "unbound": {
+    "unbound": {
+      "acls": {
+        "acl": [],
+        "default_action": {
+          "allow": {
+            "selected": 1,
+            "value": "Allow"
+          },
+          "deny": {
+            "selected": 0,
+            "value": "Deny"
+          },
+          "refuse": {
+            "selected": 0,
+            "value": "Refuse"
+          }
+        }
+      },
+      "advanced": {
+        "aggressivensec": "1",
+        "belownxdomain": "1",
+        "cachemaxnegativettl": "",
+        "cachemaxttl": "",
+        "cacheminttl": "",
+        "discardtimeout": "",
+        "dnssecstripped": "0",
+        "extendedstatistics": "0",
+        "hideidentity": "0",
+        "hideversion": "0",
+        "incomingnumtcp": "",
+        "infracachenumhosts": "",
+        "infrahostttl": "",
+        "infrakeepprobing": "0",
+        "insecuredomain": {
+          "": {
+            "selected": 1,
+            "value": ""
+          }
+        },
+        "jostletimeout": "",
+        "loglocalactions": "0",
+        "logqueries": "0",
+        "logreplies": "0",
+        "logservfail": "0",
+        "logtagqueryreply": "0",
+        "logverbosity": [
+          {
+            "selected": 0,
+            "value": "Level 0"
+          },
+          {
+            "selected": 1,
+            "value": "Level 1 (Default)"
+          },
+          {
+            "selected": 0,
+            "value": "Level 2"
+          },
+          {
+            "selected": 0,
+            "value": "Level 3"
+          },
+          {
+            "selected": 0,
+            "value": "Level 4"
+          },
+          {
+            "selected": 0,
+            "value": "Level 5"
+          }
+        ],
+        "msgcachesize": "",
+        "numqueriesperthread": "",
+        "outgoingnumtcp": "",
+        "outgoingrange": "",
+        "prefetch": "0",
+        "prefetchkey": "<redacted>",
+        "privateaddress": {
+          "0.0.0.0/8": {
+            "selected": 1,
+            "value": "0.0.0.0/8"
+          },
+          "10.0.0.0/8": {
+            "selected": 1,
+            "value": "10.0.0.0/8"
+          },
+          "100.64.0.0/10": {
+            "selected": 1,
+            "value": "100.64.0.0/10"
+          },
+          "169.254.0.0/16": {
+            "selected": 1,
+            "value": "169.254.0.0/16"
+          },
+          "172.16.0.0/12": {
+            "selected": 1,
+            "value": "172.16.0.0/12"
+          },
+          "192.0.2.0/24": {
+            "selected": 1,
+            "value": "192.0.2.0/24"
+          },
+          "192.168.0.0/16": {
+            "selected": 1,
+            "value": "192.168.0.0/16"
+          },
+          "198.18.0.0/15": {
+            "selected": 1,
+            "value": "198.18.0.0/15"
+          },
+          "198.51.100.0/24": {
+            "selected": 1,
+            "value": "198.51.100.0/24"
+          },
+          "2001:db8::/32": {
+            "selected": 1,
+            "value": "2001:db8::/32"
+          },
+          "203.0.113.0/24": {
+            "selected": 1,
+            "value": "203.0.113.0/24"
+          },
+          "233.252.0.0/24": {
+            "selected": 1,
+            "value": "233.252.0.0/24"
+          },
+          "::1/128": {
+            "selected": 1,
+            "value": "::1/128"
+          },
+          "fc00::/8": {
+            "selected": 1,
+            "value": "fc00::/8"
+          },
+          "fd00::/8": {
+            "selected": 1,
+            "value": "fd00::/8"
+          },
+          "fe80::/10": {
+            "selected": 1,
+            "value": "fe80::/10"
+          }
+        },
+        "privatedomain": {
+          "": {
+            "selected": 1,
+            "value": ""
+          }
+        },
+        "qnameminstrict": "0",
+        "rrsetcachesize": "",
+        "serveexpired": "0",
+        "serveexpiredclienttimeout": "",
+        "serveexpiredreplyttl": "",
+        "serveexpiredttl": "",
+        "serveexpiredttlreset": "0",
+        "unwantedreplythreshold": "",
+        "valloglevel": [
+          {
+            "selected": 1,
+            "value": "Level 0 (Default)"
+          },
+          {
+            "selected": 0,
+            "value": "Level 1"
+          },
+          {
+            "selected": 0,
+            "value": "Level 2"
+          }
+        ]
+      },
+      "aliases": {
+        "alias": []
+      },
+      "dnsbl": {
+        "blocklist": []
+      },
+      "dots": {
+        "dot": {
+          "3110db64-2d25-4dad-bfb1-fb581dd017c1": {
+            "description": "Forward default domain to Dnsmasq DHCP",
+            "domain": "internal",
+            "enabled": "1",
+            "forward_first": "0",
+            "forward_tcp_upstream": "0",
+            "port": "53053",
+            "server": "127.0.0.1",
+            "type": {
+              "dot": {
+                "selected": 0,
+                "value": "DNS over TLS"
+              },
+              "forward": {
+                "selected": 1,
+                "value": "Forward"
+              }
+            },
+            "verify": ""
+          }
+        }
+      },
+      "forwarding": {
+        "enabled": "0"
+      },
+      "general": {
+        "active_interface": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "cacheflush": "0",
+        "dns64": "0",
+        "dns64prefix": "",
+        "dnssec": "0",
+        "enable_wpad": "0",
+        "enabled": "1",
+        "local_zone_type": {
+          "always_nxdomain": {
+            "selected": 0,
+            "value": "always_nxdomain"
+          },
+          "always_refuse": {
+            "selected": 0,
+            "value": "always_refuse"
+          },
+          "always_transparent": {
+            "selected": 0,
+            "value": "always_transparent"
+          },
+          "deny": {
+            "selected": 0,
+            "value": "deny"
+          },
+          "inform": {
+            "selected": 0,
+            "value": "inform"
+          },
+          "inform_deny": {
+            "selected": 0,
+            "value": "inform_deny"
+          },
+          "nodefault": {
+            "selected": 0,
+            "value": "nodefault"
+          },
+          "refuse": {
+            "selected": 0,
+            "value": "refuse"
+          },
+          "static": {
+            "selected": 0,
+            "value": "static"
+          },
+          "transparent": {
+            "selected": 1,
+            "value": "transparent"
+          },
+          "typetransparent": {
+            "selected": 0,
+            "value": "typetransparent"
+          }
+        },
+        "noarecords": "0",
+        "noreglladdr6": "0",
+        "noregrecords": "0",
+        "outgoing_interface": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "port": "53",
+        "regdhcp": "0",
+        "regdhcpdomain": "",
+        "regdhcpstatic": "0",
+        "safesearch": "0",
+        "stats": "0",
+        "txtsupport": "0"
+      },
+      "hosts": {
+        "host": []
+      }
+    }
+  },
+  "unbound_hosts": {
+    "current": 1,
+    "rowCount": 0,
+    "rows": [],
+    "total": 0
+  }
+}

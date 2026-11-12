@@ -1,0 +1,206 @@
+{
+  "description": "Decision template for Module 04 legacy pfSense privilege mappings to OPNsense",
+  "appliance": "OPNsense 26.7",
+  "disposition_options": ["KEEP_EXACT", "APPROVE_BROADER", "OMIT", "NO_EQUIVALENT"],
+  "groups": {
+    "network_adm_grp": {
+      "description": "Active operational group for network_admin",
+      "privileges": [
+        {
+          "legacy_privilege": "User - Config: Deny Config Write",
+          "classification": "EXACT_EQUIVALENT",
+          "opnsense_id": "user-config-readonly",
+          "disposition": "KEEP_EXACT",
+          "notes": "Exact 1:1 match for denying configuration write access."
+        }
+      ]
+    },
+    "old_network_adm_grp": {
+      "description": "Legacy reference group from pfSense",
+      "privileges": [
+        {
+          "legacy_privilege": "WebCfg - All pages",
+          "classification": "EXACT_EQUIVALENT",
+          "opnsense_id": "page-all",
+          "disposition": "KEEP_EXACT",
+          "notes": "Exact 1:1 match. Grants all WebGUI pages."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal",
+          "classification": "EXACT_EQUIVALENT",
+          "opnsense_id": "page-services-captiveportal",
+          "disposition": "KEEP_EXACT",
+          "notes": "Exact 1:1 match. Grants Captive Portal administration."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: FreeRADIUS",
+          "classification": "EXACT_EQUIVALENT",
+          "opnsense_id": "page-services-freeradius",
+          "disposition": "KEEP_EXACT",
+          "notes": "Exact 1:1 match. Grants FreeRADIUS administration."
+        },
+        {
+          "legacy_privilege": "User - Config: Deny Config Write",
+          "classification": "EXACT_EQUIVALENT",
+          "opnsense_id": "user-config-readonly",
+          "disposition": "KEEP_EXACT",
+          "notes": "Exact 1:1 match. Restricts configuration commits."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Cron package",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-system-cron",
+          "disposition": "OMIT",
+          "notes": "Grants root configd and core system cron management. High security impact."
+        },
+        {
+          "legacy_privilege": "WebCfg - System: User Manager",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-system-usermanager",
+          "disposition": "OMIT",
+          "notes": "Grants complete root-level user/group/permission creation. Critical impact."
+        },
+        {
+          "legacy_privilege": "WebCfg - System: User Manager: Settings",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-system-usermanager",
+          "disposition": "OMIT",
+          "notes": "Bundled into full User Manager access."
+        },
+        {
+          "legacy_privilege": "WebCfg - System: User Password Manager",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-system-usermanager-passwordmg",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Self-service password change in lobby."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal Zones",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Zones",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Allowed Hostnames",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Allowed IPs",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Allowed Hostnames",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Edit Allowed IPs",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Mac Addresses",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: Edit MAC Addresses",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal: File Manager",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal Voucher Rolls",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Services: Captive Portal Vouchers",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Status: Captive Portal",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Status: Captive Portal Voucher Rolls",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Status: Captive Portal Vouchers",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Status: Captive Portal: Expire Vouchers",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "WebCfg - Status: Captive Portal: Test Vouchers",
+          "classification": "BROADER_EQUIVALENT",
+          "broader_candidate_id": "page-services-captiveportal",
+          "disposition": "APPROVE_BROADER",
+          "notes": "Bundled into parent Captive Portal privilege."
+        },
+        {
+          "legacy_privilege": "User - System: Copy files (scp)",
+          "classification": "NO_EQUIVALENT",
+          "broader_candidate_id": null,
+          "disposition": "NO_EQUIVALENT",
+          "notes": "OS-level SSH shell setting; no WebGUI ACL token in OPNsense."
+        },
+        {
+          "legacy_privilege": "WebCfg - System: User Manager: Add Privileges",
+          "classification": "NO_EQUIVALENT",
+          "broader_candidate_id": null,
+          "disposition": "NO_EQUIVALENT",
+          "notes": "No standalone endpoint; integrated into Access Management controller."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "final_status": "PASS",
+  "live_write_performed": true,
+  "module": "05_gateway_group_schema_verification",
+  "rollback_required": false,
+  "rollback_result": "not_required_temp_object_removed",
+  "steps": [
+    {
+      "endpoint": "/api/routing/group_settings/add",
+      "response": {
+        "result": "saved",
+        "uuid": "1cedf845-9494-4c03-8270-87949ac6e540"
+      },
+      "step": "create"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/reconfigure",
+      "response": {
+        "status": "ok"
+      },
+      "step": "apply_create"
+    },
+    {
+      "changed_field": "descr",
+      "endpoint": "/api/routing/group_settings/set/1cedf845-9494-4c03-8270-87949ac6e540",
+      "response": {
+        "result": "saved"
+      },
+      "step": "update"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/reconfigure",
+      "response": {
+        "status": "ok"
+      },
+      "step": "apply_update"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/del/1cedf845-9494-4c03-8270-87949ac6e540",
+      "response": {
+        "result": "deleted"
+      },
+      "step": "delete"
+    },
+    {
+      "endpoint": "/api/routing/group_settings/reconfigure",
+      "response": {
+        "status": "ok"
+      },
+      "step": "apply_delete"
+    }
+  ],
+  "test_object_name": "OPN_AUTO_TEST_GW_GROUP"
+}

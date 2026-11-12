@@ -1,0 +1,167 @@
+{
+  "api_authentication": "PASS",
+  "base_url": "https://192.168.1.1",
+  "dry_run": true,
+  "elapsed_ms": 4058,
+  "firewall_writes_performed": false,
+  "read_only": true,
+  "results": [
+    {
+      "elapsed_ms": 474,
+      "endpoint": "/api/core/system/status",
+      "method": "GET",
+      "name": "system",
+      "status": "PASS",
+      "top_level_keys": [
+        "metadata"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 187,
+      "endpoint": "/api/core/initial_setup/get",
+      "method": "GET",
+      "name": "initial_setup",
+      "status": "PASS",
+      "top_level_keys": [
+        "wizard"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 206,
+      "endpoint": "/api/interfaces/overview/interfaces_info",
+      "method": "GET",
+      "name": "interfaces_overview",
+      "status": "PASS",
+      "top_level_keys": [
+        "current",
+        "rowCount",
+        "rows",
+        "total"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 106,
+      "endpoint": "/api/interfaces/settings/get",
+      "method": "GET",
+      "name": "interfaces_settings",
+      "status": "PASS",
+      "top_level_keys": [
+        "duids",
+        "settings"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 47,
+      "endpoint": "/api/routing/settings/get",
+      "method": "GET",
+      "name": "routing",
+      "status": "PASS",
+      "top_level_keys": [
+        "gateways"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 141,
+      "endpoint": "/api/routing/settings/search_gateway",
+      "method": "GET",
+      "name": "gateways",
+      "status": "PASS",
+      "top_level_keys": [
+        "current",
+        "rowCount",
+        "rows",
+        "total"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 117,
+      "endpoint": "/api/core/firmware/status",
+      "method": "GET",
+      "name": "firmware",
+      "status": "PASS",
+      "top_level_keys": [
+        "all_packages",
+        "all_sets",
+        "api_version",
+        "connection",
+        "downgrade_packages",
+        "download_size",
+        "last_check",
+        "needs_reboot",
+        "new_packages",
+        "os_version",
+        "product",
+        "product_abi",
+        "product_id",
+        "product_target",
+        "product_version",
+        "reinstall_packages",
+        "remove_packages",
+        "repository",
+        "status",
+        "status_msg",
+        "upgrade_major_message",
+        "upgrade_major_version",
+        "upgrade_needs_reboot",
+        "upgrade_packages",
+        "upgrade_sets"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 2532,
+      "endpoint": "/api/core/firmware/info",
+      "error": "OPNsense API request failed for /api/core/firmware/info: IncompleteRead(65528 bytes read)",
+      "error_type": "ApiError",
+      "method": "GET",
+      "name": "firmware_info",
+      "status": "FAIL"
+    },
+    {
+      "elapsed_ms": 32,
+      "endpoint": "/api/core/firmware/packages",
+      "error": "OPNsense API HTTP error 404 for /api/core/firmware/packages",
+      "error_type": "ApiError",
+      "method": "GET",
+      "name": "firmware_packages",
+      "status": "FAIL"
+    },
+    {
+      "elapsed_ms": 51,
+      "endpoint": "/api/kea/dhcpv4/get",
+      "method": "GET",
+      "name": "dhcp_kea",
+      "status": "PASS",
+      "top_level_keys": [
+        "dhcpv4"
+      ],
+      "top_level_type": "dict"
+    },
+    {
+      "elapsed_ms": 40,
+      "endpoint": "/api/dhcpv4/service/status",
+      "error": "OPNsense API HTTP error 404 for /api/dhcpv4/service/status",
+      "error_type": "ApiError",
+      "method": "GET",
+      "name": "dhcp_dhcpv4",
+      "status": "FAIL"
+    },
+    {
+      "elapsed_ms": 96,
+      "endpoint": "/api/dnsmasq/settings/get",
+      "method": "GET",
+      "name": "dnsmasq",
+      "status": "PASS",
+      "top_level_keys": [
+        "dnsmasq"
+      ],
+      "top_level_type": "dict"
+    }
+  ]
+}

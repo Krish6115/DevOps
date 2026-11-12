@@ -1,0 +1,272 @@
+{
+  "/api/routing/settings/get_gateway": {
+    "ok": true,
+    "response": {
+      "gateway_item": {
+        "data_length": "",
+        "defaultgw": "0",
+        "descr": "",
+        "disabled": "0",
+        "fargw": "0",
+        "force_down": "0",
+        "gateway": "",
+        "interface": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 1,
+            "value": "WAN"
+          }
+        },
+        "interval": "",
+        "ipprotocol": {
+          "inet": {
+            "selected": 1,
+            "value": "IPv4"
+          },
+          "inet6": {
+            "selected": 0,
+            "value": "IPv6"
+          }
+        },
+        "latencyhigh": "",
+        "latencylow": "",
+        "loss_interval": "",
+        "losshigh": "",
+        "losslow": "",
+        "monitor": "",
+        "monitor_disable": "1",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor_noroute": "0",
+        "name": "",
+        "nosync": "0",
+        "priority": "255",
+        "time_period": "",
+        "weight": "1"
+      }
+    }
+  },
+  "/api/routing/settings/get_gateway/OPT1_DHCP": {
+    "ok": true,
+    "response": {
+      "gateway_item": {
+        "data_length": "",
+        "defaultgw": "0",
+        "descr": "Interface OPT1_DHCP Gateway",
+        "disabled": "0",
+        "fargw": "0",
+        "force_down": "0",
+        "gateway": "",
+        "interface": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 1,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 0,
+            "value": "WAN"
+          }
+        },
+        "interval": "",
+        "ipprotocol": {
+          "inet": {
+            "selected": 1,
+            "value": "IPv4"
+          },
+          "inet6": {
+            "selected": 0,
+            "value": "IPv6"
+          }
+        },
+        "latencyhigh": "",
+        "latencylow": "",
+        "loss_interval": "",
+        "losshigh": "",
+        "losslow": "",
+        "monitor": "",
+        "monitor_disable": "1",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor_noroute": "0",
+        "name": "OPT1_DHCP",
+        "nosync": "0",
+        "priority": "254",
+        "time_period": "",
+        "weight": "1"
+      }
+    }
+  },
+  "/api/routing/settings/get_gateway/WAN_DHCP": {
+    "ok": true,
+    "response": {
+      "gateway_item": {
+        "data_length": "",
+        "defaultgw": "0",
+        "descr": "Interface WAN_DHCP Gateway",
+        "disabled": "0",
+        "fargw": "0",
+        "force_down": "0",
+        "gateway": "",
+        "interface": {
+          "lan": {
+            "selected": 0,
+            "value": "LAN"
+          },
+          "opt1": {
+            "selected": 0,
+            "value": "OPT1"
+          },
+          "wan": {
+            "selected": 1,
+            "value": "WAN"
+          }
+        },
+        "interval": "",
+        "ipprotocol": {
+          "inet": {
+            "selected": 1,
+            "value": "IPv4"
+          },
+          "inet6": {
+            "selected": 0,
+            "value": "IPv6"
+          }
+        },
+        "latencyhigh": "",
+        "latencylow": "",
+        "loss_interval": "",
+        "losshigh": "",
+        "losslow": "",
+        "monitor": "",
+        "monitor_disable": "1",
+        "monitor_killstates": "0",
+        "monitor_killstates_priority": "0",
+        "monitor_noroute": "0",
+        "name": "WAN_DHCP",
+        "nosync": "0",
+        "priority": "254",
+        "time_period": "",
+        "weight": "1"
+      }
+    }
+  },
+  "/api/routing/settings/search_gateway": {
+    "ok": true,
+    "response": {
+      "current": 1,
+      "rowCount": 4,
+      "rows": [
+        {
+          "defaultgw": true,
+          "delay": "~",
+          "descr": "Interface OPT1_GW Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway_interface": true,
+          "if": "vtnet2",
+          "interface": "opt1",
+          "interface_descr": "OPT1",
+          "ipprotocol": "inet6",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "OPT1_GW",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "OPT1_GW",
+          "virtual": true,
+          "weight": "1"
+        },
+        {
+          "defaultgw": true,
+          "delay": "~",
+          "descr": "Interface OPT1_DHCP Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "gateway_interface": false,
+          "if": "vtnet2",
+          "interface": "opt1",
+          "interface_descr": "OPT1",
+          "ipprotocol": "inet",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "OPT1_DHCP",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "OPT1_DHCP",
+          "virtual": true,
+          "weight": "1"
+        },
+        {
+          "defaultgw": false,
+          "delay": "~",
+          "descr": "Interface WAN_DHCP6 Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "interface": "wan",
+          "interface_descr": "WAN",
+          "ipprotocol": "inet6",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "WAN_DHCP6",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "WAN_DHCP6",
+          "virtual": true,
+          "weight": "1"
+        },
+        {
+          "defaultgw": false,
+          "delay": "~",
+          "descr": "Interface WAN_DHCP Gateway",
+          "disabled": false,
+          "dynamic": true,
+          "gateway": "192.168.0.1",
+          "gateway_interface": false,
+          "if": "vtnet0",
+          "interface": "wan",
+          "interface_descr": "WAN",
+          "ipprotocol": "inet",
+          "label_class": "fa fa-plug text-success",
+          "loss": "~",
+          "monitor_disable": "1",
+          "monitor_noroute": "0",
+          "name": "WAN_DHCP",
+          "priority": 254,
+          "status": "Online",
+          "stddev": "~",
+          "upstream": false,
+          "uuid": "WAN_DHCP",
+          "virtual": true,
+          "weight": "1"
+        }
+      ],
+      "total": 4
+    }
+  }
+}

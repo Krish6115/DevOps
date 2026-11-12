@@ -1,0 +1,50 @@
+{
+  "safety": {
+    "dry_run": true,
+    "api_read_only": true,
+    "freeradius_base_approved": false,
+    "freeradius_macs_approved": false,
+    "freeradius_users_approved": false
+  },
+  "results": [
+    {
+      "module": "11_freeradius_base",
+      "status": "BLOCKED_DEPENDENCY",
+      "changed": false,
+      "message": "FreeRADIUS plugin API is not available. Install/verify os-freeradius through Module 03 or a controlled package checkpoint before running Modules 11-13.",
+      "details": {
+        "verified_endpoints": [
+          "Documented OPNsense endpoint used: /api/freeradius/general/get",
+          "Documented OPNsense endpoint used: /api/freeradius/client/search_client"
+        ],
+        "error": "OPNsense API HTTP error 404 for /api/freeradius/general/get"
+      }
+    },
+    {
+      "module": "12_freeradius_macs",
+      "status": "BLOCKED_DEPENDENCY",
+      "changed": false,
+      "message": "FreeRADIUS plugin API is not available. Install/verify os-freeradius through Module 03 or a controlled package checkpoint before running Modules 11-13.",
+      "details": {
+        "desired_count": 17,
+        "verified_endpoints": [
+          "Documented OPNsense endpoint used: /api/freeradius/user/search_user"
+        ],
+        "error": "OPNsense API HTTP error 404 for /api/freeradius/user/search_user"
+      }
+    },
+    {
+      "module": "13_freeradius_users",
+      "status": "BLOCKED_DEPENDENCY",
+      "changed": false,
+      "message": "FreeRADIUS plugin API is not available. Install/verify os-freeradius through Module 03 or a controlled package checkpoint before running Modules 11-13.",
+      "details": {
+        "desired_count": 33,
+        "verified_endpoints": [
+          "Documented OPNsense endpoint used: /api/freeradius/user/search_user"
+        ],
+        "error": "OPNsense API HTTP error 404 for /api/freeradius/user/search_user"
+      }
+    }
+  ]
+}

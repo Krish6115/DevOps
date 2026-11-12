@@ -1,0 +1,160 @@
+{
+  "gateway_groups": {
+    "current": 1,
+    "rowCount": 1,
+    "rows": [
+      {
+        "%item": "WAN_DHCP - 192.168.0.1",
+        "%item2": "OPT1_DHCP - 192.168.0.1",
+        "%trigger": "Member Down",
+        "descr": "Temporary schema verification object; safe to delete",
+        "gateways": {
+          "1": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "WAN_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "2": [
+            {
+              "address": "192.168.0.1",
+              "delay": "~",
+              "label": "success",
+              "loss": "~",
+              "monitor": "~",
+              "name": "OPT1_DHCP",
+              "status": "none",
+              "status_translated": "Online",
+              "stddev": "~"
+            }
+          ],
+          "3": [],
+          "4": [],
+          "5": []
+        },
+        "item": "WAN_DHCP",
+        "item2": "OPT1_DHCP",
+        "item3": "",
+        "item4": "",
+        "item5": "",
+        "name": "OPN_AUTO_TEST_GW_GROUP",
+        "poolopts": "",
+        "trigger": "down",
+        "uuid": "1cedf845-9494-4c03-8270-87949ac6e540"
+      }
+    ],
+    "total": 1
+  },
+  "gateways": {
+    "current": 1,
+    "rowCount": 4,
+    "rows": [
+      {
+        "defaultgw": true,
+        "delay": "~",
+        "descr": "Interface OPT1_GW Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway_interface": true,
+        "if": "vtnet2",
+        "interface": "opt1",
+        "interface_descr": "OPT1",
+        "ipprotocol": "inet6",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "OPT1_GW",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "OPT1_GW",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": true,
+        "delay": "~",
+        "descr": "Interface OPT1_DHCP Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway": "192.168.0.1",
+        "gateway_interface": false,
+        "if": "vtnet2",
+        "interface": "opt1",
+        "interface_descr": "OPT1",
+        "ipprotocol": "inet",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "OPT1_DHCP",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "OPT1_DHCP",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": false,
+        "delay": "~",
+        "descr": "Interface WAN_DHCP6 Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway_interface": false,
+        "if": "vtnet0",
+        "interface": "wan",
+        "interface_descr": "WAN",
+        "ipprotocol": "inet6",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "WAN_DHCP6",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "WAN_DHCP6",
+        "virtual": true,
+        "weight": "1"
+      },
+      {
+        "defaultgw": false,
+        "delay": "~",
+        "descr": "Interface WAN_DHCP Gateway",
+        "disabled": false,
+        "dynamic": true,
+        "gateway": "192.168.0.1",
+        "gateway_interface": false,
+        "if": "vtnet0",
+        "interface": "wan",
+        "interface_descr": "WAN",
+        "ipprotocol": "inet",
+        "label_class": "fa fa-plug text-success",
+        "loss": "~",
+        "monitor_disable": "1",
+        "monitor_noroute": "0",
+        "name": "WAN_DHCP",
+        "priority": 254,
+        "status": "Online",
+        "stddev": "~",
+        "upstream": false,
+        "uuid": "WAN_DHCP",
+        "virtual": true,
+        "weight": "1"
+      }
+    ],
+    "total": 4
+  }
+}

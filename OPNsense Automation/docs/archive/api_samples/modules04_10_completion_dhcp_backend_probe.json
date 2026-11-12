@@ -1,0 +1,332 @@
+{
+  "/api/dnsmasq/settings/get": {
+    "dnsmasq": {
+      "enable": "1",
+      "regdhcp": "0",
+      "regdhcpstatic": "0",
+      "dhcpfirst": "0",
+      "strict_order": "0",
+      "domain_needed": "0",
+      "no_private_reverse": "0",
+      "no_resolv": "0",
+      "log_queries": "0",
+      "no_hosts": "0",
+      "strictbind": "0",
+      "dnssec": "0",
+      "regdhcpdomain": "",
+      "interface": {
+        "lan": {
+          "value": "LAN",
+          "selected": 1
+        },
+        "opt1": {
+          "value": "OPT1",
+          "selected": 0
+        },
+        "wan": {
+          "value": "WAN",
+          "selected": 0
+        }
+      },
+      "port": "53053",
+      "dns_port": "53053",
+      "dns_forward_max": "",
+      "cache_size": "",
+      "local_ttl": "",
+      "add_mac": {
+        "": {
+          "value": "None",
+          "selected": 1
+        },
+        "standard": {
+          "value": "standard",
+          "selected": 0
+        },
+        "base64": {
+          "value": "base64",
+          "selected": 0
+        },
+        "text": {
+          "value": "text",
+          "selected": 0
+        }
+      },
+      "add_subnet": "0",
+      "strip_subnet": "0",
+      "dhcp": {
+        "no_interface": {
+          "lan": {
+            "value": "LAN",
+            "selected": 0
+          },
+          "opt1": {
+            "value": "OPT1",
+            "selected": 0
+          },
+          "wan": {
+            "value": "WAN",
+            "selected": 0
+          }
+        },
+        "fqdn": "1",
+        "domain": "",
+        "local": "1",
+        "lease_max": "",
+        "authoritative": "0",
+        "default_fw_rules": "1",
+        "reply_delay": "",
+        "enable_ra": "1",
+        "host_ping": "1",
+        "nosync": "0",
+        "log_dhcp": "0",
+        "log_quiet": "0",
+        "%domain": "internal"
+      },
+      "no_ident": "1",
+      "hosts": [],
+      "domainoverrides": [],
+      "dhcp_tags": [],
+      "dhcp_ranges": {
+        "2ef8dfc9-a1a1-43c1-a754-b217335906d6": {
+          "interface": {
+            "": {
+              "value": "Any",
+              "selected": 0
+            },
+            "lan": {
+              "value": "LAN",
+              "selected": 1
+            },
+            "opt1": {
+              "value": "OPT1",
+              "selected": 0
+            },
+            "wan": {
+              "value": "WAN",
+              "selected": 0
+            }
+          },
+          "set_tag": {
+            "": {
+              "value": "None",
+              "selected": 1
+            }
+          },
+          "start_addr": "::1000",
+          "end_addr": "::2000",
+          "subnet_mask": "",
+          "constructor": {
+            "": {
+              "value": "None",
+              "selected": 1
+            },
+            "lan": {
+              "value": "LAN",
+              "selected": 0
+            },
+            "opt1": {
+              "value": "OPT1",
+              "selected": 0
+            },
+            "wan": {
+              "value": "WAN",
+              "selected": 0
+            }
+          },
+          "mode": {
+            "static": {
+              "value": "static",
+              "selected": 0
+            }
+          },
+          "prefix_len": "",
+          "lease_time": "",
+          "domain_type": {
+            "interface": {
+              "value": "Interface",
+              "selected": 0
+            },
+            "range": {
+              "value": "Range",
+              "selected": 1
+            }
+          },
+          "domain": "",
+          "nosync": "0",
+          "ra_mode": {
+            "ra-only": {
+              "value": "ra-only",
+              "selected": 0
+            },
+            "slaac": {
+              "value": "slaac",
+              "selected": 1
+            },
+            "ra-names": {
+              "value": "ra-names",
+              "selected": 0
+            },
+            "ra-stateless": {
+              "value": "ra-stateless",
+              "selected": 0
+            },
+            "ra-advrouter": {
+              "value": "ra-advrouter",
+              "selected": 0
+            },
+            "off-link": {
+              "value": "off-link",
+              "selected": 0
+            }
+          },
+          "ra_priority": {
+            "": {
+              "value": "Normal",
+              "selected": 1
+            },
+            "high": {
+              "value": "High",
+              "selected": 0
+            },
+            "low": {
+              "value": "Low",
+              "selected": 0
+            }
+          },
+          "ra_mtu": "",
+          "ra_interval": "",
+          "ra_router_lifetime": "",
+          "description": ""
+        },
+        "d5b717aa-6f8b-403f-b434-31b0213bf7a5": {
+          "interface": {
+            "": {
+              "value": "Any",
+              "selected": 0
+            },
+            "lan": {
+              "value": "LAN",
+              "selected": 1
+            },
+            "opt1": {
+              "value": "OPT1",
+              "selected": 0
+            },
+            "wan": {
+              "value": "WAN",
+              "selected": 0
+            }
+          },
+          "set_tag": {
+            "": {
+              "value": "None",
+              "selected": 1
+            }
+          },
+          "start_addr": "192.168.1.41",
+          "end_addr": "192.168.1.245",
+          "subnet_mask": "",
+          "constructor": {
+            "": {
+              "value": "None",
+              "selected": 1
+            },
+            "lan": {
+              "value": "LAN",
+              "selected": 0
+            },
+            "opt1": {
+              "value": "OPT1",
+              "selected": 0
+            },
+            "wan": {
+              "value": "WAN",
+              "selected": 0
+            }
+          },
+          "mode": {
+            "static": {
+              "value": "static",
+              "selected": 0
+            }
+          },
+          "prefix_len": "",
+          "lease_time": "",
+          "domain_type": {
+            "interface": {
+              "value": "Interface",
+              "selected": 0
+            },
+            "range": {
+              "value": "Range",
+              "selected": 1
+            }
+          },
+          "domain": "",
+          "nosync": "0",
+          "ra_mode": {
+            "ra-only": {
+              "value": "ra-only",
+              "selected": 0
+            },
+            "slaac": {
+              "value": "slaac",
+              "selected": 0
+            },
+            "ra-names": {
+              "value": "ra-names",
+              "selected": 0
+            },
+            "ra-stateless": {
+              "value": "ra-stateless",
+              "selected": 0
+            },
+            "ra-advrouter": {
+              "value": "ra-advrouter",
+              "selected": 0
+            },
+            "off-link": {
+              "value": "off-link",
+              "selected": 0
+            }
+          },
+          "ra_priority": {
+            "": {
+              "value": "Normal",
+              "selected": 1
+            },
+            "high": {
+              "value": "High",
+              "selected": 0
+            },
+            "low": {
+              "value": "Low",
+              "selected": 0
+            }
+          },
+          "ra_mtu": "",
+          "ra_interval": "",
+          "ra_router_lifetime": "",
+          "description": ""
+        }
+      },
+      "dhcp_options": [],
+      "dhcp_boot": []
+    }
+  },
+  "/api/dnsmasq/settings/searchDomainOverride": {
+    "error": "OPNsense API HTTP error 404 for /api/dnsmasq/settings/searchDomainOverride"
+  },
+  "/api/dnsmasq/settings/searchHostOverride": {
+    "error": "OPNsense API HTTP error 404 for /api/dnsmasq/settings/searchHostOverride"
+  },
+  "/api/dhcpv4/settings/get": {
+    "error": "OPNsense API HTTP error 404 for /api/dhcpv4/settings/get"
+  },
+  "/api/dhcpv4/service/status": {
+    "error": "OPNsense API HTTP error 404 for /api/dhcpv4/service/status"
+  },
+  "/api/dhcpv4/leases/searchLease": {
+    "error": "OPNsense API HTTP error 404 for /api/dhcpv4/leases/searchLease"
+  }
+}

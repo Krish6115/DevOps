@@ -1,0 +1,128 @@
+{
+  "gateway_group": {
+    "descr": "",
+    "item": {
+      "OPT1_DHCP": {
+        "selected": 0,
+        "value": "OPT1_DHCP - 192.168.0.1"
+      },
+      "OPT1_GW": {
+        "selected": 0,
+        "value": "OPT1_GW - inet6"
+      },
+      "WAN_DHCP": {
+        "selected": 0,
+        "value": "WAN_DHCP - 192.168.0.1"
+      },
+      "WAN_DHCP6": {
+        "selected": 0,
+        "value": "WAN_DHCP6 - inet6"
+      }
+    },
+    "item2": {
+      "OPT1_DHCP": {
+        "selected": 0,
+        "value": "OPT1_DHCP - 192.168.0.1"
+      },
+      "OPT1_GW": {
+        "selected": 0,
+        "value": "OPT1_GW - inet6"
+      },
+      "WAN_DHCP": {
+        "selected": 0,
+        "value": "WAN_DHCP - 192.168.0.1"
+      },
+      "WAN_DHCP6": {
+        "selected": 0,
+        "value": "WAN_DHCP6 - inet6"
+      }
+    },
+    "item3": {
+      "OPT1_DHCP": {
+        "selected": 0,
+        "value": "OPT1_DHCP - 192.168.0.1"
+      },
+      "OPT1_GW": {
+        "selected": 0,
+        "value": "OPT1_GW - inet6"
+      },
+      "WAN_DHCP": {
+        "selected": 0,
+        "value": "WAN_DHCP - 192.168.0.1"
+      },
+      "WAN_DHCP6": {
+        "selected": 0,
+        "value": "WAN_DHCP6 - inet6"
+      }
+    },
+    "item4": {
+      "OPT1_DHCP": {
+        "selected": 0,
+        "value": "OPT1_DHCP - 192.168.0.1"
+      },
+      "OPT1_GW": {
+        "selected": 0,
+        "value": "OPT1_GW - inet6"
+      },
+      "WAN_DHCP": {
+        "selected": 0,
+        "value": "WAN_DHCP - 192.168.0.1"
+      },
+      "WAN_DHCP6": {
+        "selected": 0,
+        "value": "WAN_DHCP6 - inet6"
+      }
+    },
+    "item5": {
+      "OPT1_DHCP": {
+        "selected": 0,
+        "value": "OPT1_DHCP - 192.168.0.1"
+      },
+      "OPT1_GW": {
+        "selected": 0,
+        "value": "OPT1_GW - inet6"
+      },
+      "WAN_DHCP": {
+        "selected": 0,
+        "value": "WAN_DHCP - 192.168.0.1"
+      },
+      "WAN_DHCP6": {
+        "selected": 0,
+        "value": "WAN_DHCP6 - inet6"
+      }
+    },
+    "name": "",
+    "poolopts": {
+      "": {
+        "selected": 1,
+        "value": "Default"
+      },
+      "round-robin": {
+        "selected": 0,
+        "value": "Round Robin"
+      },
+      "round-robin sticky-address": {
+        "selected": 0,
+        "value": "Round Robin with Sticky Address"
+      }
+    },
+    "trigger": {
+      "down": {
+        "selected": 1,
+        "value": "Member Down"
+      },
+      "downlatency": {
+        "selected": 0,
+        "value": "High Latency"
+      },
+      "downloss": {
+        "selected": 0,
+        "value": "Packet Loss"
+      },
+      "downlosslatency": {
+        "selected": 0,
+        "value": "Packet Loss and High Latency"
+      }
+    }
+  }
+}
